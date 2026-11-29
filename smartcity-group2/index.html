@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2모둠 해안 스마트 시티 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 바닷가 마을을 지키는 학생 엔지니어들의 작품 소개, 차분하지만 생동감 있게
+   IDEA: 폼보드 위 파란 우드락 바다와 방조제로 둘러싼 기후 적응 해안 도시 디오라마
+   PICTURE: 밀물·비·흔들림을 직접 일으켜 보며 수문, 파력 발전기, 다리 차단봉이 반응하는 3D 모형
+   COLOUR and TYPE: 바다 청록 #0f766e, 모래색, 흰 폼보드, 부표 주황 강조 / Do Hyeon + Noto Sans KR
+   LAYOUT: 왼쪽 세로 패널(제목·상태·실험 버튼·설명), 오른쪽 3D, 아래 가운데 구역 독(좁은 화면은 3D 위, 패널 아래) */
+:root{color-scheme:light dark;--card:light-dark(rgba(255,255,255,.94),rgba(16,26,30,.94));--ink:light-dark(#10282b,#e6f2f1);--sub:light-dark(#4f6669,#9fb7b9);--line:light-dark(#dbe7e6,#27393c);--chip:light-dark(#eef5f4,#1d2d30);--sea:light-dark(#0f766e,#4fd1c5);--buoy:#ff7a2f;--eco:light-dark(#e3f4ef,#173229)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;height:100dvh;overflow:hidden;font:15px/1.55 'Noto Sans KR',system-ui,sans-serif;color:var(--ink);background:#d6eef2}
+#scene{position:fixed;top:0;right:0;bottom:0;left:400px}
+#scene canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.side{word-break:keep-all;position:fixed;left:0;top:0;bottom:0;width:400px;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:auto}
+.side header{padding:22px 22px 14px}
+.grp{display:inline-block;font:700 13px 'Noto Sans KR';color:#fff;background:var(--sea);padding:3px 10px;border-radius:999px;margin-bottom:10px}
+h1{font:400 32px/1.08 'Do Hyeon',sans-serif;margin:0 0 8px;text-wrap:balance;word-break:keep-all}
+.side header p{margin:0;color:var(--sub);font-size:14px}
+.status{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 22px 14px}
+.st{background:var(--chip);border-radius:12px;padding:8px 11px}
+.st span{display:block;font-size:12px;color:var(--sub)}
+.st b{font-size:15px}
+.st b.warn{color:#d9480f}
+.ctrls{display:flex;flex-wrap:wrap;gap:6px;padding:0 22px 16px;border-bottom:1px solid var(--line)}
+button{font:inherit}
+.btn{min-height:40px;padding:0 13px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer;font-size:14px;font-weight:500}
+.btn.exp{border-color:var(--sea);color:var(--sea);font-weight:700;background:transparent}
+.btn[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.btn:focus-visible,.tag:focus-visible,.zone:focus-visible{outline:3px solid var(--buoy);outline-offset:2px}
+.info{padding:18px 22px 28px}
+.info h2{font:400 26px/1.15 'Do Hyeon',sans-serif;margin:0 0 6px;display:flex;gap:10px;align-items:center}
+.lead{margin:0 0 12px;color:var(--sub)}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;padding:0;list-style:none}
+.parts li{font-size:13px;padding:4px 10px;border-radius:8px;background:var(--chip)}
+.info h3{font:700 13px 'Noto Sans KR',sans-serif;margin:16px 0 6px;color:var(--sub)}
+.info ol{margin:0;padding-left:20px}.info li{margin-bottom:3px}
+pre{margin:0;font:12.5px/1.6 ui-monospace,Menlo,Consolas,monospace;background:var(--chip);border-radius:10px;padding:10px 12px;overflow-x:auto}
+.eco{margin-top:16px;padding:10px 12px;border-radius:10px;background:var(--eco);font-size:14px}
+.eco b{display:block;font-size:13px;margin-bottom:2px}
+.try{margin-top:12px;font-size:14px;padding:10px 12px;border-radius:10px;border:1.5px dashed var(--sea)}
+.note{margin-top:14px;font-size:13px;color:var(--sub)}
+.n{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--buoy);color:#fff;font:700 14px 'Noto Sans KR',sans-serif}
+.dock{position:fixed;left:calc(400px + (100vw - 400px)/2);transform:translateX(-50%);bottom:16px;display:flex;gap:6px;padding:6px;background:var(--card);border-radius:999px;box-shadow:0 8px 28px rgba(0,40,50,.18);max-width:calc(100vw - 432px);overflow-x:auto}
+.zone{display:flex;align-items:center;gap:6px;flex:none;min-height:40px;padding:0 13px 0 6px;border-radius:999px;border:0;background:transparent;color:var(--ink);cursor:pointer;font-size:13px;font-weight:500;white-space:nowrap}
+.zone .n{width:26px;height:26px;font-size:13px}
+.zone[aria-current=true]{background:var(--sea);color:#fff}
+.tags{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.tags.off{display:none}
+.tag{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:6px;padding:3px 11px 3px 3px;border-radius:999px;border:0;background:rgba(255,255,255,.96);color:#10282b;font-size:13px;font-weight:700;box-shadow:0 3px 12px rgba(0,0,0,.2);cursor:pointer;white-space:nowrap;will-change:transform}
+.tag .n{width:24px;height:24px;font-size:12px}
+.tag[aria-current=true]{background:#0f766e;color:#fff}
+.err{position:fixed;inset:0;display:none;place-items:center;padding:24px;text-align:center;background:#d6eef2}
+@media(max-width:860px){#scene{left:0;bottom:48dvh}.side{top:auto;height:48dvh;width:auto;right:0;border-right:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0}.side header{padding:16px 16px 10px}h1{font-size:24px}.side header p{display:none}.status{padding:0 16px 10px;grid-template-columns:repeat(4,minmax(0,1fr))}.st{padding:6px 8px}.st b{font-size:13px}.ctrls{padding:0 16px 12px}.info{padding:14px 16px 24px}.dock{left:50%;bottom:calc(48dvh + 10px);max-width:calc(100vw - 20px)}}
+@media(max-width:520px){.status{grid-template-columns:repeat(2,minmax(0,1fr))}.btn{min-height:38px;padding:0 10px;font-size:13px}.zone .t{display:none}.zone{padding:0 6px}}
+@media(prefers-reduced-motion:reduce){.tag{will-change:auto}}
+</style></head><body>
+<div id="scene" aria-label="2모둠이 만든 해안 스마트 시티 모형의 3D 디지털 모형"></div>
+<div class="tags" id="tags"></div>
+<aside class="side">
+  <header>
+    <span class="grp">2모둠</span>
+    <h1>바다를 품은 기후 적응 해안 도시</h1>
+    <p>2모둠이 폼보드 땅과 파란 우드락 바다, 아이스크림 막대 다리, 페트병 물탱크로 실제 제작한 모형을 3D 디지털 모형으로 옮겼습니다. 마이크로비트 6대가 밀물, 비, 흔들림에 반응합니다.</p>
+  </header>
+  <div class="status" aria-live="polite">
+    <div class="st"><span>수문</span><b id="stGate">열림</b></div>
+    <div class="st"><span>다리</span><b id="stBridge">정상 통행</b></div>
+    <div class="st"><span>빗물 탱크</span><b id="stTank">30%</b></div>
+    <div class="st"><span>파력 발전</span><b id="stWave">0%</b></div>
+  </div>
+  <div class="ctrls">
+    <button class="btn exp" id="bTide" aria-pressed="false">밀물 만들기</button>
+    <button class="btn exp" id="bRain" aria-pressed="false">비 내리기</button>
+    <button class="btn exp" id="bShake">다리 흔들기</button>
+    <button class="btn" id="bRot" aria-pressed="true">자동 회전</button>
+    <button class="btn" id="bTag" aria-pressed="true">이름표</button>
+    <button class="btn" id="bHome">처음 시점</button>
+  </div>
+  <div class="info" id="info"></div>
+</aside>
+<nav class="dock" id="zones" aria-label="구역 선택"></nav>
+<div class="err" id="err">3D 라이브러리를 불러오지 못했습니다. 새로고침해 주세요.</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const ZONES=[
+{name:'방재 관제소',pos:[1.8,3.9,-5.2],lead:'도시 곳곳의 마이크로비트가 보내는 위험 신호를 받아 경광등과 경보음으로 알리는 곳입니다.',parts:['마이크로비트 V2','라디오(무선) 통신','내장 스피커','빨간 LED 경광등','우드락 원형 타워'],steps:['수문·다리·정류장 마이크로비트가 라디오 그룹 2로 상태를 보냅니다.','“FLOOD”나 “SHAKE”를 받으면 경광등을 켜고 경보음을 냅니다.','“SAFE”를 받으면 경보를 끄고 평상시 화면으로 돌아갑니다.'],code:`radio.setGroup(2)
+radio.onReceivedString(function (msg) {
+    if (msg == "FLOOD" || msg == "SHAKE") {
+        basic.showIcon(IconNames.No)
+        pins.digitalWritePin(DigitalPin.P8, 1) // 경광등
+        music.playTone(880, music.beat(BeatFraction.Whole))
+    } else if (msg == "SAFE") {
+        basic.clearScreen()
+        pins.digitalWritePin(DigitalPin.P8, 0)
+    }
+})`,eco:'위험을 한곳에서 빨리 알려 주민이 미리 대피하고 피해를 줄일 수 있습니다.',tr:'‘밀물 만들기’나 ‘다리 흔들기’를 누르면 관제소 경광등이 켜져요.'},
+{name:'자동 수문·방조제',pos:[-1,2.1,2.5],lead:'바닷물이 차오르면 수위 센서가 감지해 수문을 닫고, 물이 빠지면 다시 엽니다.',parts:['수위(물 높이) 센서','서보모터 SG90','마이크로비트 + 확장 보드','우드락 방조제','폼보드 수문'],steps:['수위 센서는 물에 잠긴 길이가 길수록 값이 커집니다.','값이 500을 넘으면 서보모터가 수문을 내려 닫고 관제소에 “FLOOD”를 보냅니다.','값이 낮아지면 수문을 올리고 “SAFE”를 보냅니다. 센서 위쪽 회로와 마이크로비트는 물에 닿지 않게 합니다.'],code:`radio.setGroup(2)
+basic.forever(function () {
+    let level = pins.analogReadPin(AnalogPin.P1) // 수위 센서
+    if (level > 500) {
+        pins.servoWritePin(AnalogPin.P0, 0)  // 수문 닫기
+        radio.sendString("FLOOD")
+    } else {
+        pins.servoWritePin(AnalogPin.P0, 90) // 수문 열기
+        radio.sendString("SAFE")
+    }
+    basic.pause(1000)
+})`,eco:'해수면 상승과 태풍 해일에서 마을과 수로를 지키는 기후 적응 기술입니다.',tr:'‘밀물 만들기’를 누르고 수로 물높이와 수문을 지켜보세요.'},
+{name:'파력 발전 부표',pos:[6.5,1.7,4.6],lead:'파도에 출렁이는 부표가 막대를 움직여 DC 모터를 돌리고 전기를 만듭니다.',parts:['DC 모터 2개(발전기 역할)','페트병 뚜껑 부표','아이스크림 막대 연결대','저항(전압 나누기)','점퍼선'],steps:['부표가 오르내리면 연결대가 모터 축을 돌립니다.','모터에서 생긴 전압을 저항으로 3V 아래로 나눠 P0 핀으로 읽습니다.','읽은 값을 LED 막대그래프로 보여 주고 관제소로 보냅니다.'],code:`radio.setGroup(2)
+basic.forever(function () {
+    let power = pins.analogReadPin(AnalogPin.P0) // 발전 전압
+    led.plotBarGraph(power, 1023)
+    radio.sendValue("wave", power)
+    basic.pause(300)
+})`,eco:'끊임없이 치는 파도로 화석 연료 없이 전기를 만듭니다. 밀물 때는 파도가 커져요.',tr:'밀물이 되면 파도가 커지고 발전량도 늘어나요.'},
+{name:'스마트 버스정류장',pos:[4.3,2.1,-1.75],lead:'사람이 오면 안내판이 켜지고, 버튼으로 저상버스를 요청할 수 있는 정류장입니다.',parts:['인체 감지(PIR) 센서','LED 안내판','버튼 A(저상버스 요청)','정류장 지붕 태양광 패널','라디오 통신'],steps:['PIR 센서가 사람의 몸에서 나오는 적외선 변화를 감지합니다.','사람이 있을 때만 안내판 LED를 켜고, 없으면 꺼서 전기를 아낍니다.','휠체어 이용자나 어르신이 A 버튼을 누르면 버스에 저상버스 요청을 보냅니다.'],code:`radio.setGroup(2)
+basic.forever(function () {
+    if (pins.digitalReadPin(DigitalPin.P1) == 1) { // 사람 감지
+        pins.digitalWritePin(DigitalPin.P8, 1)      // 안내판 켜기
+    } else {
+        pins.digitalWritePin(DigitalPin.P8, 0)
+    }
+})
+input.onButtonPressed(Button.A, function () {
+    radio.sendString("LOWBUS") // 저상버스 요청
+})`,eco:'대중교통을 편하게 만들어 자동차 이용을 줄이고, 교통약자도 함께 이용합니다.',tr:'정류장에 사람이 나타나면 안내판이 켜지는 모습을 보세요.'},
+{name:'빗물 순환 공원',pos:[-7,1.8,-4.6],lead:'비가 오면 빗물을 페트병 탱크에 모았다가, 비가 그치고 흙이 마르면 그 물로 화단에 물을 줍니다.',parts:['빗물 센서','토양 수분 센서','워터 펌프 + 릴레이','페트병 빗물 탱크','빨대 배수관'],steps:['빗물 센서로 비가 오는지, 토양 수분 센서로 흙이 말랐는지 확인합니다.','비가 그쳤고 흙이 마르면 펌프를 3초 켜 모은 빗물을 줍니다.','센서마다 값의 방향이 다르니 마른 상태와 젖은 상태를 먼저 재 보고 기준값을 정합니다.'],code:`basic.forever(function () {
+    let rain = pins.analogReadPin(AnalogPin.P1) // 빗물 센서
+    let soil = pins.analogReadPin(AnalogPin.P2) // 토양 수분 센서
+    if (rain > 600 && soil < 400) { // 비가 그쳤고 흙이 마르면
+        pins.digitalWritePin(DigitalPin.P12, 1) // 빗물 펌프 켜기
+        basic.pause(3000)
+        pins.digitalWritePin(DigitalPin.P12, 0)
+    }
+    basic.pause(2000)
+})`,eco:'버려지던 빗물을 다시 써 수돗물을 아끼고, 빗물이 한꺼번에 하수도로 몰리는 것을 줄입니다.',tr:'‘비 내리기’로 탱크를 채운 뒤 비를 그쳐 보세요. 펌프가 화단에 물을 줘요.'},
+{name:'흔들림 감지 다리',pos:[-1,1.4,-0.6],lead:'다리 위에 붙인 마이크로비트의 가속도 센서가 강한 흔들림을 느끼면 양쪽 차단봉을 내립니다.',parts:['마이크로비트 내장 가속도 센서','서보모터 차단봉 × 2','부저(내장 스피커)','아이스크림 막대 트러스 다리'],steps:['마이크로비트를 다리에 직접 고정해야 다리의 흔들림을 잴 수 있습니다.','흔들림 세기가 1500을 넘으면 차단봉을 내리고 경보음을 울리며 “SHAKE”를 보냅니다.','5초 뒤 안전하면 차단봉을 다시 올립니다.'],code:`radio.setGroup(2)
+basic.forever(function () {
+    if (input.acceleration(Dimension.Strength) > 1500) { // 강한 흔들림
+        pins.servoWritePin(AnalogPin.P0, 0)   // 차단봉 내리기
+        music.playTone(988, 300)
+        radio.sendString("SHAKE")
+        basic.pause(5000)
+        pins.servoWritePin(AnalogPin.P0, 90)  // 차단봉 올리기
+    }
+})`,eco:'지진이나 강풍에 다리가 흔들릴 때 차량을 먼저 막아 사람의 안전을 지킵니다.',tr:'‘다리 흔들기’를 누르면 버스와 차가 다리 앞에서 멈춰요.'}];
+
+const $=s=>document.querySelector(s);
+const infoEl=$('#info'),tagsEl=$('#tags');
+$('#zones').innerHTML=ZONES.map((z,i)=>`<button class="zone" data-i="${i}" aria-label="${z.name}"><span class="n">${i+1}</span><span class="t">${z.name}</span></button>`).join('');
+tagsEl.innerHTML=ZONES.map((z,i)=>`<button class="tag" data-i="${i}" aria-label="${z.name}"><span class="n">${i+1}</span><span class="t">${z.name}</span></button>`).join('');
+const tagEls=[...tagsEl.children];
+function show(i){const z=ZONES[i];
+  document.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===i));
+  infoEl.innerHTML=`<h2><span class="n">${i+1}</span>${z.name}</h2><p class="lead">${z.lead}</p><ul class="parts">${z.parts.map(p=>`<li>${p}</li>`).join('')}</ul>
+  <div class="try">${z.tr}</div>
+  <h3>작동 원리</h3><ol>${z.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+  <h3>MakeCode 코드 예시</h3><pre><code>${z.code.replace(/</g,'&lt;')}</code></pre>
+  <div class="eco"><b>지속가능 포인트</b>${z.eco}</div>
+  <p class="note">코드는 각 장치의 작동 원리를 보여 주는 MakeCode 자바스크립트 예시입니다.</p>`;
+  infoEl.scrollTop=0}
+show(0);
+
+if(!window.THREE||!THREE.OrbitControls){$('#err').style.display='grid'}else{
+
+const wrap=$('#scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=new THREE.WebGLRenderer({antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;
+wrap.appendChild(R.domElement);
+const scene=new THREE.Scene();
+const CLEAR=new THREE.Color(0xd6eef2),RAINY=new THREE.Color(0x9babb4);scene.background=CLEAR.clone();
+const cam=new THREE.PerspectiveCamera(38,1,.1,200);
+const HOME_P=new THREE.Vector3(13,14,19),HOME_T=new THREE.Vector3(0,0,.8);cam.position.copy(HOME_P);
+const ctl=new THREE.OrbitControls(cam,R.domElement);ctl.target.copy(HOME_T);ctl.enableDamping=true;ctl.maxPolarAngle=1.42;ctl.minDistance=3;ctl.maxDistance=50;ctl.autoRotateSpeed=.4;
+const hemi=new THREE.HemisphereLight(0xffffff,0xc9b79a,.85);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xfff4e0,.95);sun.position.set(-8,17,11);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-15,right:15,top:15,bottom:-15,near:1,far:50});sun.shadow.bias=-.0006;scene.add(sun);
+
+let seed=23;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85,metalness:0},o));
+const G={};const geo=(k,f)=>G[k]||(G[k]=f());
+function box(w,h,d,mat,x,y,z,p=scene){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);p.add(m);return m}
+function cyl(rt,rb,h,mat,x,y,z,p=scene,seg=16){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat);m.position.set(x,y,z);p.add(m);return m}
+const edgeMat=new THREE.LineBasicMaterial({color:0x22343a,transparent:true,opacity:.22});
+function edges(m){m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),edgeMat));return m}
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const L=.3;
+
+const foam=M(0xfafaf6),roadM=M(0x4a5058),white=M(0xffffff),wood=M(0xd9b27c),woodD=M(0xb88a52),metal=M(0xc9ced6,{metalness:.6,roughness:.35}),dark=M(0x26282d),gold=M(0xd9a441,{metalness:.8,roughness:.3}),servoM=M(0x2f6fd6,{roughness:.5}),leafM=M(0x4fa64a,{flatShading:true}),soilM=M(0x6b4a33),concrete=M(0xd8dde2);
+const waterM=new THREE.MeshStandardMaterial({color:0x2fb3c4,transparent:true,opacity:.62,roughness:.15,metalness:.1,depthWrite:false});
+const glass=new THREE.MeshStandardMaterial({color:0xe6f6ff,transparent:true,opacity:.28,roughness:.1,depthWrite:false,side:THREE.DoubleSide});
+const ledOn=new THREE.MeshBasicMaterial({color:0xff3b30}),ledOff=M(0x3a2020,{roughness:.5});
+const solarMat=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.fillStyle='#1d3f8f';g.fillRect(0,0,64,64);g.strokeStyle='#a9c0ee';g.lineWidth=2;for(let i=0;i<=64;i+=16){g.beginPath();g.moveTo(i,0);g.lineTo(i,64);g.moveTo(0,i);g.lineTo(64,i);g.stroke()}const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return M(0xffffff,{map:t,roughness:.3,metalness:.3})})();
+
+/* 책상 · 폼보드 · 바다 · 땅 */
+box(32,.6,26,M(0xc49a6c,{roughness:.75}),0,-.55,0);
+edges(box(20,.25,14,foam,0,-.125,0));
+box(20,.03,4.5,M(0x1f6fa3),0,.015,4.75);
+box(1.2,.03,5.5,M(0x1f6fa3),-1,.015,-.25);
+const sea=box(20,.02,4.5,waterM,0,.08,4.75);
+const canal=box(1.2,.02,5.5,waterM,-1,.08,-.25);
+edges(box(8.4,L,9.5,foam,-5.8,L/2,-2.25));edges(box(10.4,L,9.5,foam,4.8,L/2,-2.25));edges(box(1.2,L,4,foam,-1,L/2,-5));
+const paper=(w,d,c,x,z,k=0)=>box(w,.02,d,M(c),x,L+.01+k*.004,z);
+paper(8.4,9.5,0xcfe6b8,-5.8,-2.25);paper(10.4,9.5,0xdfeccb,4.8,-2.25);paper(1.2,4,0xcfe6b8,-1,-5);
+paper(8.4,2.3,0xf1e3c2,-5.8,1.3,1);paper(10.4,2.3,0xf1e3c2,4.8,1.3,1);
+paper(4.6,4.3,0xb9dca0,-7.2,-4.6,1);paper(3,2.6,0xe7e3d8,1.8,-5.2,1);
+/* 도로 */
+for(const [w,x] of[[8.2,-5.9],[10.2,4.9]]){box(w,.03,1.2,roadM,x,L+.03,-.6);for(let i=0;i<w-.4;i+=1)box(.5,.01,.05,white,x-w/2+.45+i,L+.05,-.6)}
+const hillM=M(0x9ccc65,{side:THREE.DoubleSide});
+for(const s of[-1,1]){const t=new THREE.Mesh(new THREE.CylinderGeometry(.85,.85,.9,20,1,true,0,Math.PI),hillM);t.rotation.z=Math.PI/2;t.position.set(s*9.55,L,-.6);scene.add(edges(t))}
+/* 방조제 */
+for(const [w,x] of[[8.3,-5.85],[10.3,4.85]]){edges(box(w,.85,.3,concrete,x,.425,2.5));box(w,.04,.36,M(0xb7bec6),x,.87,2.5)}
+
+/* 수문 */
+for(const x of[-1.66,-.34])edges(box(.12,1.45,.34,concrete,x,.725,2.5));
+edges(box(1.44,.12,.34,concrete,-1,1.45,2.5));
+const gate=edges(box(1.2,.75,.08,M(0xf0a43a),-1,.95,2.5));
+edges(box(.4,.24,.2,servoM,-1,1.63,2.5));
+const rope=cyl(.012,.012,1,M(0x333333),-1,1.4,2.5,scene,6);
+const lvl=box(.14,.6,.02,M(0xc62828),-2.25,.38,2.67);for(let i=0;i<4;i++)box(.012,.5,.005,gold,-2.29+i*.027,.36,2.682);
+
+/* 집(필로티) */
+const winM=M(0x7fa8c4,{roughness:.3});
+function house(x,z,w,d,h,c,rc,solar=false){const g=new THREE.Group();g.position.set(x,L,z);scene.add(g);
+  for(const a of[-1,1])for(const b of[-1,1])cyl(.04,.04,.35,white,a*(w/2-.08),.175,b*(d/2-.08),g,8);
+  edges(box(w,h,d,M(c),0,.35+h/2,0,g));
+  const roof=new THREE.Mesh(new THREE.CylinderGeometry(0,Math.max(w,d)*.78,.6,4),M(rc));roof.rotation.y=Math.PI/4;roof.position.y=.35+h+.3;g.add(roof);
+  if(solar){const s=box(w*.5,.03,d*.35,solarMat,w*.12,.35+h+.32,d*.2,g);s.rotation.x=.55}
+  for(const s of[-1,1])box(.22,.24,.02,winM,s*w*.24,.35+h*.6,d/2+.01,g);
+  box(.22,.36,.02,M(0x8d6e63),0,.35+.18,d/2+.012,g);return g}
+[[-8.3,1.2,1.2,1,.8,0xffffff,0xe57373],[-6.3,1.35,1.1,.9,.9,0xfff3c4,0x4fa3c7],[-4.4,1.2,1.2,1,.8,0xd9f0ea,0xf0a43a],[1.2,1.3,1.2,1,.85,0xffe0e6,0x4fa3c7],[3,1.2,1.1,1,.8,0xffffff,0xe57373],[4.8,1.3,1.2,.95,.9,0xe3eefc,0x7cbf62],
+ [-3.4,-5.6,1.3,1.1,1.1,0xffffff,0x4fa3c7,true],[-3.3,-3.5,1.2,1,.9,0xfff3c4,0xe57373,true],[6.3,-5.3,1.6,1.3,1.6,0xe3eefc,0xf0a43a,true],[8.4,-5.6,1.4,1.2,1.3,0xffe0e6,0x4fa3c7,true],[7.6,-3.2,1.5,1.1,1,0xd9f0ea,0xe57373,true]].forEach(h=>house(...h));
+function tree(x,z,s=1){cyl(.05*s,.07*s,.5*s,woodD,x,L+.25*s,z);const m=new THREE.Mesh(geo('cone',()=>new THREE.ConeGeometry(.38,.9,7)),leafM);m.scale.setScalar(s);m.position.set(x,L+.8*s,z);scene.add(m)}
+[[-9.3,-6.5],[-9.4,-3],[-4.6,-6.4],[-2.2,-6.4,.8],[.2,-6.3],[3.6,-6.5,.9],[9.4,-6.4],[9.4,-1.9,.8],[5.6,-3.2,.8],[-2.3,-2.2,.8],[-9.4,.6,.7],[9.5,1.4,.7]].forEach(t=>tree(...t));
+
+/* 방재 관제소 */
+const tw=edges(cyl(.7,.75,2.4,white,1.8,L+1.2,-5.2,scene,24));
+cyl(.71,.71,.25,M(0x0f766e),1.8,L+1.9,-5.2,scene,24);
+const dome=new THREE.Mesh(new THREE.SphereGeometry(.7,24,12,0,Math.PI*2,0,Math.PI/2),M(0xe9f3f2));dome.position.set(1.8,L+2.4,-5.2);scene.add(dome);
+const sirenM=M(0x5a0f0f,{emissive:0xff2a1a,emissiveIntensity:0});const siren=cyl(.16,.16,.22,sirenM,1.8,L+3.2,-5.2);cyl(.03,.03,.12,dark,1.8,L+3.04,-5.2);
+for(let i=0;i<6;i++){const a=i/6*Math.PI*2;box(.26,.34,.02,winM,1.8+Math.sin(a)*.71,L+1.3,-5.2+Math.cos(a)*.71).rotation.y=a}
+
+/* 등대 · 배 */
+const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.7,0),M(0x8a8f96,{flatShading:true}));rock.position.set(8.8,.1,6.1);rock.scale.y=.6;scene.add(rock);
+for(let i=0;i<4;i++)cyl(.3-i*.04,.34-i*.04,.5,M(i%2?0xffffff:0xe53935),8.8,.55+i*.5,6.1,scene,16);
+cyl(.2,.2,.3,glass,8.8,2.6,6.1);cyl(.24,.0,.3,M(0xe53935),8.8,2.9,6.1);
+const beam=new THREE.Group();beam.position.set(8.8,2.6,6.1);scene.add(beam);
+const bm=new THREE.Mesh(new THREE.ConeGeometry(.6,3.2,16,1,true),new THREE.MeshBasicMaterial({color:0xfff2a8,transparent:true,opacity:.22,depthWrite:false,side:THREE.DoubleSide}));bm.rotation.z=Math.PI/2;bm.position.x=-1.6;beam.add(bm);
+const boats=[[2.4,5.3,0xffffff],[-5.2,4.8,0xffd54f],[-8.4,6,0xef5350]].map(([x,z,c],i)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=i*.7;scene.add(g);
+  edges(box(.9,.2,.36,M(c),0,.1,0,g));box(.32,.2,.26,white,-.12,.3,0,g);return{g,o:i*1.7}});
+
+/* 마이크로비트 */
+const PAT={x:'1000101010001000101010001',check:'0000000001000101010001000',lock:'0111001010111111101111111',wave:'0000001000101010001000000',person:'0010001110001000101001010',drop:'0010000100011101111101110',down:'0010000100101010111000100',smile:'0000001010000001000101110',r1:'0000000000001000000000000',r2:'0000000100010100010000000',r3:'0010001010100010101000100',bus:'0111011111101011111101010'};
+const bar=n=>{let s='';for(let r=0;r<5;r++)s+=(4-r<n?'11111':'00000');return s};
+function microbit(x,z,col,{y=L,ry=0,s=1,p=scene}={}){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;g.scale.setScalar(s);p.add(g);
+  edges(box(1.5,.12,.95,M(col),0,.06,0,g));box(1.15,.12,.12,dark,0,.18,-.18,g);
+  box(1.04,.84,.03,M(0x1f1f22,{roughness:.6}),0,.62,-.18,g);box(1.04,.08,.035,gold,0,.24,-.18,g);
+  const lg=geo('led',()=>new THREE.BoxGeometry(.05,.075,.012)),leds=[];
+  for(let i=0;i<25;i++){const m=new THREE.Mesh(lg,ledOff);m.position.set((i%5-2)*.11,.66-(Math.floor(i/5)-2)*.11,-.158);g.add(m);leds.push(m)}
+  for(const k of[-1,1]){box(.14,.14,.03,M(0x9aa0a8),k*.4,.64,-.155,g);const b=cyl(.04,.04,.03,dark,k*.4,.64,-.138,g,12);b.rotation.x=Math.PI/2}
+  const pc=[M(0xfdd835),M(0xe53935),M(0x222222)];for(let c=0;c<8;c++)for(let r=0;r<3;r++)box(.06,.12,.06,pc[r],-.42+c*.12,.18,.12+r*.1,g);
+  scene.updateMatrixWorld(true);
+  return{set(p){for(let i=0;i<25;i++)leds[i].material=p[i]==='1'?ledOn:ledOff},pin(c){return g.localToWorld(V(-.42+c*.12,.25,.12))}}}
+function wire(a,b,h=.8){const d=V(b.x-a.x,0,b.z-a.z);const side=V(-d.z,0,d.x).normalize().multiplyScalar(.05);
+  [0xe53935,0xfdd835,0x2a2a2a].forEach((c,k)=>{const o=side.clone().multiplyScalar(k-1),A=a.clone().add(o),B=b.clone().add(o),mid=A.clone().lerp(B,.5);mid.y=Math.max(A.y,B.y)+h;
+    scene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([A,A.clone().setY(A.y+.25),mid,B.clone().setY(B.y+.25),B]),40,.018,5,false),M(c,{roughness:.5})))})}
+
+const mbCtl=microbit(1.8,-3.4,0x4fd1c5);wire(mbCtl.pin(1),V(1.8,L+.3,-4.48),.5);
+const mbGate=microbit(-2.9,1.4,0xffc928);wire(mbGate.pin(1),V(-2.25,.66,2.67),.6);wire(mbGate.pin(6),V(-1,1.6,2.4),.9);
+
+/* 파력 발전 · 부두 */
+edges(box(1,.08,3.2,wood,6.5,.78,4.1));
+for(const x of[6.1,6.9])for(const z of[2.8,3.9,5.1])cyl(.05,.05,.78,woodD,x,.39,z,scene,8);
+const floats=[],arms=[],rotors=[];
+for(const [fx,px] of[[5.35,6.05],[7.65,6.95]]){
+  const mot=cyl(.12,.12,.3,metal,px,.98,4.6,scene,14);mot.rotation.x=Math.PI/2;
+  const rot=box(.3,.04,.04,M(0xff7a2f),px,.98,4.77);rotors.push(rot);
+  const f=new THREE.Mesh(new THREE.SphereGeometry(.24,16,12),M(0xff7a2f,{roughness:.5}));f.position.set(fx,.3,4.6);scene.add(f);floats.push(f);
+  const a=box(1,.05,.05,woodD,0,0,0);arms.push({a,px,fx})}
+const mbWave=microbit(8.3,1.4,0xa5d66f);wire(mbWave.pin(1),V(6.95,1.0,4.45),1.1);wire(mbWave.pin(6),V(6.05,1.0,4.45),1.3);
+
+/* 스마트 버스정류장 */
+const shelter=new THREE.Group();shelter.position.set(4.3,L,-1.75);scene.add(shelter);
+box(1.7,.85,.04,glass,0,.45,-.3,shelter);for(const s of[-1,1])box(.05,.95,.05,M(0x0f766e),s*.82,.475,-.3,shelter);
+box(1.9,.06,.7,M(0x0f766e),0,.98,-.05,shelter);box(1.5,.03,.5,solarMat,0,1.03,-.05,shelter);
+box(1.1,.05,.25,wood,0,.28,-.12,shelter);
+const signM=M(0x15232a,{emissive:0x4fd1c5,emissiveIntensity:0});box(.7,.22,.04,signM,0,.8,.26,shelter);
+const pir=new THREE.Mesh(new THREE.SphereGeometry(.07,12,8,0,Math.PI*2,0,Math.PI/2),white);pir.rotation.x=Math.PI;pir.position.set(.6,.94,.25);shelter.add(pir);
+const person=new THREE.Group();person.position.set(.45,0,.15);shelter.add(person);cyl(.09,.1,.42,M(0xf06292),0,.21,0,person,10);const hd=new THREE.Mesh(new THREE.SphereGeometry(.08,10,8),M(0xffd3b0));hd.position.y=.5;person.add(hd);
+const mbBus=microbit(2.6,-2.4,0xce93d8);wire(mbBus.pin(1),V(4.9,L+.94,-1.5),.6);wire(mbBus.pin(6),V(4.3,L+.8,-1.49),.5);
+
+/* 빗물 순환 공원 */
+for(let r=0;r<3;r++){const z=-6.1+r*.95;box(2.6,.16,.6,soilM,-7.9,L+.08,z);
+  for(let i=0;i<6;i++){const f=new THREE.Mesh(geo('fl',()=>new THREE.IcosahedronGeometry(.1,0)),M([0xff6f91,0xffd54f,0xb39ddb][(i+r)%3]));f.position.set(-9+i*.44,L+.3,z);scene.add(f);cyl(.012,.012,.16,M(0x3e8e3a),-9+i*.44,L+.22,z,scene,5)}}
+cyl(.03,.03,.7,M(0x888888),-5.7,L+.35,-6,scene,8);
+const rainPad=box(.45,.02,.32,M(0x1f7a3a),-5.7,L+.72,-6);rainPad.rotation.x=-.4;
+const tankX=-5.2,tankZ=-3.7;cyl(.32,.32,1,glass,tankX,L+.5,tankZ,scene,20);cyl(.1,.12,.12,M(0x2f9e5a),tankX,L+1.06,tankZ,scene,12);
+const tankW=cyl(.29,.29,1,M(0x3fa9e0,{transparent:true,opacity:.75,roughness:.2}),tankX,L,tankZ,scene,20);
+edges(box(.24,.18,.18,dark,-5.85,L+.09,-3.7));
+scene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(-5.85,L+.18,-3.7),V(-6.2,L+.7,-4.1),V(-6.6,L+.75,-5.1),V(-9.1,L+.75,-5.1)]),40,.025,6,false),M(0x8fd3ff,{transparent:true,opacity:.85})));
+const drips=[...Array(10)].map((_,i)=>{const d=new THREE.Mesh(geo('dr',()=>new THREE.SphereGeometry(.035,8,6)),M(0x3fa9e0,{roughness:.2}));d.userData={x:-6.7-i*.25,o:i/10};d.visible=false;scene.add(d);return d});
+const mbRain=microbit(-6.4,-2.45,0xff8a65);wire(mbRain.pin(0),V(-5.7,L+.7,-6),.7);wire(mbRain.pin(6),V(-5.85,L+.2,-3.7),.4);
+
+/* 흔들림 감지 다리 */
+const bridge=new THREE.Group();bridge.position.set(-1,L,-.6);scene.add(bridge);
+for(let i=0;i<10;i++)box(.15,.05,1.9,wood,-.72+i*.16,.03,-.05,bridge);
+for(const z of[-1,.9]){box(1.7,.05,.05,woodD,0,.42,z,bridge);box(1.7,.05,.05,woodD,0,.08,z,bridge);
+  for(let i=0;i<4;i++){const s=box(.04,.46,.04,woodD,-.6+i*.4,.25,z,bridge);s.rotation.z=(i%2?1:-1)*.7}}
+const mbBridge=microbit(.05,-.8,0x4fc3f7,{y:.05,s:.42,p:bridge});
+const gates=[];
+for(const x of[-2.2,.2]){cyl(.05,.05,.7,M(0xdddddd),x,L+.35,-1.45,scene,8);edges(box(.2,.16,.26,servoM,x,L+.72,-1.45));
+  const p=new THREE.Group();p.position.set(x,L+.72,-1.3);scene.add(p);for(let i=0;i<4;i++)box(.07,.07,.32,M(i%2?0xffffff:0xe53935),0,0,.16+i*.32,p);p.rotation.x=-1.45;gates.push(p)}
+wire(V(-1.25,L+.25,-1.25),V(-2.2,L+.8,-1.45),.5);wire(V(-.75,L+.25,-1.25),V(.2,L+.8,-1.45),.5);
+
+/* 버스 · 자동차 */
+function vehicle(len,col,winC){const g=new THREE.Group();edges(box(len,.34,.5,M(col,{roughness:.5}),0,.26,0,g));box(len-.16,.13,.51,M(winC,{roughness:.2}),0,.34,0,g);
+  const wg=geo('wh',()=>new THREE.CylinderGeometry(.09,.09,.06,12));for(const a of[-len/2+.22,len/2-.22])for(const b of[-.25,.25]){const w=new THREE.Mesh(wg,dark);w.rotation.x=Math.PI/2;w.position.set(a,.09,b);g.add(w)}scene.add(g);return g}
+const bus={m:vehicle(1.6,0x2e9e6a,0xcfeef0),x:-7,d:1,z:-.9,v:1.6,wait:0,stop:4.3,bridgeStop:-2.75};
+const car={m:vehicle(.85,0xffca28,0xdfeefc),x:6,d:-1,z:-.3,v:1.9,wait:0,stop:null,bridgeStop:.75};car.m.rotation.y=Math.PI;
+
+/* 비 */
+const RN=500,rp=new Float32Array(RN*6);for(let i=0;i<RN;i++){const x=(rnd()-.5)*20,z=(rnd()-.5)*14,y=rnd()*8;rp.set([x,y,z,x,y+.25,z],i*6)}
+const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.BufferAttribute(rp,3));
+const rainM=new THREE.LineBasicMaterial({color:0xdbe9f5,transparent:true,opacity:0});const rain=new THREE.LineSegments(rg,rainM);rain.visible=false;scene.add(rain);
+
+scene.traverse(o=>{if(o.isMesh){o.castShadow=!o.material.transparent;o.receiveShadow=true}});
+bm.castShadow=false;
+
+/* UI */
+const tmpV=V(0,0,0);let goal=null;
+function focus(i){const p=ZONES[i].pos;const t=V(p[0],.6,p[2]);goal={t,p:t.clone().add(V(4.5,5.5,7.5))};setRot(false);show(i)}
+document.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>focus(+b.dataset.i)));
+const bRot=$('#bRot');function setRot(v){ctl.autoRotate=v;bRot.setAttribute('aria-pressed',v)}setRot(!reduce);
+bRot.addEventListener('click',()=>setRot(!ctl.autoRotate));
+let tide=0,tideGoal=0,wet=0,rainGoal=0,tank=.3,shakeT=0,alertT=0;
+$('#bTide').addEventListener('click',e=>{tideGoal=tideGoal?0:1;e.currentTarget.setAttribute('aria-pressed',!!tideGoal);e.currentTarget.textContent=tideGoal?'썰물 만들기':'밀물 만들기'});
+$('#bRain').addEventListener('click',e=>{rainGoal=rainGoal?0:1;e.currentTarget.setAttribute('aria-pressed',!!rainGoal);e.currentTarget.textContent=rainGoal?'비 그치기':'비 내리기'});
+$('#bShake').addEventListener('click',()=>{shakeT=2.2;alertT=5.5});
+$('#bTag').addEventListener('click',e=>{const off=tagsEl.classList.toggle('off');e.currentTarget.setAttribute('aria-pressed',!off)});
+let homeP=HOME_P.clone();
+$('#bHome').addEventListener('click',()=>{goal={t:HOME_T.clone(),p:homeP.clone()}});
+ctl.addEventListener('start',()=>{goal=null});
+function fit(){const w=wrap.clientWidth,h=wrap.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();homeP=HOME_P.clone().multiplyScalar(w/h<1?1.5:w/h<1.4?1.2:1)}
+fit();cam.position.copy(homeP);
+const ro=new ResizeObserver(fit);ro.observe(wrap);
+const stGate=$('#stGate'),stBridge=$('#stBridge'),stTank=$('#stTank'),stWave=$('#stWave');
+
+const clock=new THREE.Clock();let T=0,ledT=0,rf=0,gateY=.95,canalY=.08,uiT=0,watering=false,wavePow=0;
+const busStopped=v=>v.wait>0;
+function drive(v,dt,alert){if(v.wait>0){v.wait-=dt;v.m.position.set(v.x,L+.02,v.z);return}
+  const nx=v.x+v.d*v.v*dt;let go=true;
+  if(alert&&(v.d>0?(v.x<=v.bridgeStop&&nx>v.bridgeStop):(v.x>=v.bridgeStop&&nx<v.bridgeStop)))go=false;
+  if(alert&&Math.abs(v.x-v.bridgeStop)<.001)go=false;
+  if(go&&v.stop!==null&&v.x<v.stop&&nx>=v.stop){v.x=v.stop;v.wait=2.5;v.m.position.set(v.x,L+.02,v.z);return}
+  if(go)v.x=nx;if(v.x>9.7)v.x=-9.7;if(v.x<-9.7)v.x=9.7;
+  if(!go)v.x=v.bridgeStop;
+  v.m.position.set(v.x,L+.02,v.z)}
+function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05);T+=dt;
+  tide+=(tideGoal-tide)*Math.min(1,dt*.8);wet+=(rainGoal-wet)*Math.min(1,dt*1.5);
+  /* 바다 */
+  const wave=(.035+.06*tide)*(reduce?0:1);const seaY=.08+.42*tide;
+  sea.position.y=seaY+Math.sin(T*1.6)*wave*.5;
+  const gateClosed=seaY>.2;
+  gateY+=((gateClosed?.4:.95)-gateY)*Math.min(1,dt*2);gate.position.y=gateY;
+  rope.scale.y=Math.max(.05,(1.6-(gateY+.375))/1);rope.position.y=(1.6+gateY+.375)/2;
+  canalY+=((gateClosed?.08:seaY)-canalY)*Math.min(1,dt*(gateClosed?.4:1.5));canal.position.y=canalY;
+  boats.forEach(b=>{b.g.position.y=seaY-.03+Math.sin(T*1.8+b.o)*wave;b.g.rotation.z=Math.sin(T*1.3+b.o)*.08});
+  floats.forEach((f,i)=>{f.position.y=seaY+.08+Math.sin(T*2.2+i*1.3)*(.08+.14*tide)});
+  arms.forEach((a,i)=>{const fy=floats[i].position.y,dx=a.fx-a.px,dy=fy-.98,len=Math.hypot(dx,dy);a.a.scale.x=len;a.a.position.set((a.px+a.fx)/2,(fy+.98)/2,4.6);a.a.rotation.z=Math.atan2(dy,dx);rotors[i].rotation.z=Math.atan2(dy,dx)*4});
+  wavePow+=(Math.min(1,.25+.75*tide)*(.75+.25*Math.sin(T*2.2))-wavePow)*Math.min(1,dt*3);
+  if(!reduce)beam.rotation.y+=dt*.9;
+  /* 비 */
+  rain.visible=wet>.02;rainM.opacity=.65*wet;
+  if(rain.visible){for(let i=0;i<RN;i++){const k=i*6;let y=rp[k+1]-9*dt;if(y<0)y+=8;rp[k+1]=y;rp[k+4]=y+.25}rg.attributes.position.needsUpdate=true}
+  scene.background.copy(CLEAR).lerp(RAINY,wet);hemi.intensity=.85-.3*wet;sun.intensity=.95-.6*wet;
+  rainPad.material.color.setHex(wet>.5?0x14532a:0x1f7a3a);
+  if(rainGoal)tank=Math.min(1,tank+dt*.08);
+  watering=!rainGoal&&wet<.2&&tank>.08&&(T%6)<3.5;
+  if(watering)tank=Math.max(.05,tank-dt*.05);
+  tankW.scale.y=Math.max(.02,tank*.95);tankW.position.y=L+tank*.95/2+.02;
+  drips.forEach(d=>{d.visible=watering;if(watering){const k=((T*1.3)+d.userData.o)%1;d.position.set(d.userData.x,L+.72-k*.45,-5.1)}});
+  /* 다리 흔들림 */
+  shakeT=Math.max(0,shakeT-dt);alertT=Math.max(0,alertT-dt);const alert=alertT>0;
+  const sh=shakeT>0&&!reduce?Math.sin(T*45)*.035*(shakeT/2.2):0;bridge.rotation.x=sh;bridge.position.x=-1+sh*.6;
+  gates.forEach(g=>{g.rotation.x+=((alert?0:-1.45)-g.rotation.x)*Math.min(1,dt*5)});
+  drive(bus,dt,alert);drive(car,dt,alert);
+  /* 정류장 */
+  const waiting=(T%14)<9||busStopped(bus);person.visible=waiting&&!(busStopped(bus)&&bus.wait<.6);
+  signM.emissiveIntensity=person.visible?1.4:0;
+  /* 관제소 경보 */
+  const danger=gateClosed||alert;sirenM.emissiveIntensity=danger?(Math.sin(T*10)>0?2.2:.3):0;siren.rotation.y+=dt*6;
+  /* LED */
+  ledT+=dt;if(ledT>.45){ledT=0;rf=(rf+1)%3;
+    mbCtl.set(danger?(rf%2?PAT.x:'0'.repeat(25)):PAT['r'+(rf+1)]);
+    mbGate.set(gateClosed?PAT.lock:PAT.wave);
+    mbWave.set(bar(Math.round(wavePow*5)));
+    mbBus.set(busStopped(bus)?PAT.bus:person.visible?PAT.person:PAT.smile);
+    mbRain.set(rainGoal?PAT.drop:watering?PAT.down:PAT.smile);
+    mbBridge.set(alert?(rf%2?PAT.x:'0'.repeat(25)):PAT.check)}
+  uiT+=dt;if(uiT>.3){uiT=0;stGate.textContent=gateClosed?'닫힘 (밀물)':'열림';stGate.className=gateClosed?'warn':'';
+    stBridge.textContent=alert?'통행 차단':'정상 통행';stBridge.className=alert?'warn':'';
+    stTank.textContent=Math.round(tank*100)+'%'+(watering?' · 급수 중':rainGoal?' · 모으는 중':'');stWave.textContent=Math.round(wavePow*100)+'%'}
+  if(goal){ctl.target.lerp(goal.t,Math.min(1,dt*3));cam.position.lerp(goal.p,Math.min(1,dt*3));if(cam.position.distanceTo(goal.p)<.05)goal=null}
+  ctl.update();R.render(scene,cam);
+  const r=R.domElement.getBoundingClientRect();
+  ZONES.forEach((zn,i)=>{tmpV.set(...zn.pos).project(cam);const el=tagEls[i];
+    if(tmpV.z>1||Math.abs(tmpV.x)>1.05||Math.abs(tmpV.y)>1.05){el.style.visibility='hidden';return}
+    el.style.visibility='visible';el.style.transform=`translate(${r.left+(tmpV.x+1)/2*r.width}px,${r.top+(1-tmpV.y)/2*r.height}px) translate(-50%,-110%)`})}
+loop();
+}
+}
+</script>
+</body></html>
