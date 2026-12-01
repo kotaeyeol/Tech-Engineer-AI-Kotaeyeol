@@ -730,6 +730,14 @@ body{overflow:hidden}
 .logo #tot,.logo .st{display:none!important}
 .nmw{display:flex;flex-direction:column;gap:3px;line-height:1}
 .logo .by{font:500 11.5px/1 "Noto Sans KR",sans-serif;color:var(--mut);letter-spacing:.02em}
+.snd{width:40px;padding:0!important;justify-content:center;position:relative}
+.snd svg{width:18px;height:18px}.snd .off{display:none}
+.snd[aria-pressed=false] .on{display:none}.snd[aria-pressed=false] .off{display:block;opacity:.55}
+.snd .eq{position:absolute;right:5px;bottom:6px;display:flex;gap:1px;align-items:flex-end;height:8px}
+.snd .eq b{width:2px;height:3px;background:var(--acc);border-radius:1px;animation:eqb .9s ease-in-out infinite}
+.snd .eq b:nth-child(2){animation-delay:.2s}.snd .eq b:nth-child(3){animation-delay:.4s}
+.snd[aria-pressed=false] .eq,.snd:not(.play) .eq{display:none}
+@keyframes eqb{50%{height:8px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -748,7 +756,7 @@ body{overflow:hidden}
 </div>
 <span class="rc" id="rc"></span><button class="rs" id="rs" hidden>초기화</button>
 </div></div>
-<nav class="hb"><button class="hbtn" id="openList"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="lb">목록</span></button><button class="hbtn qbtn" id="openMake" title="나만의 스킬 만들기" aria-label="나만의 스킬 만들기">?</button><button class="hbtn" id="openHow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span class="lb">설치법</span></button><button class="hbtn" id="openShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg><span class="lb">공유</span></button><a class="blog" href="https://blog.naver.com/tech_engineer_ai" target="_blank" rel="noopener noreferrer" title="공학하는 기술쌤 네이버 블로그"><span class="mb">made by</span> <b>공학하는 기술쌤</b><span>↗</span></a></nav>
+<nav class="hb"><button class="hbtn" id="openList"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="lb">목록</span></button><button class="hbtn qbtn" id="openMake" title="나만의 스킬 만들기" aria-label="나만의 스킬 만들기">?</button><button class="hbtn" id="openHow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span class="lb">설치법</span></button><button class="hbtn snd" id="sndBtn" aria-pressed="true" aria-label="소리 켜기/끄기" title="소리 켜기/끄기 (M)"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg><i class="eq"><b></b><b></b><b></b></i></button><button class="hbtn" id="openShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg><span class="lb">공유</span></button><a class="blog" href="https://blog.naver.com/tech_engineer_ai" target="_blank" rel="noopener noreferrer" title="공학하는 기술쌤 네이버 블로그"><span class="mb">made by</span> <b>공학하는 기술쌤</b><span>↗</span></a></nav>
 </header>
 <main class="mn">
 <div class="stage" id="stage" aria-hidden="true"><div class="floor"></div><div class="ring" id="ring"></div></div>
@@ -1183,7 +1191,7 @@ function frame(now){
    const fog=Math.max(0,(1-cr)*0.42);
    if(nd.shF)nd.shF.style.opacity=fog.toFixed(3);const far=cr<0.55;if(nd.far!==far){nd.far=far;nd.el.classList.toggle("far",far)}const sel=Math.abs(i-p)<.5;if(nd.sel!==sel){nd.sel=sel;nd.el.classList.toggle("sel",sel)}if(nd.shB)nd.shB.style.opacity=(0.18+(1+cr)*0.12).toFixed(3);
   }
-  const c=mod(base,n);if(c!==cur){cur=c;showCur()}
+  const c=mod(base,n);if(c!==cur){if(cur>=0&&drag)SND.play("tick");cur=c;showCur()}
  }
  par[0]+=(parT[0]-par[0])*0.05;par[1]+=(parT[1]-par[1])*0.05;
  if(!drag&&now-idle>9000)tiltT+=(TILT0-tiltT)*0.01;tilt+=(tiltT-tilt)*0.12;
@@ -1210,9 +1218,9 @@ function tabsHTML(){return `<div class="tabs" role="tablist"><button role="tab" 
 function tabsUI(root,r){const P=prompts(r),pb=root.querySelector(".pb"),pn=root.querySelector(".pn"),cp=root.querySelector(".cpb");
  const show=k=>{root.dataset.t=k;for(const b of root.querySelectorAll(".tabs button"))b.setAttribute("aria-selected",b.dataset.t==k);const v=P[k];pb.textContent=v||"이 스킬은 공식 GitHub 경로를 확인하지 못해 터미널 명령을 넣지 않았어요. ‘AI 채팅’이나 ‘Claude Code’ 탭을 써 주세요.";pb.className="pb"+(k=="term"&&v?" mono":"");pn.textContent=NOTE[k];cp.hidden=!v;cp.innerHTML="복사 <kbd>C</kbd>";delete cp.dataset.o;cp.onclick=e=>copy(v,e.currentTarget)};
  root.querySelector(".tabs").onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.t)};show("ai")}
-async function copy(t,b){const o=b.dataset.o||(b.dataset.o=b.innerHTML);try{await navigator.clipboard.writeText(t);b.textContent="복사됨 ✓"}catch(_){b.textContent="직접 선택해 복사하세요"}setTimeout(()=>b.innerHTML=o,1600)}
+async function copy(t,b){SND.play("copy");const o=b.dataset.o||(b.dataset.o=b.innerHTML);try{await navigator.clipboard.writeText(t);b.textContent="복사됨 ✓"}catch(_){b.textContent="직접 선택해 복사하세요"}setTimeout(()=>b.innerHTML=o,1600)}
 function go(k){idle=performance.now();const n=L.length;if(!n)return;let d=mod(k-Math.round(tp),n);if(d>n/2)d-=n;tp=Math.round(tp)+d}
-function step(d){idle=performance.now();tp=Math.round(tp)+d}
+function step(d){SND.play("tick");idle=performance.now();tp=Math.round(tp)+d}
 const map=$("map");
 function mapAt(e){const rc=map.getBoundingClientRect();return Math.min(L.length-1,Math.max(0,Math.floor((e.clientX-rc.left)/rc.width*L.length)))}
 map.addEventListener("pointerdown",e=>{map.setPointerCapture(e.pointerId);go(mapAt(e));map.dr=1});
@@ -1262,7 +1270,7 @@ function apply(){
 }
 let ovLast=null;
 function ovOpen(id){ovLast=document.activeElement;$(id).classList.add("on");$(id).querySelector("[data-close].btn")?.focus()}
-function ovClose(){const o=document.querySelector(".ov.on");if(!o)return false;o.classList.remove("on");idle=performance.now();ovLast?.focus?.();return true}
+function ovClose(){const o=document.querySelector(".ov.on");if(!o)return false;SND.play("close");o.classList.remove("on");idle=performance.now();ovLast?.focus?.();return true}
 for(const o of document.querySelectorAll(".ov"))o.addEventListener("click",e=>{if(e.target.closest("[data-close]"))ovClose()});
 $("openList").onclick=()=>ovOpen("ovList");
 const MKP="나만의 스킬을 만들고 싶어. skill-creator 스킬을 써서 도와줘.\n내가 자주 하는 일은 [여기에 적기]이고, 매번 이렇게 부탁해: [규칙 2~3개].\n질문을 하나씩 해서 SKILL.md를 완성해 주고, 저장하는 방법도 알려 줘.";
@@ -1295,17 +1303,17 @@ function tiltOn(el){return;if(!el)return;const tw=el.querySelector(".tw"),gl=el.
  el.addEventListener("pointermove",e=>{if(reduce)return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;el.classList.add("act");tw.style.transform=`rotateY(${((x-.5)*22).toFixed(2)}deg) rotateX(${((.5-y)*18).toFixed(2)}deg) translateZ(18px)`;gl.style.setProperty("--gx",(x*100).toFixed(1)+"%");gl.style.setProperty("--gy",(y*100).toFixed(1)+"%")});
  el.addEventListener("pointerleave",()=>{el.classList.remove("act");tw.style.transform=""});
 }
-function mstep(d){const n=L.length;if(!n)return;const k=mod(L.indexOf(curI)+d,n);curI=L[k];go(k);fill(curI,d)}
+function mstep(d){SND.play("tick");const n=L.length;if(!n)return;const k=mod(L.indexOf(curI)+d,n);curI=L[k];go(k);fill(curI,d)}
 let curI=-1;
-function open(i,nd){lastFocus=document.activeElement;
+function open(i,nd){SND.play("open");lastFocus=document.activeElement;
  const run=()=>{curI=i;fill(i);$("dw").classList.add("on");const fa=$("sheet").querySelector(".fa");if(fa)fa.style.viewTransitionName="hero";if(nd)nd.fa.style.viewTransitionName=""};
  if(nd&&document.startViewTransition&&!reduce){nd.fa.style.viewTransitionName="hero";const t=document.startViewTransition(run);t.finished.finally(()=>{const fa=$("sheet").querySelector(".fa");if(fa)fa.style.viewTransitionName="";$("cl")?.focus()})}
  else{run();$("cl").focus()}
 }
-function close(){if(!$("dw").classList.contains("on"))return;$("dw").classList.remove("on");idle=performance.now();lastFocus?.focus?.()}
+function close(){if(!$("dw").classList.contains("on"))return;SND.play("close");$("dw").classList.remove("on");idle=performance.now();lastFocus?.focus?.()}
 $("bk").onclick=close;
 const cardURL=i=>`${SITE}#card-${no(i)}`;
-function toggleFav(i){const id=R[i][0];if(FAV.has(id))FAV.delete(id);else FAV.add(id);saveFav();toast(FAV.has(id)?`★ ${R[i][1]} — 내 카드에 담았어요`:`${R[i][1]} — 내 카드에서 뺐어요`);
+function toggleFav(i){const id=R[i][0];SND.play(FAV.has(id)?"unfav":"fav");if(FAV.has(id))FAV.delete(id);else FAV.add(id);saveFav();toast(FAV.has(id)?`★ ${R[i][1]} — 내 카드에 담았어요`:`${R[i][1]} — 내 카드에서 뺐어요`);
  $("fvn").textContent=FAV.size||"";for(const nd of nodes)if(nd.idx===i)nd.idx=-1;
  if(st.fav){const keep=$("dw").classList.contains("on");apply();if(keep&&!FAV.has(id))close()}else{showCur();$("grid").querySelectorAll(".it").forEach(()=>{})}
  if($("dw").classList.contains("on")&&curI===i)fill(i)}
@@ -1352,6 +1360,50 @@ apply();$("fvn").textContent=FAV.size||"";try{localStorage.removeItem("skillcard
 // 모바일 단계 넘기기 점
 for(const sel of [".mkg",".how"]){const box=document.querySelector(sel);if(!box)continue;const n=box.children.length,d=document.createElement("div");d.className="swd";d.innerHTML=Array.from({length:n},(_,j)=>`<i class="${j?"":"on"}"></i>`).join("");box.after(d);
  box.addEventListener("scroll",()=>{const k=Math.round(box.scrollLeft/(box.children[0].offsetWidth+12));[...d.children].forEach((x,j)=>x.classList.toggle("on",j===k))},{passive:true})}
+
+// ---------- 소리 ----------
+const SND=(()=>{let on=true;try{on=localStorage.getItem("skillcard-sound")!=="off"}catch(_){}
+ let ac=null,master,sfx,bgm,bgmOn=false,timer=null,next=0,step16=0,last=0;
+ const init=()=>{if(ac)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ac=new AC();
+  master=ac.createGain();master.gain.value=on?1:0;master.connect(ac.destination);
+  sfx=ac.createGain();sfx.gain.value=.55;sfx.connect(master);
+  bgm=ac.createGain();bgm.gain.value=0;const lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2600;bgm.connect(lp);
+  const dl=ac.createDelay();dl.delayTime.value=.33;const fb=ac.createGain();fb.gain.value=.28;const wet=ac.createGain();wet.gain.value=.22;
+  lp.connect(master);lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(master)};
+ const tone=(f,t0,dur,type,vol,dest,att=.006)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+att);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g);g.connect(dest);o.start(t0);o.stop(t0+dur+.05);return o};
+ const fx={
+  tick:()=>{const t=ac.currentTime;tone(1320,t,.05,"triangle",.12,sfx,.002)},
+  click:()=>{const t=ac.currentTime;tone(880,t,.07,"sine",.16,sfx,.002)},
+  open:()=>{const t=ac.currentTime;tone(523,t,.18,"triangle",.14,sfx);tone(784,t+.06,.22,"triangle",.13,sfx);tone(1047,t+.12,.3,"sine",.1,sfx)},
+  close:()=>{const t=ac.currentTime;tone(784,t,.12,"triangle",.1,sfx);tone(523,t+.06,.18,"sine",.09,sfx)},
+  copy:()=>{const t=ac.currentTime;tone(1047,t,.12,"sine",.13,sfx);tone(1568,t+.08,.26,"sine",.11,sfx)},
+  fav:()=>{const t=ac.currentTime;[1319,1568,2093].forEach((f,j)=>tone(f,t+j*.05,.22,"sine",.09,sfx))},
+  unfav:()=>{const t=ac.currentTime;tone(988,t,.1,"sine",.1,sfx);tone(740,t+.06,.16,"sine",.08,sfx)},
+  soft:()=>{const t=ac.currentTime;tone(660,t,.09,"sine",.1,sfx)}};
+ // 배경음: C-Am-F-G 펜타토닉 아르페지오 + 부드러운 패드
+ const CH=[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,67]],ARP=[0,2,1,3,2,1,3,2],BPM=96,SIX=60/BPM/2;
+ const mf=m=>440*Math.pow(2,(m-69)/12);
+ const sched=()=>{while(next<ac.currentTime+.25){const bar=Math.floor(step16/8)%4,ch=CH[bar],s=step16%8;
+   if(s%2===0||Math.random()<.55){const n=ch[ARP[s]]+12+(s===6&&Math.random()<.3?12:0);tone(mf(n),next,.42,"triangle",.045,bgm,.01)}
+   if(s===0){ch.slice(0,3).forEach(n=>tone(mf(n),next,SIX*7.6,"sine",.022,bgm,.35));tone(mf(ch[0]-12),next,SIX*7,"sine",.05,bgm,.04)}
+   if(s===4)tone(mf(ch[0]-12),next,SIX*3,"sine",.03,bgm,.04);
+   next+=SIX;step16++}};
+ const startBgm=()=>{if(!ac||bgmOn||!on||document.hidden)return;bgmOn=true;next=ac.currentTime+.05;bgm.gain.cancelScheduledValues(ac.currentTime);bgm.gain.setTargetAtTime(1,ac.currentTime,.8);timer=setInterval(sched,60);$("sndBtn").classList.add("play")};
+ const stopBgm=()=>{if(!ac||!bgmOn)return;bgmOn=false;bgm.gain.setTargetAtTime(0,ac.currentTime,.2);clearInterval(timer);$("sndBtn").classList.remove("play")};
+ const play=k=>{if(!on||reduceSnd)return;init();if(!ac)return;if(ac.state==="suspended")ac.resume();
+  if(k==="tick"){const n=performance.now();if(n-last<45)return;last=n}fx[k]&&fx[k]()};
+ const reduceSnd=false;
+ const unlock=()=>{if(!on)return;init();if(!ac)return;ac.resume().then(startBgm)};
+ addEventListener("pointerdown",unlock,{once:true,capture:true});addEventListener("keydown",unlock,{once:true,capture:true});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)stopBgm();else if(on&&ac)startBgm()});
+ const set=v=>{on=v;try{localStorage.setItem("skillcard-sound",v?"on":"off")}catch(_){}$("sndBtn").setAttribute("aria-pressed",v);
+  if(v){init();if(!ac)return;ac.resume();master.gain.setTargetAtTime(1,ac.currentTime,.05);startBgm();fx.click()}else if(ac){master.gain.setTargetAtTime(0,ac.currentTime,.05);stopBgm()}};
+ $("sndBtn").setAttribute("aria-pressed",on);
+ $("sndBtn").onclick=()=>set(!on);
+ document.addEventListener("keydown",e=>{if((e.key=="m"||e.key=="M"||e.key=="ㅡ")&&!e.ctrlKey&&!e.metaKey&&!e.target.matches("input,textarea"))set(!on)});
+ document.addEventListener("click",e=>{const b=e.target.closest("button,a,.chip,.it");if(!b||b.id=="sndBtn"||b.closest(".ring,#more,.cpb,#qc2,#qcopy,#mkcp,.fvb,#pfv,#fvb,[data-close]"))return;play("click")},true);
+ return {play};})();
 // 첫 방문 안내
 {let seen=false;try{seen=localStorage.getItem("skillcard-hello")=="1"}catch(_){}
  const hello=$("ovHello");
