@@ -773,6 +773,11 @@ body{overflow:hidden}
 .blog>span:last-child{width:32px;height:32px;border-radius:9px;background:color-mix(in srgb,var(--acc) 13%,var(--sur));display:grid;place-items:center;font-weight:900}
 .blog:hover>span:last-child{transform:none;background:color-mix(in srgb,var(--acc) 22%,var(--sur))}
 @media(max-width:760px){.hgrp{height:38px;padding:2px}.hgrp .hbtn{width:29px;height:32px}.hgrp .hbtn svg{width:17px;height:17px}.hsep{margin:0;height:16px}}
+
+.mrow{grid-template-columns:1fr auto auto}
+.fvall{min-height:38px;padding:0 16px;font-size:14px;white-space:nowrap;background:var(--acc);border-color:var(--acc);color:#fff}
+.fvall[hidden]{display:none}
+@media(max-width:760px){.fvall{min-height:34px;padding:0 12px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -795,7 +800,7 @@ body{overflow:hidden}
 <main class="mn">
 <div class="stage" id="stage" aria-hidden="true"><div class="floor"></div><div class="ring" id="ring"></div></div>
 </main>
-<footer class="bt"><div class="cap" id="cap" aria-live="polite"></div><div class="mrow"><div class="map" id="map" role="slider" aria-label="카드 위치 — 누르거나 끌어서 이동" tabindex="0"></div><span class="cnt" id="cnt"></span></div><p class="kh">방향키 이동 · Space 선택 · C 복사 · / 찾기 · F 즐겨찾기</p><p class="hint"><span class="hm"><a href="https://blog.naver.com/tech_engineer_ai" target="_blank" rel="noopener noreferrer" style="color:var(--acc)">made by 공학하는 기술쌤 ↗</a></span></p></footer>
+<footer class="bt"><div class="cap" id="cap" aria-live="polite"></div><div class="mrow"><div class="map" id="map" role="slider" aria-label="카드 위치 — 누르거나 끌어서 이동" tabindex="0"></div><span class="cnt" id="cnt"></span><button class="btn pri fvall" id="fvAll" type="button" hidden>★ 내 카드 모두 복사</button></div><p class="kh">방향키 이동 · Space 선택 · C 복사 · / 찾기 · F 즐겨찾기</p><p class="hint"><span class="hm"><a href="https://blog.naver.com/tech_engineer_ai" target="_blank" rel="noopener noreferrer" style="color:var(--acc)">made by 공학하는 기술쌤 ↗</a></span></p></footer>
 </div>
 
 <div class="ov" id="ovList" role="dialog" aria-modal="true" aria-labelledby="lt"><div class="ovb" data-close></div><div class="ovs"><div class="ovh"><div><h3 class="sec" id="lt">전체 목록</h3><p class="sub" id="lc"></p></div><button class="btn rd" data-close aria-label="닫기">✕</button></div><div class="grid" id="grid"></div></div></div>
@@ -1297,7 +1302,7 @@ document.addEventListener("keydown",e=>{if(e.key=="/"&&!e.target.matches("input"
 function apply(){
  const q=st.q.trim().toLowerCase();
  L=R.map((_,i)=>i).filter(i=>{const r=R[i];return(st.cat=="all"||r[2]==st.cat)&&(!st.rec||r[6])&&(!st.easy||r[5]=="a")&&(!st.offi||isOff(r))&&(!st.fav||FAV.has(r[0]))&&(!q||(r[0]+r[1]+r[3]+r[4]+C[r[2]][0]+srcName(r)).toLowerCase().includes(q))});
- build();$("tot").textContent=L.length;$("rc").innerHTML=`<b>${L.length}</b>장`;$("rs").hidden=!(st.q||st.rec||st.offi||st.easy||st.fav||st.cat!="all");
+ build();updFvAll();$("tot").textContent=L.length;$("rc").innerHTML=`<b>${L.length}</b>장`;$("rs").hidden=!(st.q||st.rec||st.offi||st.easy||st.fav||st.cat!="all");
  $("map").innerHTML=L.map(i=>`<i style="--k:${C[R[i][2]][1]}"></i>`).join("");
  $("lc").textContent=`${L.length}장 · 누르면 링이 그 카드로 돌아가요 · 위쪽 검색·필터가 그대로 적용돼요`;
  $("grid").innerHTML=L.length?L.map((i,k)=>{const r=R[i];return `<button class="it" data-k="${k}" style="--k:${C[r[2]][1]}"><span class="ic">${svg(r[2])}</span><b>${esc(r[1])}${FAV.has(r[0])?' <span class="star">★</span>':""}</b><s>No.${no(i)} · ${esc(r[0])}</s></button>`}).join(""):'<p class="empty">찾는 스킬이 없어요.</p>';
@@ -1407,6 +1412,10 @@ function aiBodyHTML(){const n=FAV.size,d=n?"":" disabled";return `<div class="ai
 $("openAI").onclick=()=>{$("aiBody").innerHTML=aiBodyHTML();$("aiCopyList").onclick=e=>copy(AIASK+"\n\n"+handText(),e.currentTarget);$("aiCopyLink").onclick=e=>copy(pickURL(),e.currentTarget);$("aiCopyCmd").onclick=e=>copy(aiCmd(),e.currentTarget);ovOpen("ovAI")};
 {const pk=new URLSearchParams(location.search).get("pick");if(pk){const ids=pk.split(",").map(x=>x.trim()).filter(x=>R.some(r=>r[0]==x));if(ids.length){FAV=new Set(ids);try{localStorage.setItem("skillcard-fav",JSON.stringify(ids))}catch(_){}setTimeout(()=>toast(`링크로 받은 스킬 ${ids.length}개를 내 카드에 담았어요`),900)}try{history.replaceState(null,"",location.pathname+location.hash)}catch(_){}}}
 updHand();
+
+function fvAllText(){const rs=favRows();return `내 카드 ${rs.length}개 · AI 채팅용 프롬프트\n\n`+rs.map((r,k)=>`[${k+1}] ${r[1]} (/${r[0]})\n${prompts(r).ai}`).join("\n\n")}
+function updFvAll(){const b=$("fvAll");if(!b)return;const on=st.fav&&FAV.size>0;b.hidden=!on;if(on)b.textContent=`★ 내 카드 ${FAV.size}장 모두 복사`}
+$("fvAll").onclick=e=>{copy(fvAllText(),e.currentTarget);toast(`내 카드 ${FAV.size}장의 AI 채팅용 프롬프트를 한 번에 복사했어요`)};
 apply();$("fvn").textContent=FAV.size||"";try{localStorage.removeItem("skillcard-view")}catch(_){}requestAnimationFrame(frame);openHash();
 
 
