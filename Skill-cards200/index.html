@@ -778,6 +778,12 @@ body{overflow:hidden}
 .fvall{min-height:38px;padding:0 16px;font-size:14px;white-space:nowrap;background:var(--acc);border-color:var(--acc);color:#fff}
 .fvall[hidden]{display:none}
 @media(max-width:760px){.fvall{min-height:34px;padding:0 12px;font-size:13px}}
+
+.stv{display:block;width:1em;height:1em;flex:none}
+.em .fv .stv{width:62%;height:62%}
+.em .fv .stv path{fill:#f5b301!important;stroke:#f5b301!important}
+.app .cap .fvb,#fvb{padding:0!important;justify-content:center;align-items:center;gap:0}
+#fvb .stv{width:18px;height:18px}
 </style>
 </head>
 <body>
@@ -1108,6 +1114,7 @@ function setTheme(k,announce){ti=k;const [id,name,acc,bg]=THEMES[k];if(id=="clas
  const paint=()=>{const u=tint(acc);$("fav").href=u;$("av").src=u};avImg.decode().then(paint).catch(()=>{});}
 setTheme(ti);
 $("brand").onclick=()=>{setTheme((ti+1)%THEMES.length,true);const a=$("av");a.classList.remove("bump");void a.offsetWidth;a.classList.add("bump")};
+const STAR=f=>`<svg class="stv" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.75 5.57 6.15.9-4.45 4.33 1.05 6.12L12 16.83l-5.5 2.89 1.05-6.12L3.1 9.27l6.15-.9z" fill="${f?"currentColor":"none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])).replace(/·/g,"\u2060·\u2060");
 const OFF=/^(anthropics|supabase|microsoft|google|remotion-dev|prisma|neondatabase|vercel-labs|vercel|shadcn|heygen-com)\//;
 const isOff=r=>r[7]==""||r[7][0]=="~"||OFF.test(r[7]);
@@ -1189,7 +1196,7 @@ const SCN=R.map(r=>{const s=r[0];for(const [re,k] of RULES)if(re.test(s))return 
 const scene=i=>`<div class="sc s-${SCN[i]}">${SC[SCN[i]](R[i])}</div>`;
 
 function front(i){const r=R[i];
- return `<div class="em"><span class="no">No.${no(i)}</span><span class="tg">${esc(C[r[2]][0])}</span>${FAV.has(r[0])?'<span class="fv">★</span>':""}${scene(i)}</div><div class="bd"><div class="tt">${esc(r[1])}</div><div class="cd">/${esc(r[0])}</div><div class="ds">${esc(r[3])}</div><div class="ft">${r[6]?'<span class="bg r">추천</span>':""}${isOff(r)?'<span class="bg o">공식</span>':""}<span class="bg">${r[5]=="a"?"누구나":"개발자용"}</span></div></div><div class="sh"></div>`}
+ return `<div class="em"><span class="no">No.${no(i)}</span><span class="tg">${esc(C[r[2]][0])}</span>${FAV.has(r[0])?`<span class="fv">${STAR(1)}</span>`:""}${scene(i)}</div><div class="bd"><div class="tt">${esc(r[1])}</div><div class="cd">/${esc(r[0])}</div><div class="ds">${esc(r[3])}</div><div class="ft">${r[6]?'<span class="bg r">추천</span>':""}${isOff(r)?'<span class="bg o">공식</span>':""}<span class="bg">${r[5]=="a"?"누구나":"개발자용"}</span></div></div><div class="sh"></div>`}
 function back(i){const r=R[i];return `${svg(r[2])}<div class="k1">No.${no(i)}</div><div><div class="k2">AI SKILL<br>CARD</div><div class="k3">공학하는 기술쌤</div></div><div class="sh"></div>`}
 const card=(i,cls="")=>`<div class="c ${cls}" style="--k:${C[R[i][2]][1]}"><div class="fa">${front(i)}</div><div class="ba">${back(i)}</div></div>`;
 
@@ -1245,7 +1252,7 @@ function showCur(){
  if(!n){$("cap").innerHTML='<p class="empty">찾는 스킬이 없어요. 다른 낱말로 검색하거나 필터를 풀어 보세요.</p>';$("cnt").textContent="0 / 0";return}
  const i=L[cur],r=R[i],c=cmd(r);
  document.documentElement.style.setProperty("--hue",C[r[2]][1]);
- $("cap").innerHTML=`<span class="chipc"><span class="dot" style="background:currentColor"></span>${esc(C[r[2]][0])}${r[6]?" · 추천":""}${FAV.has(r[0])?" · ★":""}</span><span class="nm2">${esc(r[1])}</span><span class="cd3">/${esc(r[0])}</span><button class="btn pri" id="more">자세히 보기<kbd>Space</kbd></button><button class="btn" id="qc2">AI 프롬프트 복사<kbd>C</kbd></button><button class="btn rd fvb${FAV.has(r[0])?" on":""}" id="fvb" aria-pressed="${FAV.has(r[0])}" title="즐겨찾기 (F)">${FAV.has(r[0])?"★":"☆"}</button>`;
+ $("cap").innerHTML=`<span class="chipc"><span class="dot" style="background:currentColor"></span>${esc(C[r[2]][0])}${r[6]?" · 추천":""}${FAV.has(r[0])?" · ★":""}</span><span class="nm2">${esc(r[1])}</span><span class="cd3">/${esc(r[0])}</span><button class="btn pri" id="more">자세히 보기<kbd>Space</kbd></button><button class="btn" id="qc2">AI 프롬프트 복사<kbd>C</kbd></button><button class="btn rd fvb${FAV.has(r[0])?" on":""}" id="fvb" aria-pressed="${FAV.has(r[0])}" title="즐겨찾기 (F)">${STAR(FAV.has(r[0]))}</button>`;
  $("fvb").onclick=()=>toggleFav(i);
  $("qc2").onclick=e=>{copy(prompts(r).ai,e.currentTarget);toast("AI 채팅용 프롬프트를 복사했어요")};
  $("more").onclick=()=>{const nd=nodes.find(o=>o.idx===i&&Math.abs(o.i-p)<.5);open(i,nd)};
