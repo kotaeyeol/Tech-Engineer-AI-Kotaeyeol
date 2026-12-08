@@ -13,65 +13,58 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;height:100dvh;overflow:hidden;font:15px/1.55 'Noto Sans KR',system-ui,sans-serif;color:var(--ink);background:#d6eef2}
-#scene{position:fixed;top:0;right:0;bottom:0;left:400px}
+#scene{position:fixed;inset:0}
 #scene canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
-.side{word-break:keep-all;position:fixed;left:0;top:0;bottom:0;width:400px;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:auto}
-.side header{padding:22px 22px 14px}
-.grp{display:inline-block;font:700 13px 'Noto Sans KR';color:#fff;background:var(--sea);padding:3px 10px;border-radius:999px;margin-bottom:10px}
-h1{font:400 32px/1.08 'Do Hyeon',sans-serif;margin:0 0 8px;text-wrap:balance;word-break:keep-all}
-.side header p{margin:0;color:var(--sub);font-size:14px}
-.status{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 22px 14px}
-.st{background:var(--chip);border-radius:12px;padding:8px 11px}
-.st span{display:block;font-size:12px;color:var(--sub)}
-.st b{font-size:15px}
-.st b.warn{color:#d9480f}
-.ctrls{display:flex;flex-wrap:wrap;gap:6px;padding:0 22px 16px;border-bottom:1px solid var(--line)}
+.card{background:var(--card);border-radius:16px;box-shadow:0 10px 34px rgba(10,20,40,.16)}
 button{font:inherit}
-.btn{min-height:40px;padding:0 13px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer;font-size:14px;font-weight:500}
-.btn.exp{border-color:var(--sea);color:var(--sea);font-weight:700;background:transparent}
-.btn[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
-.btn:focus-visible,.tag:focus-visible,.zone:focus-visible{outline:3px solid var(--buoy);outline-offset:2px}
-.info{padding:18px 22px 28px}
-.info h2{font:400 26px/1.15 'Do Hyeon',sans-serif;margin:0 0 6px;display:flex;gap:10px;align-items:center}
-.lead{margin:0 0 12px;color:var(--sub)}
-.parts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;padding:0;list-style:none}
-.parts li{font-size:13px;padding:4px 10px;border-radius:8px;background:var(--chip)}
-.info h3{font:700 13px 'Noto Sans KR',sans-serif;margin:16px 0 6px;color:var(--sub)}
-.info ol{margin:0;padding-left:20px}.info li{margin-bottom:3px}
-pre{margin:0;font:12.5px/1.6 ui-monospace,Menlo,Consolas,monospace;background:var(--chip);border-radius:10px;padding:10px 12px;overflow-x:auto}
-.eco{margin-top:16px;padding:10px 12px;border-radius:10px;background:var(--eco);font-size:14px}
-.eco b{display:block;font-size:13px;margin-bottom:2px}
-.try{margin-top:12px;font-size:14px;padding:10px 12px;border-radius:10px;border:1.5px dashed var(--sea)}
-.note{margin-top:14px;font-size:13px;color:var(--sub)}
-.n{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--buoy);color:#fff;font:700 14px 'Noto Sans KR',sans-serif}
-.dock{position:fixed;left:calc(400px + (100vw - 400px)/2);transform:translateX(-50%);bottom:16px;display:flex;gap:6px;padding:6px;background:var(--card);border-radius:999px;box-shadow:0 8px 28px rgba(0,40,50,.18);max-width:calc(100vw - 432px);overflow-x:auto}
+.btn{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer;font-size:13px;font-weight:500}
+.btn:focus-visible,.tag:focus-visible,.zone:focus-visible,.x:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.dock{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:4px;padding:6px;border-radius:999px;max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none}
 .zone{display:flex;align-items:center;gap:6px;flex:none;min-height:40px;padding:0 13px 0 6px;border-radius:999px;border:0;background:transparent;color:var(--ink);cursor:pointer;font-size:13px;font-weight:500;white-space:nowrap}
-.zone .n{width:26px;height:26px;font-size:13px}
-.zone[aria-current=true]{background:var(--sea);color:#fff}
 .tags{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .tags.off{display:none}
-.tag{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:6px;padding:3px 11px 3px 3px;border-radius:999px;border:0;background:rgba(255,255,255,.96);color:#10282b;font-size:13px;font-weight:700;box-shadow:0 3px 12px rgba(0,0,0,.2);cursor:pointer;white-space:nowrap;will-change:transform}
-.tag .n{width:24px;height:24px;font-size:12px}
+.tag{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:6px;padding:3px 11px 3px 3px;border-radius:999px;border:0;background:rgba(255,255,255,.96);color:#1d2230;font-size:13px;font-weight:700;box-shadow:0 3px 12px rgba(0,0,0,.2);cursor:pointer;white-space:nowrap;will-change:transform}
+.pop{position:fixed;right:16px;top:50%;transform:translateY(-50%);width:min(380px,calc(100vw - 32px));padding:16px 18px 16px;display:none;overflow:hidden;word-break:keep-all}
+.pop.show{display:block}
+.pop header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.pop h2{margin:0;flex:1;font-size:22px;line-height:1.15}
+.x{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:var(--chip);color:var(--ink);cursor:pointer;font-size:17px;line-height:1}
+.one{margin:0 0 10px;font-size:14.5px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 12px;padding:0;list-style:none}
+.chips li{font-size:12.5px;padding:3px 9px;border-radius:7px;background:var(--chip)}
+.rule{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;align-items:baseline;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);font-size:14px;line-height:1.45}
+.rule b{font-size:12px;color:var(--sea);white-space:nowrap}
+.rule hr{grid-column:1/-1;border:0;border-top:1px dashed var(--line);margin:5px 0}
+.tip{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--sub)}
+.eco{margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--eco);font-size:13.5px;line-height:1.45}
+.err{position:fixed;inset:0;display:none;place-items:center;padding:24px;text-align:center}
+@media(max-width:700px){.pop{left:8px;right:8px;width:auto;top:auto;bottom:66px;transform:none;padding:13px 14px}.pop h2{font-size:19px}.one{font-size:13.5px;margin-bottom:8px}.chips{margin-bottom:9px}.rule{font-size:13px;padding:8px 10px}.eco{font-size:12.5px;margin-top:8px}.tip{font-size:12.5px;margin-top:6px}.zone .t{display:none}.zone{padding:0 6px}.dock{bottom:10px}}
+.head{position:fixed;left:16px;top:16px;width:min(480px,calc(100vw - 440px));padding:13px 15px;word-break:keep-all}
+.ttl{display:flex;align-items:center;gap:10px}
+.grp{flex:none;font:700 13px 'Noto Sans KR';color:#fff;background:var(--sea);padding:3px 10px;border-radius:999px}
+h1{font:400 24px/1.1 'Do Hyeon',sans-serif;margin:0}
+.head small{display:block;color:var(--sub);font-size:12.5px;margin:5px 0 0}
+.status{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}
+.st{display:inline-flex;gap:5px;align-items:baseline;background:var(--chip);border-radius:999px;padding:4px 10px;font-size:12.5px;color:var(--sub)}
+.st b{color:var(--ink);font-size:13px}.st b.warn{color:#d9480f}
+.ctrls{display:flex;flex-wrap:wrap;gap:6px}
+.btn.exp{border-color:var(--sea);color:var(--sea);font-weight:700;background:transparent}
+.btn[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.n{display:inline-grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--buoy);color:#fff;font:700 13px 'Noto Sans KR',sans-serif}
+.tag{color:#10282b}.tag .n{width:24px;height:24px;font-size:12px}
+.zone[aria-current=true]{background:var(--sea);color:#fff}
 .tag[aria-current=true]{background:#0f766e;color:#fff}
-.err{position:fixed;inset:0;display:none;place-items:center;padding:24px;text-align:center;background:#d6eef2}
-@media(max-width:860px){#scene{left:0;bottom:48dvh}.side{top:auto;height:48dvh;width:auto;right:0;border-right:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0}.side header{padding:16px 16px 10px}h1{font-size:24px}.side header p{display:none}.status{padding:0 16px 10px;grid-template-columns:repeat(4,minmax(0,1fr))}.st{padding:6px 8px}.st b{font-size:13px}.ctrls{padding:0 16px 12px}.info{padding:14px 16px 24px}.dock{left:50%;bottom:calc(48dvh + 10px);max-width:calc(100vw - 20px)}}
-@media(max-width:520px){.status{grid-template-columns:repeat(2,minmax(0,1fr))}.btn{min-height:38px;padding:0 10px;font-size:13px}.zone .t{display:none}.zone{padding:0 6px}}
+.pop h2{font-family:'Do Hyeon',sans-serif;font-weight:400}
+.err{background:#d6eef2}
+@media(max-width:700px){.head{left:8px;right:8px;top:8px;width:auto;padding:9px 11px}h1{font-size:19px}.head small{display:none}.status{margin:7px 0}.st{padding:3px 8px;font-size:12px}.st b{font-size:12px}.btn{min-height:34px;padding:0 10px;font-size:12.5px}}
 @media(prefers-reduced-motion:reduce){.tag{will-change:auto}}
 </style></head><body>
 <div id="scene" aria-label="2반이 만든 해안 스마트 시티 모형의 3D 디지털 모형"></div>
 <div class="tags" id="tags"></div>
-<aside class="side">
-  <header>
-    <span class="grp">2반</span>
-    <h1>바다를 품은 기후 적응 해안 도시</h1>
-    <p>2반이 폼보드 땅과 파란 우드락 바다, 아이스크림 막대 다리, 페트병 물탱크로 실제 제작한 모형을 3D 디지털 모형으로 옮겼습니다. 마이크로비트 6대가 밀물, 비, 흔들림에 반응합니다.</p>
-  </header>
-  <div class="status" aria-live="polite">
-    <div class="st"><span>수문</span><b id="stGate">열림</b></div>
-    <div class="st"><span>다리</span><b id="stBridge">정상 통행</b></div>
-    <div class="st"><span>빗물 탱크</span><b id="stTank">30%</b></div>
-    <div class="st"><span>파력 발전</span><b id="stWave">0%</b></div>
-  </div>
+<header class="head card">
+  <div class="ttl"><span class="grp">2반</span><h1>바다를 품은 기후 적응 해안 도시</h1></div>
+  <small>2반이 실제 제작한 모형을 3D로 옮겼어요 · 번호나 모형을 누르면 설명이 떠요</small>
+  <div class="status" aria-live="polite"><span class="st">수문 <b id="stGate">열림</b></span><span class="st">다리 <b id="stBridge">정상 통행</b></span><span class="st">빗물 탱크 <b id="stTank">30%</b></span><span class="st">파력 발전 <b id="stWave">0%</b></span></div>
   <div class="ctrls">
     <button class="btn exp" id="bTide" aria-pressed="false">밀물 만들기</button>
     <button class="btn exp" id="bRain" aria-pressed="false">비 내리기</button>
@@ -80,9 +73,9 @@ pre{margin:0;font:12.5px/1.6 ui-monospace,Menlo,Consolas,monospace;background:va
     <button class="btn" id="bTag" aria-pressed="true">이름표</button>
     <button class="btn" id="bHome">처음 시점</button>
   </div>
-  <div class="info" id="info"></div>
-</aside>
-<nav class="dock" id="zones" aria-label="구역 선택"></nav>
+</header>
+<nav class="dock card" id="zones" aria-label="구역 선택"></nav>
+<div class="pop card" id="pop" role="dialog" aria-labelledby="popT"></div>
 <div class="err" id="err">3D 라이브러리를 불러오지 못했습니다. 새로고침해 주세요.</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -90,83 +83,27 @@ pre{margin:0;font:12.5px/1.6 ui-monospace,Menlo,Consolas,monospace;background:va
 <script>
 {
 const ZONES=[
-{name:'방재 관제소',pos:[1.8,3.9,-5.2],lead:'도시 곳곳의 마이크로비트가 보내는 위험 신호를 받아 경광등과 경보음으로 알리는 곳입니다.',parts:['마이크로비트 V2','라디오(무선) 통신','내장 스피커','빨간 LED 경광등','우드락 원형 타워'],steps:['수문·다리·정류장 마이크로비트가 라디오 그룹 2로 상태를 보냅니다.','“FLOOD”나 “SHAKE”를 받으면 경광등을 켜고 경보음을 냅니다.','“SAFE”를 받으면 경보를 끄고 평상시 화면으로 돌아갑니다.'],code:`radio.setGroup(2)
-radio.onReceivedString(function (msg) {
-    if (msg == "FLOOD" || msg == "SHAKE") {
-        basic.showIcon(IconNames.No)
-        pins.digitalWritePin(DigitalPin.P8, 1) // 경광등
-        music.playTone(880, music.beat(BeatFraction.Whole))
-    } else if (msg == "SAFE") {
-        basic.clearScreen()
-        pins.digitalWritePin(DigitalPin.P8, 0)
-    }
-})`,eco:'위험을 한곳에서 빨리 알려 주민이 미리 대피하고 피해를 줄일 수 있습니다.',tr:'‘밀물 만들기’나 ‘다리 흔들기’를 누르면 관제소 경광등이 켜져요.'},
-{name:'자동 수문·방조제',pos:[-1,2.1,2.5],lead:'바닷물이 차오르면 수위 센서가 감지해 수문을 닫고, 물이 빠지면 다시 엽니다.',parts:['수위(물 높이) 센서','서보모터 SG90','마이크로비트 + 확장 보드','우드락 방조제','폼보드 수문'],steps:['수위 센서는 물에 잠긴 길이가 길수록 값이 커집니다.','값이 500을 넘으면 서보모터가 수문을 내려 닫고 관제소에 “FLOOD”를 보냅니다.','값이 낮아지면 수문을 올리고 “SAFE”를 보냅니다. 센서 위쪽 회로와 마이크로비트는 물에 닿지 않게 합니다.'],code:`radio.setGroup(2)
-basic.forever(function () {
-    let level = pins.analogReadPin(AnalogPin.P1) // 수위 센서
-    if (level > 500) {
-        pins.servoWritePin(AnalogPin.P0, 0)  // 수문 닫기
-        radio.sendString("FLOOD")
-    } else {
-        pins.servoWritePin(AnalogPin.P0, 90) // 수문 열기
-        radio.sendString("SAFE")
-    }
-    basic.pause(1000)
-})`,eco:'해수면 상승과 태풍 해일에서 마을과 수로를 지키는 기후 적응 기술입니다.',tr:'‘밀물 만들기’를 누르고 수로 물높이와 수문을 지켜보세요.'},
-{name:'파력 발전 부표',pos:[6.5,1.7,4.6],lead:'파도에 출렁이는 부표가 막대를 움직여 DC 모터를 돌리고 전기를 만듭니다.',parts:['DC 모터 2개(발전기 역할)','페트병 뚜껑 부표','아이스크림 막대 연결대','저항(전압 나누기)','점퍼선'],steps:['부표가 오르내리면 연결대가 모터 축을 돌립니다.','모터에서 생긴 전압을 저항으로 3V 아래로 나눠 P0 핀으로 읽습니다.','읽은 값을 LED 막대그래프로 보여 주고 관제소로 보냅니다.'],code:`radio.setGroup(2)
-basic.forever(function () {
-    let power = pins.analogReadPin(AnalogPin.P0) // 발전 전압
-    led.plotBarGraph(power, 1023)
-    radio.sendValue("wave", power)
-    basic.pause(300)
-})`,eco:'끊임없이 치는 파도로 화석 연료 없이 전기를 만듭니다. 밀물 때는 파도가 커져요.',tr:'밀물이 되면 파도가 커지고 발전량도 늘어나요.'},
-{name:'스마트 버스정류장',pos:[4.3,2.1,-1.75],lead:'사람이 오면 안내판이 켜지고, 버튼으로 저상버스를 요청할 수 있는 정류장입니다.',parts:['인체 감지(PIR) 센서','LED 안내판','버튼 A(저상버스 요청)','정류장 지붕 태양광 패널','라디오 통신'],steps:['PIR 센서가 사람의 몸에서 나오는 적외선 변화를 감지합니다.','사람이 있을 때만 안내판 LED를 켜고, 없으면 꺼서 전기를 아낍니다.','휠체어 이용자나 어르신이 A 버튼을 누르면 버스에 저상버스 요청을 보냅니다.'],code:`radio.setGroup(2)
-basic.forever(function () {
-    if (pins.digitalReadPin(DigitalPin.P1) == 1) { // 사람 감지
-        pins.digitalWritePin(DigitalPin.P8, 1)      // 안내판 켜기
-    } else {
-        pins.digitalWritePin(DigitalPin.P8, 0)
-    }
-})
-input.onButtonPressed(Button.A, function () {
-    radio.sendString("LOWBUS") // 저상버스 요청
-})`,eco:'대중교통을 편하게 만들어 자동차 이용을 줄이고, 교통약자도 함께 이용합니다.',tr:'정류장에 사람이 나타나면 안내판이 켜지는 모습을 보세요.'},
-{name:'빗물 순환 공원',pos:[-7,1.8,-4.6],lead:'비가 오면 빗물을 페트병 탱크에 모았다가, 비가 그치고 흙이 마르면 그 물로 화단에 물을 줍니다.',parts:['빗물 센서','토양 수분 센서','워터 펌프 + 릴레이','페트병 빗물 탱크','빨대 배수관'],steps:['빗물 센서로 비가 오는지, 토양 수분 센서로 흙이 말랐는지 확인합니다.','비가 그쳤고 흙이 마르면 펌프를 3초 켜 모은 빗물을 줍니다.','센서마다 값의 방향이 다르니 마른 상태와 젖은 상태를 먼저 재 보고 기준값을 정합니다.'],code:`basic.forever(function () {
-    let rain = pins.analogReadPin(AnalogPin.P1) // 빗물 센서
-    let soil = pins.analogReadPin(AnalogPin.P2) // 토양 수분 센서
-    if (rain > 600 && soil < 400) { // 비가 그쳤고 흙이 마르면
-        pins.digitalWritePin(DigitalPin.P12, 1) // 빗물 펌프 켜기
-        basic.pause(3000)
-        pins.digitalWritePin(DigitalPin.P12, 0)
-    }
-    basic.pause(2000)
-})`,eco:'버려지던 빗물을 다시 써 수돗물을 아끼고, 빗물이 한꺼번에 하수도로 몰리는 것을 줄입니다.',tr:'‘비 내리기’로 탱크를 채운 뒤 비를 그쳐 보세요. 펌프가 화단에 물을 줘요.'},
-{name:'흔들림 감지 다리',pos:[-1,1.4,-0.6],lead:'다리 위에 붙인 마이크로비트의 가속도 센서가 강한 흔들림을 느끼면 양쪽 차단봉을 내립니다.',parts:['마이크로비트 내장 가속도 센서','서보모터 차단봉 × 2','부저(내장 스피커)','아이스크림 막대 트러스 다리'],steps:['마이크로비트를 다리에 직접 고정해야 다리의 흔들림을 잴 수 있습니다.','흔들림 세기가 1500을 넘으면 차단봉을 내리고 경보음을 울리며 “SHAKE”를 보냅니다.','5초 뒤 안전하면 차단봉을 다시 올립니다.'],code:`radio.setGroup(2)
-basic.forever(function () {
-    if (input.acceleration(Dimension.Strength) > 1500) { // 강한 흔들림
-        pins.servoWritePin(AnalogPin.P0, 0)   // 차단봉 내리기
-        music.playTone(988, 300)
-        radio.sendString("SHAKE")
-        basic.pause(5000)
-        pins.servoWritePin(AnalogPin.P0, 90)  // 차단봉 올리기
-    }
-})`,eco:'지진이나 강풍에 다리가 흔들릴 때 차량을 먼저 막아 사람의 안전을 지킵니다.',tr:'‘다리 흔들기’를 누르면 버스와 차가 다리 앞에서 멈춰요.'}];
+{name:'방재 관제소',pos:[1.8,3.9,-5.2],one:'곳곳의 마이크로비트가 보낸 위험 신호를 받아 경광등과 경보음으로 알려요.',parts:['마이크로비트 V2','라디오(무선) 통신','내장 스피커','LED 경광등'],rules:[['“FLOOD”나 “SHAKE” 신호를 받으면','경광등 켜기 + 경보음'],['“SAFE” 신호를 받으면','경보 끄기']],tip:'‘밀물 만들기’나 ‘다리 흔들기’를 누르면 경광등이 켜져요.',eco:'위험을 빨리 알려 주민이 미리 대피하고 피해를 줄일 수 있어요.'},
+{name:'자동 수문·방조제',pos:[-1,2.1,2.5],one:'바닷물이 차오르면 수문을 닫아 마을과 수로를 지켜요.',parts:['수위(물 높이) 센서','서보모터 SG90','우드락 방조제','폼보드 수문'],rules:[['수위 센서 값이 500을 넘으면','수문 닫기 + “FLOOD” 전송'],['값이 다시 낮아지면','수문 열기 + “SAFE” 전송']],tip:'‘밀물 만들기’를 누르고 수로의 물높이를 지켜보세요.',eco:'해수면 상승과 해일에 대비하는 기후 적응 기술이에요.'},
+{name:'파력 발전 부표',pos:[6.5,1.7,4.6],one:'출렁이는 부표가 막대로 DC 모터를 돌려 전기를 만들어요.',parts:['DC 모터 × 2','페트병 뚜껑 부표','아이스크림 막대 연결대'],rules:[['부표가 파도에 오르내리면','모터 전압을 P0로 읽어 막대그래프 + 관제소로 전송']],tip:'모터 전압은 저항으로 나눠 3V 아래로 연결해요. 밀물 때는 발전량이 늘어요.',eco:'끊임없이 치는 파도로 화석 연료 없이 전기를 만들어요.'},
+{name:'스마트 버스정류장',pos:[4.3,2.1,-1.75],one:'사람이 오면 안내판이 켜지고, 버튼으로 저상버스를 부를 수 있어요.',parts:['인체 감지(PIR) 센서','LED 안내판','버튼 A','지붕 태양광 패널'],rules:[['사람이 감지되면','안내판 LED 켜기 (없으면 끄기)'],['A 버튼을 누르면','저상버스 요청 “LOWBUS” 전송']],eco:'대중교통을 편하게 만들어 자동차 이용을 줄이고, 교통약자도 함께 이용해요.'},
+{name:'빗물 순환 공원',pos:[-7,1.8,-4.6],one:'빗물을 페트병 탱크에 모았다가, 흙이 마르면 그 물을 화단에 줘요.',parts:['빗물 센서','토양 수분 센서','워터 펌프 + 릴레이','페트병 탱크'],rules:[['비가 그쳤고 흙이 마르면','펌프를 3초 켜서 모은 빗물 주기']],tip:'‘비 내리기’로 탱크를 채운 뒤 비를 그쳐 보세요.',eco:'빗물을 다시 써 수돗물을 아끼고, 하수도로 물이 한꺼번에 몰리는 것을 줄여요.'},
+{name:'흔들림 감지 다리',pos:[-1,1.4,-0.6],one:'다리에 붙인 마이크로비트가 강한 흔들림을 느끼면 양쪽 차단봉을 내려요.',parts:['내장 가속도 센서','서보모터 차단봉 × 2','내장 스피커','아이스크림 막대 다리'],rules:[['흔들림 세기가 1500을 넘으면','차단봉 내리기 + 경보음 + “SHAKE” 전송'],['5초 뒤 안전하면','차단봉 올리기']],tip:'‘다리 흔들기’를 누르면 버스와 차가 다리 앞에서 멈춰요.',eco:'지진이나 강풍 때 차량을 먼저 막아 사람의 안전을 지켜요.'}];
 
 const $=s=>document.querySelector(s);
-const infoEl=$('#info'),tagsEl=$('#tags');
+const tagsEl=$('#tags'),pop=$('#pop');
 $('#zones').innerHTML=ZONES.map((z,i)=>`<button class="zone" data-i="${i}" aria-label="${z.name}"><span class="n">${i+1}</span><span class="t">${z.name}</span></button>`).join('');
 tagsEl.innerHTML=ZONES.map((z,i)=>`<button class="tag" data-i="${i}" aria-label="${z.name}"><span class="n">${i+1}</span><span class="t">${z.name}</span></button>`).join('');
 const tagEls=[...tagsEl.children];
-function show(i){const z=ZONES[i];
-  document.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===i));
-  infoEl.innerHTML=`<h2><span class="n">${i+1}</span>${z.name}</h2><p class="lead">${z.lead}</p><ul class="parts">${z.parts.map(p=>`<li>${p}</li>`).join('')}</ul>
-  <div class="try">${z.tr}</div>
-  <h3>작동 원리</h3><ol>${z.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
-  <h3>MakeCode 코드 예시</h3><pre><code>${z.code.replace(/</g,'&lt;')}</code></pre>
-  <div class="eco"><b>지속가능 포인트</b>${z.eco}</div>
-  <p class="note">코드는 각 장치의 작동 원리를 보여 주는 MakeCode 자바스크립트 예시입니다.</p>`;
-  infoEl.scrollTop=0}
-show(0);
+const mark=i=>document.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===i));
+function show(i){const z=ZONES[i];mark(i);
+  pop.innerHTML=`<header><span class="n">${i+1}</span><h2 id="popT">${z.name}</h2><button class="x" type="button" id="popX" aria-label="설명 닫기">✕</button></header>
+  <p class="one">${z.one}</p><ul class="chips">${z.parts.map(p=>`<li>${p}</li>`).join('')}</ul>
+  <div class="rule">${z.rules.map(([a,b],k)=>`${k?'<hr>':''}<b>만약</b><span>${a}</span><b>그러면</b><span>${b}</span>`).join('')}</div>
+  ${z.tip?`<p class="tip">${z.tip}</p>`:''}<div class="eco">${z.eco}</div>`;
+  pop.classList.add('show');$('#popX').addEventListener('click',hide)}
+function hide(){pop.classList.remove('show');mark(-1)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
 
 if(!window.THREE||!THREE.OrbitControls){$('#err').style.display='grid'}else{
 
@@ -335,6 +272,15 @@ scene.traverse(o=>{if(o.isMesh){o.castShadow=!o.material.transparent;o.receiveSh
 bm.castShadow=false;
 
 /* UI */
+/* 모형을 직접 눌러 구역 고르기 */
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let downXY=null;
+R.domElement.addEventListener('pointerdown',e=>{downXY=[e.clientX,e.clientY]});
+R.domElement.addEventListener('pointerup',e=>{if(!downXY)return;const moved=Math.hypot(e.clientX-downXY[0],e.clientY-downXY[1]);downXY=null;if(moved>6)return;
+  const r=R.domElement.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
+  const hit=ray.intersectObjects(scene.children,true).find(h=>h.object.isMesh&&h.object.visible);
+  let best=-1,bd=2.8;if(hit)ZONES.forEach((z,i)=>{const d=Math.hypot(hit.point.x-z.pos[0],hit.point.z-z.pos[2]);if(d<bd){bd=d;best=i}});
+  if(best>=0)focus(best);else hide()});
+
 const tmpV=V(0,0,0);let goal=null;
 function focus(i){const p=ZONES[i].pos;const t=V(p[0],.6,p[2]);goal={t,p:t.clone().add(V(4.5,5.5,7.5))};setRot(false);show(i)}
 document.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>focus(+b.dataset.i)));
