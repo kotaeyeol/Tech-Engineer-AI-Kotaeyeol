@@ -41,6 +41,14 @@ button{font:inherit}
 @media(max-width:700px){.pop{left:8px;right:8px;width:auto;top:auto;bottom:66px;transform:none;padding:13px 14px}.pop h2{font-size:19px}.one{font-size:13.5px;margin-bottom:8px}.chips{margin-bottom:9px}.rule{font-size:13px;padding:8px 10px}.eco{font-size:12.5px;margin-top:8px}.tip{font-size:12.5px;margin-top:6px}.zone .t{display:none}.zone{padding:0 6px}.dock{bottom:10px}}
 .head{position:fixed;left:16px;top:16px;width:min(480px,calc(100vw - 440px));padding:13px 15px;word-break:keep-all}
 .ttl{display:flex;align-items:center;gap:10px}
+.fold{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:500 12.5px 'Noto Sans KR',sans-serif;cursor:pointer;white-space:nowrap}
+.fold:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.fold i{font-style:normal;font-size:11px;transition:transform .2s}
+.head.min .fx{display:none}
+.head.min{width:auto;max-width:calc(100vw - 32px)}
+.head.min .fold i{transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){.fold i{transition:none}}
+
 .grp{flex:none;font:700 13px 'Noto Sans KR';color:#fff;background:var(--sea);padding:3px 10px;border-radius:999px}
 h1{font:400 24px/1.1 'Do Hyeon',sans-serif;margin:0}
 .head small{display:block;color:var(--sub);font-size:12.5px;margin:5px 0 0}
@@ -62,8 +70,8 @@ h1{font:400 24px/1.1 'Do Hyeon',sans-serif;margin:0}
 <div id="scene" aria-label="2반이 만든 해안 스마트 시티 모형의 3D 디지털 모형"></div>
 <div class="tags" id="tags"></div>
 <header class="head card">
-  <div class="ttl"><span class="grp">2반</span><h1>바다를 품은 기후 적응 해안 도시</h1></div>
-  <small>2반이 실제 제작한 모형을 3D로 옮겼어요 · 번호나 모형을 누르면 설명이 떠요</small>
+  <div class="ttl"><span class="grp">2반</span><h1>바다를 품은 기후 적응 해안 도시</h1><button class="fold" type="button" id="bFold" aria-expanded="true" aria-controls="headMore">접기 <i aria-hidden="true">▴</i></button></div>
+  <div id="headMore" class="fx"><small>2반이 실제 제작한 모형을 3D로 옮겼어요 · 번호나 모형을 누르면 설명이 떠요</small>
   <div class="status" aria-live="polite"><span class="st">수문 <b id="stGate">열림</b></span><span class="st">다리 <b id="stBridge">정상 통행</b></span><span class="st">빗물 탱크 <b id="stTank">30%</b></span><span class="st">파력 발전 <b id="stWave">0%</b></span></div>
   <div class="ctrls">
     <button class="btn exp" id="bTide" aria-pressed="false">밀물 만들기</button>
@@ -72,7 +80,7 @@ h1{font:400 24px/1.1 'Do Hyeon',sans-serif;margin:0}
     <button class="btn" id="bRot" aria-pressed="true">자동 회전</button>
     <button class="btn" id="bTag" aria-pressed="true">이름표</button>
     <button class="btn" id="bHome">처음 시점</button>
-  </div>
+  </div></div>
 </header>
 <nav class="dock card" id="zones" aria-label="구역 선택"></nav>
 <div class="pop card" id="pop" role="dialog" aria-labelledby="popT"></div>
@@ -104,6 +112,12 @@ function show(i){const z=ZONES[i];mark(i);
   pop.classList.add('show');$('#popX').addEventListener('click',hide)}
 function hide(){pop.classList.remove('show');mark(-1)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+/* 제목 창 접기·펼치기 */
+{const head=document.querySelector('.head'),fb=document.getElementById('bFold'),K='sc-class2-head-min';
+ const setMin=m=>{head.classList.toggle('min',m);fb.setAttribute('aria-expanded',!m);fb.firstChild.textContent=m?'펼치기 ':'접기 ';try{localStorage.setItem(K,m?'1':'0')}catch(e){}};
+ let m=false;try{m=localStorage.getItem(K)==='1'}catch(e){}setMin(m);
+ fb.addEventListener('click',()=>setMin(!head.classList.contains('min')))}
+
 
 if(!window.THREE||!THREE.OrbitControls){$('#err').style.display='grid'}else{
 

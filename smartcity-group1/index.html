@@ -39,7 +39,16 @@ button{font:inherit}
 .eco{margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--eco);font-size:13.5px;line-height:1.45}
 .err{position:fixed;inset:0;display:none;place-items:center;padding:24px;text-align:center}
 @media(max-width:700px){.pop{left:8px;right:8px;width:auto;top:auto;bottom:66px;transform:none;padding:13px 14px}.pop h2{font-size:19px}.one{font-size:13.5px;margin-bottom:8px}.chips{margin-bottom:9px}.rule{font-size:13px;padding:8px 10px}.eco{font-size:12.5px;margin-top:8px}.tip{font-size:12.5px;margin-top:6px}.zone .t{display:none}.zone{padding:0 6px}.dock{bottom:10px}}
-.head{position:fixed;left:16px;top:16px;max-width:min(640px,calc(100vw - 440px));padding:11px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.head{position:fixed;left:16px;top:16px;max-width:min(640px,calc(100vw - 440px));padding:11px 14px}
+.ttl{display:flex;align-items:center;gap:12px}
+.ctrls{margin-top:9px}
+.fold{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:500 12.5px 'Noto Sans KR',sans-serif;cursor:pointer;white-space:nowrap}
+.fold:focus-visible{outline:3px solid var(--led);outline-offset:2px}
+.fold i{font-style:normal;font-size:11px;transition:transform .2s}
+.head.min .fx{display:none}
+.head.min .fold i{transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){.fold i{transition:none}}
+
 h1{font:400 22px/1.15 'Jua',sans-serif;margin:0;word-break:keep-all}
 .head small{display:block;color:var(--sub);font-size:12.5px;margin-top:2px}
 .ctrls{display:flex;flex-wrap:wrap;gap:6px}
@@ -53,13 +62,14 @@ h1{font:400 22px/1.15 'Jua',sans-serif;margin:0;word-break:keep-all}
 <div id="scene" aria-label="1반이 만든 지속가능 스마트 시티 모형의 3D 디지털 모형"></div>
 <div class="tags" id="tags"></div>
 <header class="head card">
-  <div><h1>1반의 지속가능 스마트 시티</h1><small>1반이 실제로 만든 모형을 3D로 옮겼어요 · 번호나 모형을 누르면 설명이 떠요</small></div>
+  <div class="ttl"><h1>1반의 지속가능 스마트 시티</h1><button class="fold" type="button" id="bFold" aria-expanded="true" aria-controls="headMore">접기 <i aria-hidden="true">▴</i></button></div>
+  <div id="headMore" class="fx"><small>1반이 실제로 만든 모형을 3D로 옮겼어요 · 번호나 모형을 누르면 설명이 떠요</small>
   <div class="ctrls">
     <button class="btn" id="bNight" aria-pressed="false">밤으로 바꾸기</button>
     <button class="btn" id="bRot" aria-pressed="true">자동 회전</button>
     <button class="btn" id="bTag" aria-pressed="true">이름표</button>
     <button class="btn" id="bHome">처음 시점</button>
-  </div>
+  </div></div>
 </header>
 <nav class="dock card" id="zones" aria-label="구역 선택"></nav>
 <div class="pop card" id="pop" role="dialog" aria-labelledby="popT"></div>
@@ -91,6 +101,12 @@ function show(i){const z=ZONES[i];mark(i);
   pop.classList.add('show');$('#popX').addEventListener('click',hide)}
 function hide(){pop.classList.remove('show');mark(-1)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+/* 제목 창 접기·펼치기 */
+{const head=document.querySelector('.head'),fb=document.getElementById('bFold'),K='sc-class1-head-min';
+ const setMin=m=>{head.classList.toggle('min',m);fb.setAttribute('aria-expanded',!m);fb.firstChild.textContent=m?'펼치기 ':'접기 ';try{localStorage.setItem(K,m?'1':'0')}catch(e){}};
+ let m=false;try{m=localStorage.getItem(K)==='1'}catch(e){}setMin(m);
+ fb.addEventListener('click',()=>setMin(!head.classList.contains('min')))}
+
 
 if(!window.THREE||!THREE.OrbitControls){$('#err').style.display='grid'}else{
 
