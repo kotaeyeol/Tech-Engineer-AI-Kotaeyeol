@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공학하는 기술쌤 고태열</title>
+<meta name="claude:search" content="현직 기술교사의 탐험형 3D 포트폴리오 월드입니다. 후드티를 입은 복셀 캐릭터를 소환해 작은 섬을 걸어 다니며 작품 부스, 강의 무대, 이력 탑, 우체통에 다가가면 소개와 링크가 열립니다. 키보드나 화면 탭으로 움직이며, 글로만 보는 모드도 있습니다. 게임처럼 둘러보는 인터랙티브 포트폴리오에 해당합니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#0d1222;--soft:#4a5268;--pale:#eef2ff;--line:#dfe4f2;--co:#1240e0;--or:#ff5a1f;--num:'Space Grotesk','Pretendard',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#bfe3ff;color:var(--ink);font:16px/1.55 'Pretendard',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;overflow:hidden;word-break:keep-all}
+h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.02em;font-weight:800}
+a{color:inherit}
+html,body{cursor:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M5 3v21l5.6-5.2 3.8 8.6 4-1.7-3.8-8.4H22z' fill='%231240e0' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3,auto}
+button,a,input,[data-travel],[data-copy]{cursor:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M5 3v21l5.6-5.2 3.8 8.6 4-1.7-3.8-8.4H22z' fill='%23ff5a1f' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3,pointer!important}
+button{font:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M5 3v21l5.6-5.2 3.8 8.6 4-1.7-3.8-8.4H22z' fill='%231240e0' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3,auto}
+#gl.drag{cursor:grabbing}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;top:0;left:0;right:0;z-index:25;display:flex;align-items:center;gap:10px;padding:12px max(3vw,14px);pointer-events:none}
+.top>*{pointer-events:auto}
+.logo{display:flex;align-items:center;gap:10px;background:#fff;padding:8px 14px 8px 8px;border-radius:14px;box-shadow:0 6px 18px -8px rgba(13,18,34,.35);text-decoration:none}
+.logo i{width:32px;height:32px;border-radius:9px;background:var(--or);color:#fff;display:grid;place-items:center;font-style:normal;font-family:var(--num);font-weight:700}
+.logo b{display:block;font-size:15px;line-height:1.2}
+.logo small{display:block;font-size:13px;color:var(--soft);line-height:1.2}
+.tbtn{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:#fff;color:var(--ink);font-weight:700;font-size:15px;box-shadow:0 6px 18px -8px rgba(13,18,34,.35)}
+@media(max-width:520px){#sndTxt{display:none}.logo small{display:none}}
+</style>
+<div class="top">
+  <a class="logo" href="#" id="home"><i>T</i><span><b>공학하는 기술쌤</b><small>고태열 포트폴리오 월드</small></span></a>
+  <button class="tbtn" id="sndBtn" type="button" aria-pressed="false" style="margin-left:auto;display:flex;align-items:center;gap:8px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="sndWave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".3"/></svg><span id="sndTxt">소리 켜기</span></button>
+  <button class="tbtn" id="textBtn" type="button">글로 보기</button>
+</div>
+
+<canvas id="gl" aria-label="3D 포트폴리오 월드. 방향키로 캐릭터를 움직일 수 있어요."></canvas>
+
+<style>
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:linear-gradient(180deg,rgba(18,64,224,.82),rgba(18,64,224,.55));transition:opacity .5s}
+#intro.off{opacity:0;pointer-events:none}
+.card{background:#fff;border-radius:24px;max-width:580px;width:100%;padding:clamp(24px,4vw,36px);box-shadow:0 30px 60px -20px rgba(5,15,60,.6)}
+.card .who{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:14px;color:var(--co);background:var(--pale);padding:6px 12px;border-radius:999px}
+.card h1{font-size:clamp(25px,4.2vw,38px);margin:0 0 18px;line-height:1.2}
+.card p{margin:0 0 20px;color:var(--soft)}
+.card .me{font-size:18px;color:var(--ink);padding-top:14px;border-top:1px solid var(--line);margin-bottom:24px}
+.card .me b{color:var(--co)}
+.card .me{margin-bottom:14px}
+#introSns{margin-bottom:20px}
+.snsg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.snsc{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--pale);text-decoration:none;color:var(--ink);transition:background .2s,transform .2s}
+.snsc:hover{background:#dfe6ff;transform:translateY(-2px)}
+.snsc i{flex:none;width:34px;height:34px;border-radius:10px;background:var(--co);color:#fff;display:grid;place-items:center}
+.snsc:nth-child(even) i{background:var(--or)}
+.snsc i svg{width:20px;height:20px}
+.snsc span{min-width:0}
+.snsc b{display:block;font-size:14px;line-height:1.25}
+.snsc small{display:block;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#panel .snsg,#text .snsg{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card .snsc{flex-direction:column;justify-content:center;gap:6px;padding:12px 6px;text-align:center}
+.card .snsc small{display:none}
+.card .snsc b{white-space:nowrap}
+@media(max-width:620px){.card .snsg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#intro{overflow:auto}
+.summon{width:100%;min-height:56px;border:0;border-radius:16px;background:var(--or);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 24px -10px rgba(255,90,31,.8)}
+.summon:hover{filter:brightness(1.05)}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.keys div{background:var(--pale);border-radius:12px;padding:10px;text-align:center;font-size:13px;color:var(--soft)}
+.keys b{display:block;font-size:15px;color:var(--ink);font-family:var(--num)}
+.alt{display:block;margin:14px auto 0;background:none;border:0;color:var(--soft);text-decoration:underline;min-height:44px;font-size:15px}
+</style>
+<div id="intro">
+  <div class="card">
+    <h1>공인된 전문성을 바탕으로<br>기술교육의 미래를 그립니다.</h1>
+    <p class="me">경기도교육청 소속 기술교사 <b>고태열</b></p>
+    <div id="introSns"></div>
+    <button class="summon" id="summon" type="button">캐릭터 소환하기</button>
+    <div class="keys">
+      <div><b>WASD · Space</b>걷기 · 대쉬</div>
+      <div><b>드래그 · 휠</b>시선 돌리기 · 확대</div>
+      <div><b>클릭 · E</b>이동 · 사이트 열기</div>
+    </div>
+    <button class="alt" id="altText" type="button">게임 없이 글로만 볼게요</button>
+  </div>
+</div>
+
+<style>
+#panel{position:fixed;z-index:8;right:max(3vw,14px);top:84px;width:min(400px,calc(100vw - 28px));max-height:calc(100% - 180px);overflow:auto;background:#fff;border-radius:22px;box-shadow:0 24px 50px -18px rgba(13,18,34,.45);transform:translateY(12px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#panel.on{opacity:1;transform:none;pointer-events:auto}
+#panel .hd{padding:20px 22px 16px;color:#fff;border-radius:22px 22px 0 0;position:relative}
+#panel .hd small{font-weight:700;font-size:13px;opacity:.9}
+#panel .hd h2{font-size:24px;margin-top:4px}
+#panel .hd .big{position:absolute;right:20px;bottom:10px;font-family:var(--num);font-weight:700;font-size:52px;line-height:1;opacity:.35}
+#panel .bd{padding:18px 22px 22px;display:grid;gap:12px}
+#panel p{margin:0;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--pale);color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:12px;background:var(--co);color:#fff;font-weight:700;text-decoration:none;border:0;font-size:15px}
+.go.sub{background:var(--pale);color:var(--ink)}
+.stat4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stat4 div{background:var(--pale);border-radius:12px;padding:10px 12px}
+.stat4 b{display:block;font-family:var(--num);font-size:26px;line-height:1.1}
+.stat4 span{font-size:13px;color:var(--soft)}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:9px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;font-size:15px}
+.list li small{flex:none;min-width:3.4em;color:var(--or);font-family:var(--num);font-weight:700;font-size:13px;padding-top:2px}
+.list li span{flex:1}
+.arr{flex:none;display:grid;place-items:center;width:34px;height:34px;margin:-6px 0;border-radius:10px;background:var(--co);color:#fff;text-decoration:none;font-weight:800;transition:background .2s,transform .2s}
+.arr:hover{background:var(--or);transform:translateX(3px)}
+.org{display:flex;align-items:center;gap:12px;background:var(--co);color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:6px}
+.org span{font-size:13px;font-weight:700;background:var(--or);padding:3px 9px;border-radius:999px;flex:none}
+.org strong{font-size:18px}
+#panel,#text,.dock{scrollbar-width:thin;scrollbar-color:var(--co) var(--pale)}
+#panel::-webkit-scrollbar,#text::-webkit-scrollbar{width:12px}
+#panel::-webkit-scrollbar-track,#text::-webkit-scrollbar-track{background:var(--pale);border-radius:12px;margin:14px 0}
+#panel::-webkit-scrollbar-thumb,#text::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--co),#3d63e8);border-radius:12px;border:3px solid var(--pale)}
+#panel::-webkit-scrollbar-thumb:hover,#text::-webkit-scrollbar-thumb:hover{background:var(--or)}
+.dock::-webkit-scrollbar{height:0}
+.grp{font-weight:800;font-size:15px;margin-top:6px;color:var(--co)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--pale);border-radius:12px;padding:10px 12px}
+.row small{display:block;font-size:13px;color:var(--soft)}
+.row strong{overflow-wrap:anywhere}
+.row button{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:14px}
+.near{font-size:13px;color:var(--soft);display:flex;align-items:center;gap:6px}
+.near b{display:inline-grid;place-items:center;min-width:26px;height:24px;padding:0 6px;border-radius:6px;background:var(--ink);color:#fff;font-family:var(--num);font-size:12px}
+@media(max-width:700px){#panel{top:auto;bottom:86px;right:12px;left:12px;width:auto;max-height:46%}}
+</style>
+<aside id="panel" aria-live="polite"></aside>
+
+<style>
+.dock{position:fixed;z-index:6;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:4px;background:#fff;padding:6px;border-radius:18px;box-shadow:0 14px 30px -12px rgba(13,18,34,.45);max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none}
+.dock button{flex:none;min-height:46px;padding:0 14px;border:0;border-radius:13px;background:none;color:var(--soft);font-weight:700;font-size:15px}
+.dock button.on{background:var(--co);color:#fff}
+.dock .dashb{background:var(--or);color:#fff;margin-left:4px}
+.hint{position:fixed;z-index:5;left:max(3vw,14px);bottom:86px;background:rgba(13,18,34,.78);color:#fff;font-size:14px;padding:8px 12px;border-radius:10px;transition:opacity .6s}
+.hint.off{opacity:0}
+@media(max-width:700px){.hint{left:12px;right:12px;text-align:center;bottom:150px}}
+</style>
+<nav class="dock" id="dock" aria-label="장소로 이동"></nav>
+<div class="hint off" id="hint">방향키로 걷고 스페이스바로 대쉬! 드래그하면 시선이 돌아가요</div>
+
+<style>
+#text{position:fixed;inset:0;z-index:15;background:#fff;overflow:auto;display:none;padding:88px max(5vw,16px) 60px}
+#text.on{display:block}
+#text .in{max-width:900px;margin:0 auto;display:grid;gap:40px}
+#text h2{font-size:clamp(26px,4vw,36px);margin-bottom:14px}
+#text h3{font-size:19px}
+#text section>p{color:var(--soft);margin:0 0 10px}
+.tw{display:grid;gap:12px}
+.tw article{background:var(--pale);border-radius:16px;padding:18px 20px;display:grid;gap:6px}
+.tw article p{margin:0;color:var(--soft)}
+.tcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:760px){.tcols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div id="text"><div class="in" id="textIn"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+/* ---------- content ---------- */
+const works=[
+ {c:'#1240e0',fg:'#fff',n:'',u:'수업용 웹앱',t:"TAEYEOL'S LAB",d:'공학하는 기술쌤의 웹앱 놀이터. 반도체부터 생물까지, 놀이로 배우는 기술 수업 웹앱을 한곳에 모았습니다.',tags:['기술 수업','놀이형 학습','웹앱 모음'],href:'https://kotaeyeol.github.io/Tech-Engineer-AI-Kotaeyeol/'},
+ {c:'#ff5a1f',fg:'#fff',n:'',u:'AI 스킬 카드',t:'AI 스킬 카드 도감',d:'AI에게 특정 일을 가르치는 설명서를 카드로 모았습니다. 카드를 열어 쓰임새를 보고 프롬프트를 바로 복사합니다. SKILL.md로 나만의 스킬을 만드는 법도 담았습니다.',tags:['Claude 스킬','프롬프트'],href:'https://kotaeyeol.github.io/Tech-Engineer-AI-Kotaeyeol/Skill-cards200/'},
+ {c:'#161a2a',fg:'#fff',n:'',u:'UI 카드',t:'UI 카드 도감',d:'다양한 UI 요소를 직접 움직여 보는 바이브코딩 연수 자료. 카드를 뒤집으면 해당 UI를 만드는 프롬프트가 나옵니다.',tags:['바이브코딩 연수','UI 디자인'],href:'https://kotaeyeol.github.io/ui-card-dogam/'},
+ {c:'#3d63e8',fg:'#fff',n:'A4',u:'2쪽 자동 보고서',t:'성적분석 보고서 도우미',d:'나이스 엑셀을 올리면 성적분석·수업개선 보고서를 A4 2쪽으로 자동 작성합니다. 데이터는 브라우저 밖으로 나가지 않습니다.',tags:['업무 경감','Gemini 연동'],href:'https://kotaeyeol.github.io/lesson-report/'},
+ {c:'#e8431a',fg:'#fff',n:'',u:'수업 사례 나눔',t:'AI 융합 기술 수업',d:'도쿄대 × 중앙대 세미나에서 나눈 수업 사례입니다. 고3 공학 수업에서 학생들이 micro:bit로 스마트 시티를 만들고, Copilot에게 프롬프트로 MakeCode 코드를 짜게 하는 바이브코딩 수업을 소개합니다.',tags:['Physical AI','micro:bit','바이브코딩'],href:'https://kotaeyeol.github.io/Tech-Engineer-AI-Kotaeyeol/utokyo-cau-seminar/#2'}
+];
+const topics=[['바이브코딩','코딩 없이 AI와 대화로 수업용 웹앱 만들기'],['생성형 AI로 업무 경감','ChatGPT, Gemini, Claude, Copilot 활용'],['다양한 에듀테크 활용법','수업과 업무에 바로 쓰는 에듀테크 도구'],['에듀테크·AI 수업 설계','도구보다 수업 설계를 중심에 둔 AI 수업'],['교과별 수업 자료 설계','국어·영어·수학·과학·기술·음악'],['LLM·LMS 생태계','Google, Naver, MS 생태계 활용'],['Micro:Bit·Physical AI','피지컬 컴퓨팅 수업 사례 나눔'],['UI/UX 및 게임 제작','바이브코딩으로 화면 설계부터 교육용 게임까지']];
+const where=['경기 신규교사 직무연수','경기 교육행정직 직무연수','파주교육청 AI 부문','디지털 새싹','찾아가는 학교 컨설팅','경기 온라인학교 AI 부문'];
+const org='경기도교육청 기술교사';
+const cols=[
+ ['학력·소속',[['','충남대학교 기술교육과 졸업'],['','중앙대 AI창의융합 교육대학원 석사 재학'],['','네이버 블로그 [공학하는 기술쌤] 운영','https://blog.naver.com/tech_engineer_ai'],['','전국 기술 교사 모임 운영위원'],['','전국 기술 교사 모임 바이브코딩 수업자료 개발 연구 분과장'],['','도름스(약 11K 팔로워) 바이브코딩 연수·스터디 운영']]],
+ ['선정·활동',[['2026','인공지능 활용 선도교사'],['2026','AIEDAP 마스터교원'],['2026','디지털 새싹 우수 교원 선정'],['2026','에듀테크 미래 교육 연구회'],['2026','AI메이커 발명 교육 연구회'],['2026','카카오 루키캠프 1기 심사위원 선발'],['2026','Naver Whale Educator Expert 대표 교사']]],
+ ['자격·인증',[['Google','AI Professional Certificate'],['Google','AI Fundamentals 공인 배지'],['Google','Certified Educator Level 1 & 2'],['Google','Gemini for Education 공인 교육 전문가'],['Google','Gemini·NotebookLM 수료증 다수'],['Claude','Anthropic Claude Academy 수료증 다수']]]
+];
+const sns=[['YouTube','@kotaeyeolyoutube','https://www.youtube.com/@kotaeyeolyoutube','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg>'],['Instagram','@kotaeyeol','https://www.instagram.com/kotaeyeol/','<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>'],['Threads','@kotaeyeol','https://www.threads.com/@kotaeyeol?hl=ko','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'],['네이버 블로그','공학하는 기술쌤','https://blog.naver.com/tech_engineer_ai','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.5-5L16 4.5a2.1 2.1 0 0 1 3 3L8.5 18z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>']];
+const snsHTML=()=>`<div class="snsg">${sns.map(x=>`<a class="snsc" href="${x[2]}" target="_blank" rel="noopener"><i>${x[3]}</i><span><b>${x[0]}</b><small>${x[1]}</small></span></a>`).join('')}</div>`;
+const contacts=[['전화','010-3143-0757'],['카카오톡 ID','kty0757'],['이메일','ste4dy@naver.com']];
+const stats=[['17+','직접 만든 수업용 웹앱'],['200','AI 스킬 카드'],['220','UI 카드'],['11K','도름스 커뮤니티 연수 운영']];
+const aboutP=['충남대학교 기술교육과를 졸업하고 경기도교육청 기술교사로 근무하고 있습니다. 2026년부터 중앙대 AI창의융합 교육대학원에서 생성형 AI를 수업과 업무에 녹이는 방법을 연구합니다.','코딩을 몰라도 AI와 대화하며 수업용 웹앱을 만들고, 그 방법을 선생님들께 나눕니다.'];
+
+const listHTML=c=>`<div class="grp">${c[0]}</div><ul class="list">${c[1].map(r=>`<li>${r[0]?`<small>${r[0]}</small>`:''}<span>${r[1]}</span>${r[2]?`<a class="arr" href="${r[2]}" target="_blank" rel="noopener" aria-label="블로그 열기">→</a>`:''}</li>`).join('')}</ul>`;
+const orgHTML=`<div class="org"><span>현재 소속</span><strong>${org}</strong></div>`;
+const contactHTML=()=>contacts.map(c=>`<div class="row"><div><small>${c[0]}</small><strong>${c[1]}</strong></div><button type="button" data-copy="${c[1]}">복사</button></div>`).join('')+snsHTML();
+
+document.getElementById('introSns').innerHTML=snsHTML();
+/* text mode */
+document.getElementById('textIn').innerHTML=`
+<section><h2>공학하는 기술쌤 고태열</h2>${aboutP.map(p=>`<p>${p}</p>`).join('')}</section>
+<section><h2>대표 작품</h2><div class="tw">${works.map(w=>`<article><h3>${w.t}</h3><p>${w.d}</p><a class="go" style="justify-self:start" href="${w.href}" target="_blank" rel="noopener">사이트 열기</a></article>`).join('')}</div></section>
+<section><h2>이런 강의를 합니다</h2><ul class="list">${topics.map(t=>`<li><strong>${t[0]}</strong><span style="color:var(--soft)">${t[1]}</span></li>`).join('')}</ul></section>
+<section><h2>이력과 자격</h2>${orgHTML}<div class="tcols">${cols.map(c=>`<div>${listHTML(c)}</div>`).join('')}</div></section>
+<section><h2>연락하기</h2><div style="display:grid;gap:8px;max-width:480px">${contactHTML()}</div></section>`;
+
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='복사됨'}catch(err){b.textContent='길게 눌러 복사'}setTimeout(()=>b.textContent='복사',1800)});
+
+const textEl=document.getElementById('text'),textBtn=document.getElementById('textBtn'),intro=document.getElementById('intro');
+function setText(on){textEl.classList.toggle('on',on);textBtn.textContent=on?'월드로 돌아가기':'글로 보기';if(on)intro.classList.add('off')}
+textBtn.onclick=()=>{const on=!textEl.classList.contains('on');setText(on);if(!on&&!summoned)doSummon()};
+document.getElementById('altText').onclick=()=>setText(true);
+document.getElementById('home').onclick=e=>{e.preventDefault();setText(false);if(summoned)travel('about')};
+
+/* ---------- sound: BGM 1 칩튠 산책 + SFX A 픽셀 게임 ---------- */
+const Snd=(()=>{let ac=null,master,bgmG,sfxG,nb,on=false,timer=null,step=0,next=0;
+ const mf=m=>440*2**((m-69)/12);
+ function init(){if(ac)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C();master=ac.createGain();master.gain.value=.8;master.connect(ac.destination);bgmG=ac.createGain();bgmG.gain.value=.38;bgmG.connect(master);sfxG=ac.createGain();sfxG.gain.value=.7;sfxG.connect(master);nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+ function tone(f,t,d,o={}){const{type='square',g=.1,a=.005,slide=0,dest=sfxG}=o;const os=ac.createOscillator(),v=ac.createGain();os.type=type;os.frequency.setValueAtTime(f,t);if(slide)os.frequency.exponentialRampToValueAtTime(Math.max(20,f*slide),t+d);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+a);v.gain.exponentialRampToValueAtTime(.0001,t+d);os.connect(v);v.connect(dest);os.start(t);os.stop(t+d+.05)}
+ function hat(t){const s=ac.createBufferSource();s.buffer=nb;const f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=7000;const v=ac.createGain();v.gain.setValueAtTime(.05,t);v.gain.exponentialRampToValueAtTime(.0001,t+.04);s.connect(f);f.connect(v);v.connect(bgmG);s.start(t,Math.random()*.5);s.stop(t+.06)}
+ const N=null,mel=[72,N,76,79,77,76,74,N,72,74,76,N,74,N,67,N,72,N,76,79,81,79,77,76,74,76,74,72,72,N,N,N],sp=60/126/2;
+ function bar(s,t){const m=mel[s];if(m)tone(mf(m),t,sp*.9,{g:.06,dest:bgmG});const root=[48,48,45,45,41,41,43,43][Math.floor(s/4)];if(s%2===0)tone(mf(root+(s%4?7:0)),t,sp*.8,{type:'triangle',g:.16,dest:bgmG});if(s%2===1)hat(t);if(s%8===0)tone(150,t,.12,{type:'sine',g:.25,slide:.4,dest:bgmG})}
+ function startBgm(){if(timer)return;next=ac.currentTime+.1;timer=setInterval(()=>{while(next<ac.currentTime+.15){bar(step%32,next);step++;next+=sp}},25)}
+ function stopBgm(){clearInterval(timer);timer=null}
+ const now=()=>ac.currentTime+.01;
+ return{
+  get on(){return on},
+  set(v){on=v;if(v){init();if(!ac)return;ac.resume();startBgm()}else if(ac){stopBgm()}try{localStorage.setItem('tk-sound',v?'1':'0')}catch(e){}},
+  summon(){if(!on)return;const t=now();[60,64,67,72,76].forEach((m,i)=>tone(mf(m),t+i*.06,.1,{g:.08}))},
+  land(){if(!on)return;tone(160,now(),.2,{g:.12,slide:.4})},
+  step(k){if(!on)return;tone(k%2?140:120,now(),.05,{g:.05,slide:.6})},
+  panel(){if(!on)return;const t=now();tone(880,t,.08,{g:.06});tone(1320,t+.08,.14,{g:.06})},
+  click(){if(!on)return;tone(1200,now(),.04,{g:.05})},
+  dash(){if(!on)return;const t=now();tone(520,t,.16,{g:.07,slide:2.2});tone(1040,t+.05,.1,{g:.04,slide:.5})}
+ }})();
+const sndBtn=document.getElementById('sndBtn'),sndTxt=document.getElementById('sndTxt'),sndWave=document.getElementById('sndWave');
+function sndUI(){sndBtn.setAttribute('aria-pressed',Snd.on);sndTxt.textContent=Snd.on?'소리 끄기':'소리 켜기';sndWave.setAttribute('opacity',Snd.on?'1':'.3')}
+sndBtn.onclick=()=>{Snd.set(!Snd.on);sndUI();Snd.click()};
+let sndPref=false;try{sndPref=localStorage.getItem('tk-sound')==='1'}catch(e){}
+document.addEventListener('click',e=>{if(e.target.closest('button,a')&&!e.target.closest('#sndBtn'))Snd.click()},true);
+
+/* ---------- 3D world ---------- */
+const T=window.THREE;let summoned=false,doSummon=()=>{intro.classList.add('off')},travel=()=>{};
+if(T){
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=document.getElementById('gl');
+const narrowAtStart=innerWidth<700;
+const R=new T.WebGLRenderer({canvas:cv,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,narrowAtStart?1.5:2));
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+const S=new T.Scene();S.background=new T.Color(0xbfe3ff);S.fog=new T.Fog(0xbfe3ff,55,110);
+const cam=new T.PerspectiveCamera(42,1,.1,300);
+S.add(new T.HemisphereLight(0xffffff,0x6f8fd8,.75));
+const sun=new T.DirectionalLight(0xfff4e6,1.05);sun.position.set(-18,30,14);sun.castShadow=true;
+const ss=narrowAtStart?1024:2048;sun.shadow.mapSize.set(ss,ss);
+Object.assign(sun.shadow.camera,{left:-38,right:38,top:38,bottom:-38,near:1,far:90});sun.shadow.bias=-.0006;S.add(sun);
+
+const M=(c,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.75,metalness:.05},o));
+const box=(w,h,d,c,x=0,y=0,z=0,par)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),typeof c==='number'?M(c):c);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;if(par)par.add(m);return m};
+const anim=[];
+const obstacles=[];
+
+/* island */
+const ISL=34;
+const water=new T.Mesh(new T.CircleGeometry(220,48),M(0x3a6dff,{roughness:.35,metalness:.1}));water.rotation.x=-Math.PI/2;water.position.y=-1.6;S.add(water);
+const cliff=new T.Mesh(new T.CylinderGeometry(ISL,ISL-3,3,48),M(0xc9925f));cliff.position.y=-1.55;cliff.receiveShadow=true;S.add(cliff);
+const grass=new T.Mesh(new T.CylinderGeometry(ISL,ISL,.3,48),M(0x93cf62));grass.position.y=-.15;grass.receiveShadow=true;S.add(grass);
+const plaza=new T.Mesh(new T.CylinderGeometry(7.5,7.5,.06,40),M(0xeef1f7));plaza.position.y=.03;plaza.receiveShadow=true;S.add(plaza);
+const pathMat=M(0xe4e8f2);
+function path(x1,z1,x2,z2,w=2.6){const dx=x2-x1,dz=z2-z1,L=Math.hypot(dx,dz);const p=new T.Mesh(new T.BoxGeometry(w,.05,L),pathMat);p.position.set((x1+x2)/2,.025,(z1+z2)/2);p.rotation.y=Math.atan2(dx,dz);p.receiveShadow=true;S.add(p)}
+
+/* signs */
+const signs=[];
+function signTex(draw){const c=document.createElement('canvas');c.width=1024;c.height=512;const tx=new T.CanvasTexture(c);tx.anisotropy=4;const s={c,tx,draw};s.paint=()=>{draw(c.getContext('2d'));tx.needsUpdate=true};s.paint();signs.push(s);return tx}
+const F=(w,sz,f="'Pretendard'")=>`${w} ${sz}px ${f},'Apple SD Gothic Neo','Malgun Gothic',sans-serif`;
+function board(tx,w,h,x,y,z,ry,par,frame=0xffffff){const g=new T.Group();box(w+.24,h+.24,.2,frame,0,0,-.06,g);const face=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:tx,roughness:.85}));face.position.z=.05;g.add(face);box(.18,y-h/2+.1,.18,0x9aa3b8,-w/2+.5,-(y-h/2)/2-h/2,-.1,g);box(.18,y-h/2+.1,.18,0x9aa3b8,w/2-.5,-(y-h/2)/2-h/2,-.1,g);g.position.set(x,y,z);g.rotation.y=ry;(par||S).add(g);return g}
+function cardSign(bg,fg,big,title,sub){return signTex(ctx=>{ctx.fillStyle=bg;ctx.fillRect(0,0,1024,512);ctx.fillStyle=fg;ctx.globalAlpha=.16;ctx.font=F(700,330,"'Space Grotesk'");ctx.textAlign='right';ctx.fillText(big,1000,470);ctx.globalAlpha=1;ctx.textAlign='left';ctx.font=F(700,64);ctx.fillText(sub,60,110);ctx.font=F(800,96);wrap(ctx,title,60,250,900,108)})}
+function wrap(ctx,t,x,y,max,lh){const words=t.split(' ');let line='';for(const w of words){const test=line?line+' '+w:w;if(ctx.measureText(test).width>max&&line){ctx.fillText(line,x,y);line=w;y+=lh}else line=test}ctx.fillText(line,x,y)}
+
+/* markers */
+function marker(x,z,h=4.4,c=0xff5a1f){const m=new T.Mesh(new T.OctahedronGeometry(.42),M(c,{emissive:c,emissiveIntensity:.35}));m.position.set(x,h,z);m.castShadow=true;S.add(m);const ring=new T.Mesh(new T.RingGeometry(1.1,1.35,40),new T.MeshBasicMaterial({color:c,transparent:true,opacity:.5}));ring.rotation.x=-Math.PI/2;ring.position.set(x,.07,z);S.add(ring);anim.push(t=>{m.rotation.y=t*1.5;m.position.y=h+Math.sin(t*2+x)*.18;ring.material.opacity=.3+Math.sin(t*3+z)*.15});return{m,ring}}
+
+/* gear */
+function gearGeo(n,mod,th,holes){const r=mod*n/2,ra=r+mod,rr=r-1.25*mod,p=Math.PI*2/n,s=new T.Shape();for(let i=0;i<n;i++){const a=i*p;[[rr,a],[ra,a+p*.15],[ra,a+p*.4],[rr,a+p*.55]].forEach(([q,b],k)=>{const x=q*Math.cos(b),y=q*Math.sin(b);i||k?s.lineTo(x,y):s.moveTo(x,y)})}s.closePath();const h=new T.Path();h.absarc(0,0,r*.22,0,Math.PI*2,true);s.holes.push(h);for(let k=0;k<holes;k++){const a=k*Math.PI*2/holes,hp=new T.Path();hp.absarc(Math.cos(a)*r*.58,Math.sin(a)*r*.58,r*.16,0,Math.PI*2,true);s.holes.push(hp)}const g=new T.ExtrudeGeometry(s,{depth:th,bevelEnabled:true,bevelThickness:.05,bevelSize:.04,bevelSegments:1,curveSegments:16});g.translate(0,0,-th/2);return g}
+
+/* character */
+function makeChar(o={}){
+ const hood=o.hood??0xff5a1f,skin=0xffd9bf,hair=o.hair??0x2b2233,pants=o.pants??0x2b3040;
+ const g=new T.Group(),body=new T.Group();g.add(body);
+ const legs=[-.14,.14].map(x=>{const p=new T.Group();p.position.set(x,.42,0);box(.22,.42,.26,pants,0,-.2,0,p);box(.24,.1,.32,0xffffff,0,-.38,.03,p);body.add(p);return p});
+ const torso=box(.64,.52,.44,hood,0,.66,0,body);
+ box(.4,.14,.02,new T.MeshStandardMaterial({color:new T.Color(hood).multiplyScalar(.8),roughness:.8}),0,.56,.225,body);
+ box(.03,.14,.02,0xffffff,-.08,.8,.225,body);box(.03,.14,.02,0xffffff,.08,.8,.225,body);
+ box(.66,.3,.18,hood,0,.94,-.22,body);
+ const arms=[-.42,.42].map(x=>{const p=new T.Group();p.position.set(x,.88,0);box(.2,.42,.22,hood,0,-.18,0,p);box(.18,.12,.2,skin,0,-.44,0,p);body.add(p);return p});
+ const head=new T.Group();head.position.y=1.32;body.add(head);
+ box(.8,.72,.72,skin,0,0,0,head);
+ box(.86,.22,.78,hair,0,.33,-.01,head);
+ box(.86,.56,.2,hair,0,.08,-.3,head);
+ box(.2,.3,.2,hair,-.34,.12,-.12,head);box(.2,.3,.2,hair,.34,.12,-.12,head);
+ box(.5,.12,.06,hair,-.1,.24,.36,head);
+ [-.17,.17].forEach(x=>{box(.09,.13,.02,0x1a1a22,x,-.02,.365,head);box(.13,.06,.02,0xff9cae,x+(x<0?-.06:.06),-.15,.365,head)});
+ box(.12,.03,.02,0xb2574a,0,-.2,.365,head);
+ if(o.mask){box(.66,.24,.03,0xdbe6ff,0,-.14,.37,head)}
+ const sh=new T.Mesh(new T.CircleGeometry(.5,24),new T.MeshBasicMaterial({color:0x0d1222,transparent:true,opacity:.18}));sh.rotation.x=-Math.PI/2;sh.position.y=.02;g.add(sh);
+ return {g,body,legs,arms,head,sh,phase:0};
+}
+function poseChar(c,speed,t,dt){
+ c.phase+=dt*speed*2.2;const s=Math.sin(c.phase),k=Math.min(1,speed/5);
+ c.legs[0].rotation.x=s*.7*k;c.legs[1].rotation.x=-s*.7*k;
+ c.arms[0].rotation.x=-s*.8*k;c.arms[1].rotation.x=s*.8*k;
+ c.body.position.y=Math.abs(Math.cos(c.phase))*.08*k+(1-k)*Math.sin(t*2.2)*.02;
+ c.head.rotation.z=(1-k)*Math.sin(t*1.3)*.05;
+}
+
+/* ---------- zones ---------- */
+const zones=[];
+function zone(z){zones.push(z);return z}
+
+// plaza: about
+{
+ const g=new T.Group();g.position.set(0,0,-3);S.add(g);
+ box(3.2,.8,1.6,0xdfe4f2,0,.4,0,g);
+ const gA=new T.Mesh(gearGeo(20,.22,.4,5),M(0xffffff,{metalness:.3,roughness:.4}));gA.position.set(-.7,3.2,0);gA.castShadow=true;g.add(gA);
+ const gB=new T.Mesh(gearGeo(12,.22,.4,0),M(0xff5a1f,{metalness:.3,roughness:.4}));gB.position.set(-.7+.22*16,3.2,0);gB.castShadow=true;g.add(gB);
+ box(.3,2.2,.3,0x9aa3b8,-.7,1.9,-.3,g);box(.3,2.2,.3,0x9aa3b8,2.82,1.9,-.3,g);
+ anim.push(t=>{gA.rotation.z=t*.5;gB.rotation.z=-t*.5*20/12+Math.PI/12})
+ obstacles.push({x:0,z:-3,r:2.1},{x:2.8,z:-3,r:1});
+ const tx=signTex(ctx=>{ctx.fillStyle='#ffffff';ctx.fillRect(0,0,1024,512);ctx.fillStyle='#ff5a1f';ctx.fillRect(0,0,1024,24);ctx.fillStyle='#1240e0';ctx.font=F(700,52);ctx.fillText('경기도교육청 기술교사',60,120);ctx.fillStyle='#0d1222';ctx.font=F(800,104);ctx.fillText('공학하는 기술쌤',60,260);ctx.font=F(800,104);ctx.fillText('고태열',60,390);ctx.fillStyle='#4a5268';ctx.font=F(600,44);ctx.fillText('여기서 소개를 볼 수 있어요',60,470)});
+ board(tx,3.6,1.8,-5.2,2.2,-1.6,.5);obstacles.push({x:-5.2,z:-1.6,r:1.4});
+ marker(0,0,6.3);
+ zone({id:'about',name:'소개',x:0,z:-3,r:5,ap:[0,1.8],
+  html:()=>`<div class="hd" style="background:#1240e0"><small>경기도교육청 소속 기술교사 고태열</small><h2>공인된 전문성을 바탕으로<br>기술교육의 미래를 그립니다.</h2></div><div class="bd">${aboutP.map(p=>`<p>${p}</p>`).join('')}<div class="acts"><button class="go" type="button" data-travel="w0">작품 보러 가기</button></div></div>`});
+}
+
+// works booths
+const wAngles=[-150,-117,-90,-63,-30];
+works.forEach((w,i)=>{
+ const a=wAngles[i]*Math.PI/180,x=19*Math.cos(a),z=19*Math.sin(a),ry=Math.atan2(-x,-z);
+ path(0,0,x*.82,z*.82);
+ const g=new T.Group();g.position.set(x,0,z);g.rotation.y=ry;S.add(g);
+ const plat=new T.Mesh(new T.CylinderGeometry(3.4,3.6,.24,32),M(new T.Color(w.c).lerp(new T.Color(0xffffff),.65)));plat.position.y=.06;plat.receiveShadow=true;g.add(plat);
+ const tx=cardSign(w.c,w.fg,w.n,w.t,w.u);
+ board(tx,4.6,2.3,0,2.7,-2.4,0,g,0xffffff);
+ const o=new T.Group();o.position.y=.18;g.add(o);
+ if(i===0){box(2.2,2.6,1.6,0xffffff,0,1.3,0,o);box(2.5,.25,1.9,0xff5a1f,0,2.72,0,o);for(let r=0;r<3;r++)for(let c=0;c<3;c++)box(.42,.42,.04,0x1240e0,-.62+c*.62,.6+r*.7,.81,o);box(.6,.9,.05,0x0d1222,0,.45,.82,o)}
+ if(i===1){[[0xff5a1f,-.55,-.25],[0xffffff,0,.05],[0x1240e0,.55,-.2]].forEach(([c,dx,rz],k)=>{const cd=box(1.2,1.7,.07,c,dx,1.6+k*.1,k*.12,o);cd.rotation.z=rz;anim.push(t=>{cd.position.y=1.6+k*.1+Math.sin(t*1.6+k)*.12})})}
+ if(i===2){box(.25,1,.25,0x9aa3b8,0,.5,0,o);box(1.2,.1,.8,0x9aa3b8,0,.05,0,o);box(2.8,1.75,.14,0x161a2a,0,1.85,0,o);const st=signTex(ctx=>{ctx.fillStyle='#232a44';ctx.fillRect(0,0,1024,512);const cs=['#ff5a1f','#1240e0','#ffffff','#7d9bff'];for(let k=0;k<8;k++){ctx.fillStyle=cs[k%4];const xx=60+(k%4)*240,yy=70+Math.floor(k/4)*210;ctx.beginPath();ctx.roundRect?ctx.roundRect(xx,yy,200,160,24):ctx.rect(xx,yy,200,160);ctx.fill()}});const sc=new T.Mesh(new T.PlaneGeometry(2.56,1.52),new T.MeshBasicMaterial({map:st}));sc.position.set(0,1.85,.075);o.add(sc)}
+ if(i===3){const pp=new T.Group();pp.position.set(0,1.2,0);pp.rotation.x=-.12;o.add(pp);box(1.5,2.1,.06,0xffffff,0,0,0,pp);[.5,.9,.7,1.2].forEach((h,k)=>box(.22,h,.04,k===3?0xff5a1f:0x1240e0,-.45+k*.3,-.75+h/2,.05,pp));box(1.1,.08,.04,0x9aa3b8,0,.75,.05,pp);box(.8,.06,.04,0xc8cede,-.15,.6,.05,pp)}
+ if(i===4){box(3,.2,2.2,0xdfe4f2,0,.1,0,o);[[-1.1,-.6,1.4,0x1240e0],[-.5,-.7,.9,0xffffff],[.2,-.65,1.8,0x3d63e8],[.9,-.6,1.1,0xffffff],[1.1,.2,.7,0xff5a1f],[-1.1,.3,.6,0xffffff]].forEach(([bx,bz,h,c])=>{box(.5,h,.5,c,bx,.2+h/2,bz,o);box(.12,.12,.02,0xffd84d,bx,.2+h*.7,bz+.26,o)});const mb=new T.Group();mb.position.set(-.1,.9,.55);mb.rotation.x=-.5;o.add(mb);box(1.1,.85,.06,0x161a2a,0,0,0,mb);for(let r=0;r<5;r++)for(let c=0;c<5;c++){const on=[[0,1,0,1,0],[1,1,1,1,1],[1,1,1,1,1],[0,1,1,1,0],[0,0,1,0,0]][r][c];const led=box(.07,.07,.02,on?0xff3b2f:0x3a3f52,-.2+c*.1,.2-r*.1,.04,mb);if(on){led.material=new T.MeshStandardMaterial({color:0xff3b2f,emissive:0xff3b2f,emissiveIntensity:.8});anim.push(t=>{led.material.emissiveIntensity=.4+Math.abs(Math.sin(t*2))*.8})}}box(.16,.16,.03,0x9aa3b8,-.42,0,.04,mb);box(.16,.16,.03,0x9aa3b8,.42,0,.04,mb)}
+ const fwd=[Math.sin(ry),Math.cos(ry)];
+ obstacles.push({x:x,z:z,r:i===4?2.2:1.7},{x:x-fwd[0]*2.4,z:z-fwd[1]*2.4,r:1.3},{x:x-fwd[0]*2.4+fwd[1]*1.8,z:z-fwd[1]*2.4-fwd[0]*1.8,r:1},{x:x-fwd[0]*2.4-fwd[1]*1.8,z:z-fwd[1]*2.4+fwd[0]*1.8,r:1});
+ marker(x-fwd[0]*2.4,z-fwd[1]*2.4,4.6);
+ zone({id:'w'+i,group:'works',name:w.t,x,z,r:5.6,ap:[x+fwd[0]*4,z+fwd[1]*4],link:w.href,
+  html:()=>`<div class="hd" style="background:${w.c}"><small>대표 작품 ${i+1} / ${works.length} · ${w.u}</small><h2>${w.t}</h2><span class="big">${w.n}</span></div><div class="bd"><p>${w.d}</p><div class="tags">${w.tags.map(t=>`<span>${t}</span>`).join('')}</div><div class="acts"><a class="go" href="${w.href}" target="_blank" rel="noopener">사이트 열기</a><button class="go sub" type="button" data-travel="w${(i+1)%works.length}">다음 작품 →</button></div><div class="near"><b>E</b> 키를 눌러도 사이트가 열려요</div></div>`});
+});
+
+// talks stage (east)
+{
+ const x=21,z=7;path(0,0,x-4,z*.8);
+ const g=new T.Group();g.position.set(x,0,z);g.rotation.y=-Math.PI/2;S.add(g);
+ box(9,.7,5,0x1240e0,0,.35,-1,g);box(9.4,.12,5.4,0xffffff,0,.76,-1,g);
+ [-1,0,1].forEach(k=>box(1.6,.35,.6,0xdfe4f2,k*1.7,.18,1.75,g));
+ const tx=signTex(ctx=>{ctx.fillStyle='#0d1222';ctx.fillRect(0,0,1024,512);ctx.fillStyle='#ff5a1f';ctx.font=F(700,52);ctx.fillText('강의 무대',60,100);ctx.fillStyle='#fff';ctx.font=F(800,92);ctx.fillText('이런 강의를 합니다',60,220);ctx.font=F(600,46);ctx.fillStyle='#c9d3f5';['바이브코딩 · 생성형 AI 업무 경감','에듀테크·AI 수업 설계 · LLM·LMS','Micro:Bit · Physical AI'].forEach((l,k)=>ctx.fillText(l,60,310+k*66))});
+ board(tx,6.4,3.2,0,3.4,-3.2,0,g,0x161a2a);
+ const lec=new T.Group();lec.position.set(1.8,.82,-.4);g.add(lec);box(.9,1.1,.6,0xff5a1f,0,.55,0,lec);box(1.1,.12,.75,0xffffff,0,1.15,0,lec);
+ const spots=[];[-3.6,3.6].forEach(dx=>{box(.2,3.6,.2,0x9aa3b8,dx,2.6,-3,g);const l=box(.5,.4,.5,0x161a2a,dx,4.4,-2.7,g);spots.push(l)});
+ obstacles.push({x:x+1,z:z,r:3},{x:x+1,z:z-3,r:2},{x:x+1,z:z+3,r:2},{x:x+3,z:z,r:3});
+ marker(x-1,z,5.6);
+ zone({id:'talks',name:'강의',x,z,r:7,ap:[x-4.4,z],
+  html:()=>`<div class="hd" style="background:#0d1222"><small>강의 무대</small><h2>이런 강의를 합니다</h2></div><div class="bd"><p>신규교사부터 교육행정직까지, 바로 따라 할 수 있는 실습 중심으로 진행합니다.</p><ul class="list">${topics.map(t=>`<li><span><strong>${t[0]}</strong><br><span style="color:var(--soft);font-size:14px">${t[1]}</span></span></li>`).join('')}</ul><div class="acts"><button class="go" type="button" data-travel="contact">강의 문의하러 가기</button></div></div>`});
+}
+
+// career tower (west)
+{
+ const x=-21,z=7;path(0,0,x+3.5,z*.8);
+ const g=new T.Group();g.position.set(x,0,z);S.add(g);
+ const tiers=[[3.2,1.6,0x1240e0],[2.6,1.6,0xffffff],[2,1.6,0x1240e0],[1.4,1.4,0xff5a1f]];let y=0;
+ tiers.forEach(([w,h,c])=>{box(w,h,w,c,0,y+h/2,0,g);y+=h});
+ const top=new T.Mesh(new T.ConeGeometry(1,1.2,4),M(0xffffff));top.position.y=y+.6;top.rotation.y=Math.PI/4;top.castShadow=true;g.add(top);
+ const medals=[];for(let k=0;k<3;k++){const md=new T.Group();const d=new T.Mesh(new T.CylinderGeometry(.55,.55,.12,24),M([0xffc23d,0xffffff,0xff5a1f][k],{metalness:.5,roughness:.3}));d.rotation.x=Math.PI/2;d.castShadow=true;md.add(d);g.add(md);medals.push(md)}
+ anim.push(t=>medals.forEach((m,k)=>{const a=t*.6+k*Math.PI*2/3;m.position.set(Math.cos(a)*2.8,3.2+Math.sin(t*1.4+k)*.4,Math.sin(a)*2.8);m.rotation.y=-a}));
+ const tx=signTex(ctx=>{ctx.fillStyle='#ffffff';ctx.fillRect(0,0,1024,512);ctx.fillStyle='#1240e0';ctx.font=F(700,52);ctx.fillText('이력 탑',60,100);ctx.fillStyle='#0d1222';ctx.font=F(800,100);ctx.fillText('이력과 자격',60,230);ctx.fillStyle='#4a5268';ctx.font=F(600,44);['충남대 기술교육과 · 중앙대 대학원','디지털 새싹 우수 교원 · AI 선도교사','Google · Claude 공인 자격'].forEach((l,k)=>ctx.fillText(l,60,320+k*62))});
+ board(tx,3.8,1.9,4,2.2,0,Math.PI/2,g);
+ obstacles.push({x,z,r:2.4},{x:x+4,z,r:1.4});
+ marker(x+2.5,z+2.5,4);
+ zone({id:'career',name:'이력',x,z,r:7,ap:[x+5.5,z+2.5],
+  html:()=>`<div class="hd" style="background:#1240e0"><small>이력 탑</small><h2>이력과 자격</h2></div><div class="bd">${orgHTML}${cols.map(listHTML).join('')}</div>`});
+}
+
+// contact mailbox (south)
+{
+ const x=0,z=21;path(0,0,x,z-2.5);
+ const g=new T.Group();g.position.set(x,0,z);g.rotation.y=Math.PI;S.add(g);
+ box(.25,1.3,.25,0x9aa3b8,0,.65,0,g);
+ box(1.2,.9,1.6,0xff5a1f,0,1.7,0,g);
+ const cap=new T.Mesh(new T.CylinderGeometry(.6,.6,1.6,20,1,false,0,Math.PI),M(0xff5a1f));cap.rotation.z=Math.PI/2;cap.rotation.y=Math.PI/2;cap.position.y=2.15;cap.castShadow=true;g.add(cap);
+ box(.7,.08,.02,0x0d1222,0,1.9,-.81,g);
+ const flag=new T.Group();flag.position.set(.62,2,0);g.add(flag);box(.06,.8,.06,0x1240e0,0,.35,0,flag);box(.06,.3,.4,0x1240e0,0,.65,.2,flag);
+ anim.push(t=>{flag.rotation.x=Math.sin(t*2)*.3});
+ const tx=signTex(ctx=>{ctx.fillStyle='#ff5a1f';ctx.fillRect(0,0,1024,512);ctx.fillStyle='#fff';ctx.font=F(700,52);ctx.fillText('우체통',60,100);ctx.font=F(800,96);ctx.fillText('함께 수업을',60,230);ctx.fillText('바꿔 볼까요?',60,340);ctx.font=F(600,44);ctx.fillText('ste4dy@naver.com',60,450)});
+ board(tx,3.6,1.8,3.2,2,1.2,Math.PI*.85,g);
+ obstacles.push({x,z,r:1},{x:x-3.2,z:z-1.2,r:1.4});
+ marker(x,z,3.6);
+ zone({id:'contact',name:'연락',x,z,r:5,ap:[0,z-3.4],
+  html:()=>`<div class="hd" style="background:#ff5a1f"><small>우체통</small><h2>함께 수업을 바꿔 볼까요?</h2></div><div class="bd"><p>직무연수, 학교 컨설팅, 바이브코딩 스터디, 수업 자료 개발 협업 모두 편하게 연락 주세요.</p>${contactHTML()}</div>`});
+}
+
+/* decor */
+const segs=zones.filter(z=>z.id!=='about').map(z=>[0,0,z.x,z.z]);
+const segD=(px,pz,[x1,z1,x2,z2])=>{const dx=x2-x1,dz=z2-z1,l=dx*dx+dz*dz;let t=((px-x1)*dx+(pz-z1)*dz)/l;t=Math.max(0,Math.min(1,t));return Math.hypot(px-x1-t*dx,pz-z1-t*dz)};
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const leaf=[M(0x5fb24a),M(0x7cc85a),M(0x4a9e3f)],trunk=M(0x9a6a43),rock=M(0xc5cad6);
+for(let n=0,tries=0;n<46&&tries<600;tries++){
+ const a=rnd()*Math.PI*2,r=9+rnd()*(ISL-11),x=Math.cos(a)*r,z=Math.sin(a)*r;
+ if(zones.some(q=>Math.hypot(x-q.x,z-q.z)<q.r+2.2))continue;if(segs.some(s=>segD(x,z,s)<2.6))continue;if(Math.hypot(x,z)<9)continue;if(obstacles.some(o=>Math.hypot(x-o.x,z-o.z)<o.r+1.5))continue;
+ const g=new T.Group();g.position.set(x,0,z);S.add(g);
+ if(rnd()<.8){const s=.8+rnd()*.7;box(.3*s,1.2*s,.3*s,trunk,0,.6*s,0,g);const l=new T.Mesh(rnd()<.5?new T.ConeGeometry(1*s,2.2*s,6):new T.IcosahedronGeometry(1*s,0),leaf[n%3]);l.position.y=1.9*s;l.castShadow=true;g.add(l);obstacles.push({x,z,r:.6})}
+ else{const l=new T.Mesh(new T.DodecahedronGeometry(.5+rnd()*.5,0),rock);l.position.y=.3;l.castShadow=true;g.add(l);obstacles.push({x,z,r:.7})}
+ n++;
+}
+// clouds
+for(let k=0;k<7;k++){const c=new T.Group();for(let j=0;j<3;j++){const s=new T.Mesh(new T.IcosahedronGeometry(1.4+j*.3,0),M(0xffffff,{roughness:1}));s.position.set(j*1.6,j%2*.4,0);c.add(s)}const a=k/7*Math.PI*2,r=40+k%3*8;c.position.set(Math.cos(a)*r,14+k%3*3,Math.sin(a)*r);S.add(c);anim.push(t=>{c.position.x+=Math.sin(t*.1+k)*.004})}
+
+/* player */
+const P=makeChar();P.g.position.set(0,14,4);P.g.visible=false;S.add(P.g);
+const ringFx=new T.Mesh(new T.RingGeometry(.4,.6,32),new T.MeshBasicMaterial({color:0xff5a1f,transparent:true,opacity:0}));ringFx.rotation.x=-Math.PI/2;ringFx.position.y=.06;S.add(ringFx);
+const tgtFx=new T.Mesh(new T.RingGeometry(.3,.45,24),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0}));tgtFx.rotation.x=-Math.PI/2;tgtFx.position.y=.07;S.add(tgtFx);
+
+const dust=[];for(let i=0;i<14;i++){const m=new T.Mesh(new T.BoxGeometry(.28,.28,.28),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0}));m.visible=false;S.add(m);dust.push({m,life:0})}
+let dustI=0,dustAcc=0,dashT=0,dashCd=0;
+function puff(x,z){const d=dust[dustI++%dust.length];d.life=.45;d.m.visible=true;d.m.position.set(x+(Math.random()-.5)*.4,.15,z+(Math.random()-.5)*.4);d.m.rotation.set(Math.random()*3,Math.random()*3,0)}
+function dash(){if(!summoned||dropping||dashCd>0)return;target=null;dashT=.26;dashCd=.55;Snd.dash();for(let i=0;i<4;i++)puff(P.g.position.x,P.g.position.z)}
+let vy=0,dropping=false,landT=-1,heading=0,target=null,keys={},speedNow=0,current=null;
+const hint=document.getElementById('hint');
+doSummon=()=>{if(summoned)return;summoned=true;if(sndPref&&!Snd.on){Snd.set(true);sndUI()}Snd.summon();intro.classList.add('off');P.g.visible=true;P.g.position.set(0,14,4);vy=0;dropping=true;hint.classList.remove('off');setTimeout(()=>hint.classList.add('off'),6500);cv.focus?.()};
+document.getElementById('summon').onclick=doSummon;
+
+/* dock */
+const dockItems=[['about','소개'],['w0','작품'],['talks','강의'],['career','이력'],['contact','연락']];
+const dock=document.getElementById('dock');
+dock.innerHTML=dockItems.map(d=>`<button type="button" data-travel="${d[0]}" data-dock="${d[0]}">${d[1]}</button>`).join('')+(matchMedia('(pointer: coarse)').matches?'<button type="button" id="dashBtn" class="dashb">대쉬</button>':'');
+const dashBtn=document.getElementById('dashBtn');if(dashBtn)dashBtn.addEventListener('click',()=>dash());
+travel=id=>{const z=zones.find(q=>q.id===id);if(!z)return;if(!summoned)doSummon();target={x:z.ap[0],z:z.ap[1],face:z}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-travel]');if(b){e.preventDefault();travel(b.dataset.travel)}});
+
+/* input */
+addEventListener('keydown',e=>{if(textEl.classList.contains('on'))return;const k=e.key.toLowerCase();if(k===' '&&!e.target.closest('input')){e.preventDefault();if(e.target.closest('button,a'))e.target.blur();if(!e.repeat){if(!summoned)doSummon();else dash()}return}if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(k)){keys[k]=true;target=null;if(!summoned)doSummon();if(k.startsWith('arrow'))e.preventDefault()}
+ if((k==='e'||k==='enter')&&current?.link&&summoned&&!e.target.closest('button,a')){window.open(current.link,'_blank','noopener')}});
+addEventListener('keyup',e=>{if(e.key===' '&&!e.target.closest?.('input'))e.preventDefault();keys[e.key.toLowerCase()]=false});
+addEventListener('blur',()=>keys={});
+const ray=new T.Raycaster(),ndc=new T.Vector2(),gp=new T.Plane(new T.Vector3(0,1,0),0),hit=new T.Vector3();
+let downAt=null,lastPt=null,dragged=false,camYaw=0,camPitch=.72,camDist=0;
+cv.addEventListener('pointerdown',e=>{downAt=[e.clientX,e.clientY];lastPt=[e.clientX,e.clientY];dragged=false;try{cv.setPointerCapture(e.pointerId)}catch(err){}});
+cv.addEventListener('pointermove',e=>{if(!downAt)return;if(!dragged&&Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>8){dragged=true;cv.classList.add('drag')}if(dragged&&summoned){camYaw-=(e.clientX-lastPt[0])*.006;camPitch=Math.max(.22,Math.min(1.3,camPitch+(e.clientY-lastPt[1])*.004))}lastPt=[e.clientX,e.clientY]});
+cv.addEventListener('pointercancel',()=>{downAt=null;cv.classList.remove('drag')});
+cv.addEventListener('wheel',e=>{if(!summoned)return;e.preventDefault();camDist=Math.max(9,Math.min(36,(camDist||(narrow?24:20))*(1+e.deltaY*.001)))},{passive:false});
+cv.addEventListener('pointerup',e=>{if(!downAt)return;const was=dragged;downAt=null;dragged=false;cv.classList.remove('drag');if(was)return;if(!summoned){doSummon();return}
+ ndc.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ndc,cam);if(ray.ray.intersectPlane(gp,hit)){let x=hit.x,z=hit.z;const d=Math.hypot(x,z);if(d>ISL-1.5){x*=(ISL-1.5)/d;z*=(ISL-1.5)/d}target={x,z};tgtFx.position.set(x,.07,z);tgtFx.material.opacity=.9;tgtFx.scale.setScalar(1)}});
+
+/* panel */
+const panel=document.getElementById('panel');
+function showZone(z){current=z;if(z){panel.innerHTML=z.html();panel.classList.add('on');panel.scrollTop=0}else panel.classList.remove('on');
+ const g=z?(z.group==='works'?'w0':z.id):null;dock.querySelectorAll('[data-dock]').forEach(b=>b.classList.toggle('on',b.dataset.dock===g))}
+
+/* size */
+let W=1,H=1,narrow=false;
+function size(){W=innerWidth;H=innerHeight;narrow=W<700;R.setSize(W,H,false);cam.aspect=W/H;cam.fov=narrow?50:40;cam.updateProjectionMatrix()}
+size();addEventListener('resize',size);
+
+/* fonts → repaint signs */
+(document.fonts?.ready||Promise.resolve()).then(()=>Promise.all([document.fonts?.load(F(800,80)),document.fonts?.load(F(700,80,"'Space Grotesk'"))]).catch(()=>{})).then(()=>signs.forEach(s=>s.paint()));
+
+/* loop */
+const camPos=new T.Vector3(0,22,34),camLook=new T.Vector3(0,0,0),tmpL=new T.Vector3();
+let t=0,last=performance.now(),run=true;
+document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run){last=performance.now();requestAnimationFrame(loop)}});
+function collide(p){for(const o of obstacles){const dx=p.x-o.x,dz=p.z-o.z,d=Math.hypot(dx,dz),m=o.r+.38;if(d<m&&d>1e-4){p.x=o.x+dx/d*m;p.z=o.z+dz/d*m}}const d=Math.hypot(p.x,p.z);if(d>ISL-1.2){p.x*=(ISL-1.2)/d;p.z*=(ISL-1.2)/d}}
+function loop(){
+ if(!run)return;
+ const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
+ anim.forEach(f=>f(reduce?0:t,dt));
+ const p=P.g.position;
+ if(summoned){
+  if(dropping){vy-=40*dt;p.y+=vy*dt;if(p.y<=0){p.y=0;dropping=false;landT=t;Snd.land();ringFx.position.set(p.x,.06,p.z)}}
+  let mx=0,mz=0;
+  if(keys.w||keys.arrowup)mz-=1;if(keys.s||keys.arrowdown)mz+=1;if(keys.a||keys.arrowleft)mx-=1;if(keys.d||keys.arrowright)mx+=1;
+  if(!mx&&!mz&&target){const dx=target.x-p.x,dz=target.z-p.z,d=Math.hypot(dx,dz);if(d<.25){if(target.face){heading=Math.atan2(target.face.x-p.x,target.face.z-p.z)}target=null}else{mx=dx/d;mz=dz/d}}
+  const L=Math.hypot(mx,mz);let want=0;
+  if(L>0&&!dropping){mx/=L;mz/=L;if(!target){const cy=Math.cos(camYaw),sy=Math.sin(camYaw),rx=mx*cy+mz*sy,rz=-mx*sy+mz*cy;mx=rx;mz=rz}want=7;heading=Math.atan2(mx,mz)}
+  speedNow+=(want-speedNow)*Math.min(1,dt*10);
+  if(dashT>0&&!dropping){dashT-=dt;const k=Math.min(1,dashT/.26),v=7+15*k;p.x+=Math.sin(heading)*v*dt;p.z+=Math.cos(heading)*v*dt;collide(p);if((dustAcc+=dt)>.035){dustAcc=0;puff(p.x,p.z)}}
+  else if(speedNow>.05&&!dropping){const ox=p.x,oz=p.z;p.x+=mx*speedNow*dt;p.z+=mz*speedNow*dt;collide(p);if(target&&Math.hypot(p.x-ox,p.z-oz)<speedNow*dt*.15)target=null}
+  let dh=heading-P.g.rotation.y;dh=Math.atan2(Math.sin(dh),Math.cos(dh));P.g.rotation.y+=dh*Math.min(1,dt*12);
+  poseChar(P,dashT>0?12:speedNow,t,dt);P.body.rotation.x+=((dashT>0?.4:0)-P.body.rotation.x)*Math.min(1,dt*14);dashCd-=dt;
+  dust.forEach(d=>{if(d.life>0){d.life-=dt;const q=Math.max(0,d.life/.45);d.m.material.opacity=q*.8;d.m.scale.setScalar(.4+(1-q)*1.2);d.m.position.y+=dt*.6}else d.m.visible=false});{const sg=Math.sin(P.phase)>=0;if(speedNow>2&&!dropping&&sg!==P.lastSg)Snd.step(P.steps=(P.steps||0)+1);P.lastSg=sg}P.sh.position.y=.02-p.y;P.sh.material.opacity=.18*Math.max(.2,1-p.y/14);
+  if(landT>0){const k=(t-landT)/.6;if(k<1){ringFx.material.opacity=1-k;ringFx.scale.setScalar(1+k*6);P.body.scale.set(1+.25*(1-k)*Math.sin(k*9),1-.25*(1-k)*Math.sin(k*9),1+.25*(1-k)*Math.sin(k*9))}else{ringFx.material.opacity=0;P.body.scale.set(1,1,1);landT=-1}}
+  if(tgtFx.material.opacity>0){tgtFx.material.opacity=Math.max(0,tgtFx.material.opacity-dt*1.2);tgtFx.scale.multiplyScalar(1+dt*.8)}
+  if(!dropping){let best=null,bd=1e9;for(const z of zones){const d=Math.hypot(p.x-z.x,p.z-z.z);if(d<z.r&&d<bd){bd=d;best=z}}if(best!==current){if(best)Snd.panel();showZone(best)}}
+  const dist=camDist||(narrow?24:20),hz=Math.cos(camPitch)*dist,off=[Math.sin(camYaw)*hz,Math.sin(camPitch)*dist,Math.cos(camYaw)*hz];
+  tmpL.set(p.x,Math.max(0,p.y)+1,p.z);
+  camPos.lerp(new T.Vector3(p.x+off[0],Math.max(0,p.y*.3)+off[1],p.z+off[2]),Math.min(1,dt*3.5));camLook.lerp(tmpL,Math.min(1,dt*5));
+ }else{
+  const a=reduce?.6:t*.08;camPos.set(Math.sin(a)*36,24,Math.cos(a)*36);camLook.set(0,0,0);
+ }
+ cam.position.copy(camPos);cam.lookAt(camLook);
+ if(summoned&&current){narrow?cam.setViewOffset(W,H,0,H*.22,W,H):cam.setViewOffset(W,H,W*.14,0,W,H)}else cam.clearViewOffset();
+ R.render(S,cam);
+ requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+}else{
+ doSummon=()=>{setText(true)};document.getElementById('summon').onclick=doSummon;
+}
+}
+</script>
+</body>
+</html>
