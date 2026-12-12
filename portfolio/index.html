@@ -4,6 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>공학하는 기술쌤 고태열</title>
+<meta name="description" content="경기도교육청 소속 기술교사 고태열(공학하는 기술쌤)의 3D 포트폴리오. 캐릭터를 소환해 섬을 걸으며 바이브코딩 웹앱 작품, AI·에듀테크 강의, 이력과 자격을 둘러보세요.">
+<meta name="theme-color" content="#1240e0">
+<link rel="canonical" href="https://kotaeyeol.github.io/Tech-Engineer-AI-Kotaeyeol/portfolio/">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="artifact-thumbnail" href="og.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="공학하는 기술쌤">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://kotaeyeol.github.io/Tech-Engineer-AI-Kotaeyeol/portfolio/">
+<meta property="og:title" content="공학하는 기술쌤 고태열 | 3D 포트폴리오">
+<meta property="og:description" content="경기도교육청 소속 기술교사 고태열(공학하는 기술쌤)의 3D 포트폴리오. 캐릭터를 소환해 섬을 걸으며 바이브코딩 웹앱 작품, AI·에듀테크 강의, 이력과 자격을 둘러보세요.">
+<meta property="og:image" content="https://kotaeyeol.github.io/Tech-Engineer-AI-Kotaeyeol/portfolio/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="공학하는 기술쌤 고태열 픽셀 캐릭터와 '공인된 전문성을 바탕으로 기술교육의 미래를 그립니다' 문구">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="공학하는 기술쌤 고태열 | 3D 포트폴리오">
+<meta name="twitter:description" content="경기도교육청 소속 기술교사 고태열(공학하는 기술쌤)의 3D 포트폴리오. 캐릭터를 소환해 섬을 걸으며 바이브코딩 웹앱 작품, AI·에듀테크 강의, 이력과 자격을 둘러보세요.">
+<meta name="twitter:image" content="https://kotaeyeol.github.io/Tech-Engineer-AI-Kotaeyeol/portfolio/og.png">
 <meta name="claude:search" content="현직 기술교사의 탐험형 3D 포트폴리오 월드입니다. 후드티를 입은 복셀 캐릭터를 소환해 작은 섬을 걸어 다니며 작품 부스, 강의 무대, 이력 탑, 우체통에 다가가면 소개와 링크가 열립니다. 키보드나 화면 탭으로 움직이며, 글로만 보는 모드도 있습니다. 게임처럼 둘러보는 인터랙티브 포트폴리오에 해당합니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,14 +53,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 .top{position:fixed;top:0;left:0;right:0;z-index:25;display:flex;align-items:center;gap:10px;padding:12px max(3vw,14px);pointer-events:none}
 .top>*{pointer-events:auto}
 .logo{display:flex;align-items:center;gap:10px;background:#fff;padding:8px 14px 8px 8px;border-radius:14px;box-shadow:0 6px 18px -8px rgba(13,18,34,.35);text-decoration:none}
-.logo i{width:32px;height:32px;border-radius:9px;background:var(--or);color:#fff;display:grid;place-items:center;font-style:normal;font-family:var(--num);font-weight:700}
+.logo img{width:36px;height:36px;border-radius:10px;image-rendering:pixelated;flex:none;display:block}
 .logo b{display:block;font-size:15px;line-height:1.2}
 .logo small{display:block;font-size:13px;color:var(--soft);line-height:1.2}
 .tbtn{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:#fff;color:var(--ink);font-weight:700;font-size:15px;box-shadow:0 6px 18px -8px rgba(13,18,34,.35)}
 @media(max-width:520px){#sndTxt{display:none}.logo small{display:none}}
 </style>
 <div class="top">
-  <a class="logo" href="#" id="home"><i>T</i><span><b>공학하는 기술쌤</b><small>고태열 포트폴리오 월드</small></span></a>
+  <a class="logo" href="#" id="home"><img src="avatar.png" alt="" width="36" height="36"><span><b>공학하는 기술쌤</b><small>고태열 포트폴리오 월드</small></span></a>
   <button class="tbtn" id="sndBtn" type="button" aria-pressed="false" style="margin-left:auto;display:flex;align-items:center;gap:8px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="sndWave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".3"/></svg><span id="sndTxt">소리 켜기</span></button>
   <button class="tbtn" id="textBtn" type="button">글로 보기</button>
 </div>
