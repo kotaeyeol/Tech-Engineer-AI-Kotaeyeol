@@ -450,7 +450,7 @@ const tgtFx=new T.Mesh(new T.RingGeometry(.3,.45,24),new T.MeshBasicMaterial({co
 const dust=[];for(let i=0;i<14;i++){const m=new T.Mesh(new T.BoxGeometry(.28,.28,.28),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0}));m.visible=false;S.add(m);dust.push({m,life:0})}
 let dustI=0,dustAcc=0,dashT=0,dashCd=0;
 function puff(x,z){const d=dust[dustI++%dust.length];d.life=.45;d.m.visible=true;d.m.position.set(x+(Math.random()-.5)*.4,.15,z+(Math.random()-.5)*.4);d.m.rotation.set(Math.random()*3,Math.random()*3,0)}
-function dash(){if(!summoned||dropping||dashCd>0)return;target=null;dashT=.26;dashCd=.55;Snd.dash();for(let i=0;i<4;i++)puff(P.g.position.x,P.g.position.z)}
+function dash(){if(!summoned||dropping||dashCd>0)return;target=null;heading=P.g.rotation.y;dashT=.26;dashCd=.55;Snd.dash();for(let i=0;i<4;i++)puff(P.g.position.x,P.g.position.z)}
 let vy=0,dropping=false,landT=-1,heading=0,target=null,keys={},speedNow=0,current=null;
 const hint=document.getElementById('hint');
 doSummon=()=>{if(summoned)return;summoned=true;if(sndPref&&!Snd.on){Snd.set(true);sndUI()}Snd.summon();intro.classList.add('off');P.g.visible=true;P.g.position.set(0,14,4);vy=0;dropping=true;hint.classList.remove('off');setTimeout(()=>hint.classList.add('off'),6500);cv.focus?.()};
@@ -511,7 +511,7 @@ function loop(){
   speedNow+=(want-speedNow)*Math.min(1,dt*10);
   if(dashT>0&&!dropping){dashT-=dt;const k=Math.min(1,dashT/.26),v=7+15*k;p.x+=Math.sin(heading)*v*dt;p.z+=Math.cos(heading)*v*dt;collide(p);if((dustAcc+=dt)>.035){dustAcc=0;puff(p.x,p.z)}}
   else if(speedNow>.05&&!dropping){const ox=p.x,oz=p.z;p.x+=mx*speedNow*dt;p.z+=mz*speedNow*dt;collide(p);if(target&&Math.hypot(p.x-ox,p.z-oz)<speedNow*dt*.15)target=null}
-  let dh=heading-P.g.rotation.y;dh=Math.atan2(Math.sin(dh),Math.cos(dh));P.g.rotation.y+=dh*Math.min(1,dt*12);
+  const idle=summoned&&current&&!dropping&&dashT<=0&&speedNow<.4&&!target;let face=heading;if(idle){const rx=Math.cos(camYaw),rz=-Math.sin(camYaw),cx=Math.sin(camYaw),cz=Math.cos(camYaw);face=narrow?Math.atan2(cx,cz):Math.atan2(rx+cx*.75,rz+cz*.75)}let dh=face-P.g.rotation.y;dh=Math.atan2(Math.sin(dh),Math.cos(dh));P.g.rotation.y+=dh*Math.min(1,dt*(idle?6:12));P.head.rotation.y+=((idle&&!narrow?.35:0)-P.head.rotation.y)*Math.min(1,dt*6);
   poseChar(P,dashT>0?12:speedNow,t,dt);P.body.rotation.x+=((dashT>0?.4:0)-P.body.rotation.x)*Math.min(1,dt*14);dashCd-=dt;
   dust.forEach(d=>{if(d.life>0){d.life-=dt;const q=Math.max(0,d.life/.45);d.m.material.opacity=q*.8;d.m.scale.setScalar(.4+(1-q)*1.2);d.m.position.y+=dt*.6}else d.m.visible=false});{const sg=Math.sin(P.phase)>=0;if(speedNow>2&&!dropping&&sg!==P.lastSg)Snd.step(P.steps=(P.steps||0)+1);P.lastSg=sg}P.sh.position.y=.02-p.y;P.sh.material.opacity=.18*Math.max(.2,1-p.y/14);
   if(landT>0){const k=(t-landT)/.6;if(k<1){ringFx.material.opacity=1-k;ringFx.scale.setScalar(1+k*6);P.body.scale.set(1+.25*(1-k)*Math.sin(k*9),1-.25*(1-k)*Math.sin(k*9),1+.25*(1-k)*Math.sin(k*9))}else{ringFx.material.opacity=0;P.body.scale.set(1,1,1);landT=-1}}
