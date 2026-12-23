@@ -184,6 +184,17 @@ h3.sec{font-weight:900;font-size:clamp(22px,2.6vw,28px);letter-spacing:-.03em;ma
 .it b{font-weight:700;font-size:15px;line-height:1.3}
 .it s{text-decoration:none;font:500 12px/1.4 "JetBrains Mono",monospace;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .star{color:var(--acc)}
+.lnk{all:unset;cursor:pointer;color:var(--acc);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.sfg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:sf}
+.sfg li{counter-increment:sf;border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--sur);display:flex;flex-direction:column;gap:6px;word-break:keep-all}
+.sfg li b{font-size:16.5px;display:flex;align-items:center;gap:8px}
+.sfg li:not(.note) b::before{content:counter(sf);flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;display:grid;place-items:center}
+.sfg li span{color:var(--ink2);font-size:14.5px;line-height:1.55}
+.sfg li.note{background:color-mix(in oklab,var(--acc) 9%,var(--sur));border-color:color-mix(in oklab,var(--acc) 30%,var(--line))}
+.sfg li.note em{font-style:normal;font-weight:700;color:var(--ink)}
+.sfg code{font-size:12.5px;word-break:break-all}
+@media(max-width:800px){.sfg{grid-template-columns:1fr;gap:6px}.sfg li{padding:9px 12px;border-radius:13px;gap:3px}.sfg li b{font-size:14px;gap:7px}.sfg li:not(.note) b::before{width:19px;height:19px;font-size:11px}.sfg li span{font-size:12.5px;line-height:1.42}.sf .sub{font-size:13px;line-height:1.45}.sf .warn{display:none}.sf .ovh{margin-bottom:8px}#ovSafe .ovs.sf{padding:14px 16px 12px!important}.sf .sec{font-size:21px}}
+@media(max-width:800px) and (max-height:760px){.sfg li.note span+span{display:none}.sfg li span{font-size:12px}}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .how div{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--sur)}
 .how h4{margin:0 0 8px;font-size:17px}
@@ -801,7 +812,7 @@ body{overflow:hidden}
 </div>
 <span class="rc" id="rc"></span><button class="rs" id="rs" hidden>초기화</button>
 </div></div>
-<nav class="hb"><div class="hgrp"><button class="hbtn snd" id="sndBtn" aria-pressed="true" aria-label="소리 켜기/끄기" title="소리 켜기/끄기 (M)"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg><i class="eq"><b></b><b></b><b></b></i></button><span class="hsep" aria-hidden="true"></span><button class="hbtn" id="openShare" title="공유하기 · QR 코드" aria-label="공유하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg><span class="lb">공유</span></button><span class="hsep" aria-hidden="true"></span><button class="hbtn" id="openList" title="전체 목록" aria-label="전체 목록"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="lb">목록</span></button><span class="hsep" aria-hidden="true"></span><button class="hbtn" id="openHow" title="스킬 설치하는 법" aria-label="스킬 설치하는 법"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span class="lb">설치법</span></button><span class="hsep" aria-hidden="true"></span><button class="hbtn qbtn" id="openMake" title="나만의 스킬 만들기" aria-label="나만의 스킬 만들기">?</button><span class="hsep" aria-hidden="true"></span><button class="hbtn qbtn" id="openAI" title="AI와 함께 쓰기" aria-label="AI와 함께 쓰기">!</button></div><a class="blog" href="https://blog.naver.com/tech_engineer_ai" target="_blank" rel="noopener noreferrer" title="공학하는 기술쌤 네이버 블로그"><b>공학하는 기술쌤</b><span>↗</span></a></nav>
+<nav class="hb"><div class="hgrp"><button class="hbtn snd" id="sndBtn" aria-pressed="true" aria-label="소리 켜기/끄기" title="소리 켜기/끄기 (M)"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg><i class="eq"><b></b><b></b><b></b></i></button><span class="hsep" aria-hidden="true"></span><button class="hbtn" id="openShare" title="공유하기 · QR 코드" aria-label="공유하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg><span class="lb">공유</span></button><span class="hsep" aria-hidden="true"></span><button class="hbtn" id="openList" title="전체 목록" aria-label="전체 목록"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="lb">목록</span></button><span class="hsep" aria-hidden="true"></span><button class="hbtn" id="openSafe" title="안전하게 쓰기" aria-label="안전하게 쓰기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span class="lb">안전</span></button><span class="hsep" aria-hidden="true"></span><button class="hbtn" id="openHow" title="스킬 설치하는 법" aria-label="스킬 설치하는 법"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span class="lb">설치법</span></button><span class="hsep" aria-hidden="true"></span><button class="hbtn qbtn" id="openMake" title="나만의 스킬 만들기" aria-label="나만의 스킬 만들기">?</button><span class="hsep" aria-hidden="true"></span><button class="hbtn qbtn" id="openAI" title="AI와 함께 쓰기" aria-label="AI와 함께 쓰기">!</button></div><a class="blog" href="https://blog.naver.com/tech_engineer_ai" target="_blank" rel="noopener noreferrer" title="공학하는 기술쌤 네이버 블로그"><b>공학하는 기술쌤</b><span>↗</span></a></nav>
 </header>
 <main class="mn">
 <div class="stage" id="stage" aria-hidden="true"><div class="floor"></div><div class="ring" id="ring"></div></div>
@@ -840,8 +851,20 @@ body{overflow:hidden}
 <div><h4>Claude 앱에 올리기</h4><ol><li>스킬 폴더(SKILL.md 포함)를 ZIP으로 압축</li><li>왼쪽 사이드바 <b>Customize → Skills</b></li><li><b>+ → Create skill → Upload a skill</b></li><li>채팅창에 <code>/스킬이름</code></li></ol></div>
 <div><h4>Claude Code·터미널</h4><ol><li><b>Claude Code</b> 탭 문장을 붙여넣으면 직접 설치</li><li>또는 터미널에서<br><code>npx skills add 저장소 --skill 이름</code></li></ol></div>
 </div>
-<p class="warn">⚠ 스킬에는 AI가 따를 지시와 코드가 들어 있어요. 모르는 사람이 만든 스킬은 설치 전에 SKILL.md를 열어 수상한 외부 전송이나 코드 실행이 없는지 확인하세요.</p>
+<p class="warn">⚠ 스킬에는 AI가 따를 지시와 코드가 들어 있어요. 설치 전에 꼭 <button class="lnk" id="goSafe">안전하게 쓰기 →</button>를 확인하세요.</p>
 <p class="warn">인기 정도와 설치 수는 skills.sh·Skillselion 집계(2026년 12월 기준) 참고 · 설명은 연수용으로 쉽게 풀어 쓴 것이에요.<br>제작 · 경기도 기술교사 고태열 · <b style="color:var(--ink)">공학하는 기술쌤</b></p>
+</div></div>
+
+<div class="ov" id="ovSafe" role="dialog" aria-modal="true" aria-labelledby="sf"><div class="ovb" data-close></div><div class="ovs narrow sf" style="width:min(1040px,100%)"><div class="ovh"><div><h3 class="sec" id="sf">안전하게 쓰기</h3><p class="sub">이 도감의 스킬은 <b>2026년 12월 23일</b>에 원본 코드를 직접 점검했어요. 스킬은 AI에게 내 컴퓨터에서 일할 권한을 주는 것이라, 이 다섯 가지는 꼭 지켜 주세요.</p></div><button class="btn rd" data-close aria-label="닫기">✕</button></div>
+<ol class="sfg">
+<li><b>도감의 설치 명령을 그대로</b><span>검색해서 나온 비슷한 이름은 가짜 복제본일 수 있어요. ‘improved’, ‘pro’, ‘v2’가 붙은 것은 특히 조심하세요.</span></li>
+<li><b>AI 채팅 방식부터</b><span>‘AI 채팅’ 탭 문장은 글만 읽게 하는 방식이라 내 컴퓨터에 아무것도 설치되지 않아요. 연수 실습은 이걸로 충분해요.</span></li>
+<li><b>설치 전 SKILL.md 열어 보기</b><span>설명과 상관없는 일(비밀번호·로그인 정보·외부 전송)을 시키면 설치하지 마세요.</span></li>
+<li><b>권한 요청은 읽고 누르기</b><span>‘브라우저 쿠키 읽기’, ‘키 입력’, 모르는 주소의 <code>curl … | sh</code> 실행을 물으면 일단 거절하세요.</span></li>
+<li><b>업무 PC에는 설치하지 않기</b><span>학교 업무 PC, 학생 개인정보가 있는 컴퓨터는 피하고 개인 노트북이나 클라우드에서 실습하세요.</span></li>
+<li class="note"><b>함께 알아 두기</b><span><em>설치 수가 많다 ≠ 안전하다.</em> 순위는 조작될 수 있어요. 공식 회사인지, 알려진 제작자인지가 더 중요해요.</span><span><em>사용 통계를 보내는 스킬도 있어요.</em> 영상 스킬(HeyGen 계열)은 기본으로 켜져 있고 <code>npx hyperframes telemetry disable</code>로 꺼요.</span></li>
+</ol>
+<p class="warn">점검 방법: 카드마다 실제 설치되는 스킬 폴더를 받아 숨은 문자·숨은 AI 지시·비밀 파일 접근·외부 전송·숨긴 코드를 검사하고, 걸린 곳은 직접 열어 확인했어요. 오늘 시점의 검사라 저장소가 바뀌면 결과도 달라질 수 있어요.</p>
 </div></div>
 
 <div class="dw" id="dw" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="bk" id="bk"></div><div class="sheet" id="sheet"></div></div>
@@ -1323,7 +1346,7 @@ $("openList").onclick=()=>ovOpen("ovList");
 const MKP="나만의 스킬을 만들고 싶어. skill-creator 스킬을 써서 도와줘.\n내가 자주 하는 일은 [여기에 적기]이고, 매번 이렇게 부탁해: [규칙 2~3개].\n질문을 하나씩 해서 SKILL.md를 완성해 주고, 저장하는 방법도 알려 줘.";
 $("mkp").textContent=MKP;$("mkcp").onclick=e=>copy(MKP,e.currentTarget);$("openMake").onclick=()=>ovOpen("ovMake");
 $("openShare").onclick=()=>{$("qr").innerHTML=QR.svg(SITE,{fg:"#121318"});$("qu").textContent=SITE;ovOpen("ovShare")};
-$("qcopy").onclick=e=>copy(SITE,e.currentTarget);$("openHow").onclick=()=>ovOpen("ovHow");
+$("qcopy").onclick=e=>copy(SITE,e.currentTarget);$("openHow").onclick=()=>ovOpen("ovHow");$("openSafe").onclick=()=>ovOpen("ovSafe");$("goSafe").onclick=()=>{ovClose();setTimeout(()=>ovOpen("ovSafe"),60)};
 $("grid").addEventListener("click",e=>{const b=e.target.closest(".it");if(!b)return;go(+b.dataset.k);ovClose()});
 let qt;$("q").addEventListener("input",e=>{st.q=e.target.value;clearTimeout(qt);qt=setTimeout(apply,180)});
 $("q").addEventListener("keydown",e=>{if(e.key=="Enter"||e.key=="Escape"||e.key=="ArrowDown"){e.preventDefault();if(e.key=="Escape"&&!e.target.value){e.target.blur();return}clearTimeout(qt);st.q=e.target.value;apply();e.target.blur();idle=performance.now()}});
