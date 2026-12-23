@@ -1141,13 +1141,15 @@ const STAR=f=>`<svg class="stv" viewBox="0 0 24 24" aria-hidden="true"><path d="
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])).replace(/·/g,"\u2060·\u2060");
 const OFF=/^(anthropics|supabase|microsoft|google|remotion-dev|prisma|neondatabase|vercel-labs|vercel|shadcn|heygen-com)\//;
 const isOff=r=>r[7]==""||r[7][0]=="~"||OFF.test(r[7]);
-const srcName=r=>r[7]==""?"Lark(Feishu) 공식":r[7][0]=="~"?r[7].slice(1):r[7];
-const cmd=r=>r[7]&&r[7][0]!="~"?`npx skills add ${r[7]} --skill ${r[0]=="figma-to-video"?"figma":r[0]}`:"";
+const OREPO={"~Google Stitch 공식": "google-labs-code/stitch-skills", "~OpenAI 공식": "openai/plugins", "~Canva 공식 (Codex 플러그인)": "openai/plugins", "~Cloudflare 공식": "cloudflare/skills", "~Google 공식": "google-gemini/gemini-skills", "~Google Workspace 공식": "googleworkspace/cli", "~Notion 공식": "makenotion/notion-cookbook", "~Hugging Face 공식": "huggingface/skills", "~Sentry 공식": "getsentry/skills", "~Stripe 공식": "stripe/ai", "~Expo 공식": "expo/skills", "~Netlify 공식": "netlify/context-and-tools", "~Microsoft 공식": "microsoft/skills", "": "larksuite/cli"};
+const rp=r=>r[7]&&r[7][0]!="~"?r[7]:(OREPO[r[7]]||"");
+const srcName=r=>r[7]==""?"Lark(Feishu) 공식 · "+rp(r):r[7][0]=="~"?r[7].slice(1)+(rp(r)?" · "+rp(r):""):r[7];
+const cmd=r=>rp(r)?`npx skills add ${rp(r)} --skill ${r[0]=="figma-to-video"?"figma":r[0]}`:"";
 const no=i=>String(i+1).padStart(3,"0");
 const who=r=>r[7]==""?"Lark(Feishu)":r[7][0]=="~"?r[7].slice(1).replace(/ ?공식$/,""):r[7];
-function prompts(r){const c=cmd(r),gh=r[7]&&r[7][0]!="~";
+function prompts(r){const c=cmd(r),gh=!!rp(r);
  return {
- ai:gh?`GitHub의 ${r[7]} 저장소에 있는 '${r[0]}' 에이전트 스킬의 SKILL.md를 찾아 읽어 줘.\n이 대화에서는 그 스킬의 지침에 따라 일해 줘.\n먼저 이 스킬이 무엇을 하는지, 나에게 무엇을 알려 주면 되는지 한국어로 짧게 설명해 줘.`:`${who(r)}에서 공개한 공식 에이전트 스킬 '${r[0]}'의 SKILL.md를 찾아 읽어 줘.\n이 대화에서는 그 스킬의 지침에 따라 일해 줘.\n먼저 이 스킬이 무엇을 하는지, 나에게 무엇을 알려 주면 되는지 한국어로 짧게 설명해 줘.`,
+ ai:gh?`GitHub의 ${rp(r)} 저장소에 있는 '${r[0]}' 에이전트 스킬의 SKILL.md를 찾아 읽어 줘.\n이 대화에서는 그 스킬의 지침에 따라 일해 줘.\n먼저 이 스킬이 무엇을 하는지, 나에게 무엇을 알려 주면 되는지 한국어로 짧게 설명해 줘.`:`${who(r)}에서 공개한 공식 에이전트 스킬 '${r[0]}'의 SKILL.md를 찾아 읽어 줘.\n이 대화에서는 그 스킬의 지침에 따라 일해 줘.\n먼저 이 스킬이 무엇을 하는지, 나에게 무엇을 알려 주면 되는지 한국어로 짧게 설명해 줘.`,
  code:c?`이 스킬을 설치해 줘. 설치 전에 SKILL.md 내용을 먼저 보여 주고 확인받아 줘.\n${c}`:`${who(r)} 공식 에이전트 스킬 '${r[0]}'을 찾아서 설치해 줘. 설치 전에 출처와 SKILL.md 내용을 먼저 보여 주고 확인받아 줘.`,
  term:c};}
 const G={off:'<path d="M12 2v6M12 16v6M2 12h6M16 12h6M5 5l4 4M15 15l4 4M19 5l-4 4M9 15l-4 4"/>',think:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>',write:'<path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/>',dev:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',web:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11"/>',media:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/>',mkt:'<path d="M3 10v4h4l8 5V5l-8 5H3zM18.5 9a4 4 0 0 1 0 6"/>',agent:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9.5 13h.01M14.5 13h.01M9.5 16h5"/>',work:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',ai:'<circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><path d="M7 7l3.5 4M7 17l3.5-4M14 12h3"/>',off2:'<path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 8v8M8 10l8 4M16 10l-8 4"/>'};
@@ -1428,7 +1430,7 @@ document.addEventListener("keydown",e=>{
 
 const handEl=document.createElement("section");handEl.id="handoff";handEl.setAttribute("aria-label","AI에게 넘기는 내 카드");document.querySelector("main.mn").prepend(handEl);
 const favRows=()=>[...FAV].map(id=>R.find(r=>r[0]==id)).filter(Boolean);
-const srcLink=r=>r[7]&&r[7][0]!="~"?"https://github.com/"+r[7]:srcName(r);
+const srcLink=r=>rp(r)?"https://github.com/"+rp(r)+" (스킬 이름: "+(r[0]=="figma-to-video"?"figma":r[0])+")":srcName(r);
 function handText(){const rs=favRows();return rs.length?`[AI에게 넘기는 내 카드 · ${rs.length}개]\n`+rs.map((r,k)=>`${k+1}. ${r[1]} (/${r[0]}) · ${C[r[2]][0]}\n   하는 일: ${r[3]}\n   이럴 때: ${r[4]}\n   출처: ${srcLink(r)}`).join("\n")+"\n[내 카드 끝]":"[AI에게 넘기는 내 카드 · 0개] 아직 담은 스킬이 없어요. 카드에서 ★ 또는 F 키로 담아 주세요."}
 function updHand(){handEl.textContent=handText()}
 const pickURL=()=>SITE+(FAV.size?"?pick="+[...FAV].join(","):"");
