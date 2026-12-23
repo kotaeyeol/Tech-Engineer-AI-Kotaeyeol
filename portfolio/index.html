@@ -94,6 +94,7 @@ button,a,[data-go],#c.hot{cursor:url("data:image/svg+xml;charset=utf-8,%3Csvg xm
 .dock button.on svg{color:#fff}
 @media(max-width:560px){.dock{left:10px;right:10px;transform:none}.dock button{min-width:0;padding:6px 2px;flex:1}}
 body.reading .dock,body.reading .dashb,body.reading #labels{display:none}
+.dock:empty{display:none}
 #toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);border-radius:14px;padding:11px 18px;font-size:15px;font-weight:600;color:#fff;background:rgba(24,28,66,.9);z-index:4;transition:opacity .5s;text-align:center;width:max-content;max-width:calc(100% - 28px);word-break:keep-all}
 .dashb{position:fixed;right:16px;bottom:calc(100px + env(safe-area-inset-bottom));width:66px;height:66px;border-radius:50%;border:4px solid #fff;background:#ff6436;color:#fff;font-size:18px;box-shadow:0 8px 20px rgba(28,33,80,.3);z-index:5;display:none}
 .dashb.on{display:block}
@@ -315,7 +316,10 @@ document.addEventListener('click',e=>{if(e.target.closest('button,a')&&!e.target
 /* ---------- 렌더러와 빛 ---------- */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,coarse=matchMedia('(pointer:coarse)').matches;
 const cv=$('c');
-const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'})}catch(e){
+ /* 3D를 못 쓰는 기기: 글로 보기를 바로 연다 */
+ $('intro').classList.add('off');$('text').classList.add('on');document.body.classList.add('reading');document.querySelector('.tbtns').hidden=true;document.querySelector('.tbtns').style.display='none';
+ $('textIn').insertAdjacentHTML('afterbegin','<section><p style="margin:0">이 기기에서는 3D 도시를 열 수 없어 글로 보여 드려요. 다른 기기나 최신 브라우저로 열면 도시를 걸어 볼 수 있어요.</p></section>');throw e}
 let DPR=Math.min(devicePixelRatio,1.75);R.setPixelRatio(DPR);
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
 R.toneMapping=THREE.NeutralToneMapping;R.toneMappingExposure=1.02;
