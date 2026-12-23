@@ -675,7 +675,7 @@ function start(quiet){if(st.active)return;st.active=true;st.x=0;st.z=8.6;st.face
 $('summon').onclick=()=>start();
 
 /* ---------- 매 프레임 ---------- */
-let near=null;const nar0=()=>innerWidth<=720;
+let near=null;
 function resize(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
 let last=performance.now(),T=0,lowQ=false,qN=0,qT=0,qR=0;const lp=new THREE.Vector3();
@@ -700,7 +700,7 @@ function frame(now){
  for(let r=dt;r>1e-4;r-=.034)move(Math.min(r,.034));
  const v=st.fly?0:Math.hypot(st.vx,st.vz);
  if(v>.4){let d=Math.atan2(st.vx,st.vz)-st.face;d=Math.atan2(Math.sin(d),Math.cos(d));st.face+=d*Math.min(1,dt*13)}
- else if(openId&&!st.fly){let d=(nar0()?0:.2)-st.face;d=Math.atan2(Math.sin(d),Math.cos(d));st.face+=d*Math.min(1,dt*7)}
+ else if(openId&&!st.fly){let d=-st.face;d=Math.atan2(Math.sin(d),Math.cos(d));st.face+=d*Math.min(1,dt*7)}
  st.phase+=dt*v*1.55;const am=Math.min(1,v/7),s=Math.sin(st.phase);
  if(heroReady){parts.legL.rotation.x=s*.85*am;parts.legR.rotation.x=-s*.85*am;parts.armL.rotation.x=st.fly?-.3:-s*.75*am;parts.armR.rotation.x=st.fly?-.3:s*.75*am;parts.armL.rotation.z=st.fly?-.9:0;parts.armR.rotation.z=st.fly?.9:0;parts.head.rotation.z=s*.035*am;body.position.y=Math.abs(s)*.12*am+(st.fly?.1:0);body.rotation.x=v>12?.22:0;const sg=s>=0;if(v>2&&sg!==st.sg)Snd.step(st.n=(st.n||0)+1);st.sg=sg}
  hero.visible=true;hero.position.set(st.x,st.y+.02,st.z);hero.rotation.y=st.face;board.position.set(st.x,st.y+.05,st.z);board.rotation.y+=dt*2;
