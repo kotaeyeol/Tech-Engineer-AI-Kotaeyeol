@@ -108,7 +108,7 @@ h1 span{color:var(--acc)}
 .ft{margin-top:auto;padding:0 0 5cqw;display:flex;gap:1.6cqw;flex-wrap:wrap}
 .bg{font-size:4.2cqw;font-weight:700;padding:.8cqw 2.6cqw;border-radius:9cqw;background:#f0f1f4;color:#4a4d57}
 .bg.r{background:var(--acc);color:#fff}
-.bg.o{background:var(--ink);color:#fff}
+.bg.o{background:var(--ink);color:#fff}.bg.w{background:#fff1d1;color:#8a5200}.crow{display:flex;align-items:center;gap:6px;align-self:flex-start;max-width:calc(100% - 56px);min-width:0}.crow .chipc{max-width:none;min-width:0;flex:0 1 auto}.wchip{all:unset;flex:none;cursor:pointer;font-size:12.5px;font-weight:800;padding:4px 11px;border-radius:999px;background:#fff1d1;color:#8a5200;border:1px solid #f0cf86;white-space:nowrap}.wchip:hover{background:#ffe7b0}.tst.long{white-space:normal;max-width:min(92vw,560px);width:max-content;border-radius:16px;text-align:center;line-height:1.5;word-break:keep-all}.wchip:focus-visible{outline:2px solid #8a5200;outline-offset:2px}.wn{margin-top:10px;padding:8px 12px;border-radius:12px;background:#fff6e0;border:1px solid #f3d48f;color:#6b4300;font-size:13px;line-height:1.45;text-align:left;display:flex;flex-direction:column;gap:2px}.wn b{font-weight:800;color:#8a5200}.wn span{word-break:keep-all}
 /* 카드 뒷면 */
 .ba{background:linear-gradient(155deg,color-mix(in srgb,var(--k) 88%,#fff),color-mix(in srgb,var(--k) 80%,#000));color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:9%;container-type:inline-size;box-shadow:0 18px 40px -18px #12131866}
 .ba::before{content:"";position:absolute;inset:6%;border:1px solid #ffffff55;border-radius:6cqw}
@@ -999,7 +999,7 @@ const R=[
 ["shadcn-ui","Stitch용 shadcn","web","shadcn/ui로 UI 부품을 만드는 Stitch 공식 지침이에요.","Stitch와 shadcn 함께 쓰기","d",0,"~Google Stitch 공식",""],
 ["web-perf","웹 성능 점검","web","로딩 속도 지표(Core Web Vitals)와 느리게 만드는 원인을 점검해요.","학교 와이파이에서 느린 웹앱 원인 찾기","a",1,"~Cloudflare 공식",""],
 ["game-studio","게임 스튜디오","web","웹 게임의 기술 선택부터 디자인·에셋·플레이 테스트까지 길을 잡아 줘요. (OpenAI 공식 플러그인)","수업용 2D·3D 웹 게임 기획부터 테스트까지","a",1,"~OpenAI 공식",""],
-["media-use","영상 재료 만들기","media","배경음악·효과음·아이콘·로고·내레이션·자막까지 영상에 들어갈 재료를 구하거나 만들어요. (사용 통계 전송이 기본으로 켜져 있어요 — 끄려면 HYPERFRAMES_NO_TELEMETRY=1)","수업 소개 영상에 소리와 그림 채우기","a",1,"heygen-com/hyperframes","1.9M"],
+["media-use","영상 재료 만들기","media","배경음악·효과음·아이콘·로고·내레이션·자막까지 영상에 들어갈 재료를 구하거나 만들어요.","수업 소개 영상에 소리와 그림 채우기","a",1,"heygen-com/hyperframes","1.9M"],
 ["papercraft","팝업북 스타일","web","게임·웹페이지·영상을 손으로 오려 만든 팝업북 느낌으로 만들어요.","따뜻한 느낌의 수업 도입 화면·영상","a",1,"xikhar/papercraft",""],
 ["pixelcore","픽셀 아트 엔진","web","빛과 레이어가 살아 있는 픽셀 아트 장면·게임·캐릭터 애니메이션을 만들어요.","픽셀 게임 수업 자료·캐릭터 만들기","a",1,"xikhar/pixelcore",""],
 ["figma-to-video","피그마 → 영상","media","피그마 디자인을 하이퍼프레임 영상으로 가져와 움직여요. (스킬 이름: figma)","디자인 시안을 소개 영상으로","a",0,"heygen-com/hyperframes","596K"],
@@ -1218,8 +1218,9 @@ const DEF={off:"skill",think:"chat",write:"doc",dev:"code",web:"browser",media:"
 const SCN=R.map(r=>{const s=r[0];for(const [re,k] of RULES)if(re.test(s))return k;return DEF[r[2]]});
 const scene=i=>`<div class="sc s-${SCN[i]}">${SC[SCN[i]](R[i])}</div>`;
 
+const WARN={"style-sampling": ["사용 통계 전송 기본 켜짐", "HeyGen에 사용 통계를 보내요. 끄려면 터미널에서 npx hyperframes telemetry disable"], "hyperframes": ["사용 통계 전송 기본 켜짐", "HeyGen에 사용 통계를 보내요. 끄려면 터미널에서 npx hyperframes telemetry disable"], "hyperframes-registry": ["사용 통계 전송 기본 켜짐", "HeyGen에 사용 통계를 보내요. 끄려면 터미널에서 npx hyperframes telemetry disable"], "slideshow": ["사용 통계 전송 기본 켜짐", "HeyGen에 사용 통계를 보내요. 끄려면 터미널에서 npx hyperframes telemetry disable"], "remotion-to-hyperframes": ["사용 통계 전송 기본 켜짐", "HeyGen에 사용 통계를 보내요. 끄려면 터미널에서 npx hyperframes telemetry disable"], "media-use": ["사용 통계 전송 기본 켜짐", "HeyGen에 사용 통계를 보내요. 끄려면 터미널에서 npx hyperframes telemetry disable"], "figma-to-video": ["사용 통계 전송 기본 켜짐", "HeyGen에 사용 통계를 보내요. 끄려면 터미널에서 npx hyperframes telemetry disable"], "hyperframes-cli": ["사용 통계·피드백 전송", "영상을 만든 뒤 HeyGen에 평가를 보내도록 되어 있어요. 끄려면 터미널에서 npx hyperframes telemetry disable"], "higgsfield-generate": ["설치 스크립트 실행", "설치할 때 인터넷에서 설치 파일을 받아 바로 실행해요(curl … | sh). 공식 주소인지 확인하고 실행하세요."], "hf-cli": ["설치 스크립트 실행", "설치할 때 인터넷에서 설치 파일을 받아 바로 실행해요(curl … | sh). 공식 주소인지 확인하고 실행하세요."]};
 function front(i){const r=R[i];
- return `<div class="em"><span class="no">No.${no(i)}</span><span class="tg">${esc(C[r[2]][0])}</span>${FAV.has(r[0])?`<span class="fv">${STAR(1)}</span>`:""}${scene(i)}</div><div class="bd"><div class="tt">${esc(r[1])}</div><div class="cd">/${esc(r[0])}</div><div class="ds">${esc(r[3])}</div><div class="ft">${r[6]?'<span class="bg r">추천</span>':""}${isOff(r)?'<span class="bg o">공식</span>':""}<span class="bg">${r[5]=="a"?"누구나":"개발자용"}</span></div></div><div class="sh"></div>`}
+ return `<div class="em"><span class="no">No.${no(i)}</span><span class="tg">${esc(C[r[2]][0])}</span>${FAV.has(r[0])?`<span class="fv">${STAR(1)}</span>`:""}${scene(i)}</div><div class="bd"><div class="tt">${esc(r[1])}</div><div class="cd">/${esc(r[0])}</div><div class="ds">${esc(r[3])}</div><div class="ft">${r[6]?'<span class="bg r">추천</span>':""}${isOff(r)?'<span class="bg o">공식</span>':""}<span class="bg">${r[5]=="a"?"누구나":"개발자용"}</span>${WARN[r[0]]?'<span class="bg w">⚠ 주의</span>':""}</div></div><div class="sh"></div>`}
 function back(i){const r=R[i];return `${svg(r[2])}<div class="k1">No.${no(i)}</div><div><div class="k2">AI SKILL<br>CARD</div><div class="k3">공학하는 기술쌤</div></div><div class="sh"></div>`}
 const card=(i,cls="")=>`<div class="c ${cls}" style="--k:${C[R[i][2]][1]}"><div class="fa">${front(i)}</div><div class="ba">${back(i)}</div></div>`;
 
@@ -1359,13 +1360,13 @@ function fill(i,dir){const r=R[i],n=L.length,k=L.indexOf(i),kc=C[r[2]][1];const 
  $("sheet").classList.toggle("stay",!!dir);
  $("sheet").innerHTML=`<div class="lp"><div class="tilt${fl}" id="tilt"${fx}><div class="tw" id="tw">${card(i,"flat")}<span class="gl"></span></div></div><div class="pact"><button class="btn fvb${FAV.has(r[0])?" on":""}" id="pfv" aria-pressed="${FAV.has(r[0])}">${FAV.has(r[0])?"★ 즐겨찾기됨":"☆ 즐겨찾기"}<kbd>F</kbd></button></div></div>
  <section class="rp"><button class="btn rd x" id="cl" aria-label="닫기 (Space)">✕</button>
- <span class="chipc" style="color:${kc};background:color-mix(in srgb,${kc} 12%,var(--sur))"><span class="dot" style="background:currentColor"></span>${esc(C[r[2]][0])}${isOff(r)?" · 공식":""}${r[6]?" · 선생님 추천":""}</span>
+ <div class="crow"><span class="chipc" style="color:${kc};background:color-mix(in srgb,${kc} 12%,var(--sur))"><span class="dot" style="background:currentColor"></span>${esc(C[r[2]][0])}${isOff(r)?" · 공식":""}${r[6]?" · 선생님 추천":""}</span>${WARN[r[0]]?`<button class="wchip" id="wchip" title="${esc(WARN[r[0]][1])}">⚠ ${esc(WARN[r[0]][0])}</button>`:""}</div>
  <h3 id="mt" class="${fl}" title="${esc(r[1])}">${esc(r[1])}</h3><div class="cd2">/${esc(r[0])} · No.${no(i)}</div>
  <p class="dsc" title="${esc(r[3])}">${esc(r[3])}</p>
  <div class="ub" style="--hue:${kc}"><b>선생님은 이럴 때</b><span title="${esc(r[4])}">${esc(r[4])}</span></div>
  <div class="mt2"><span><b>대상</b> ${r[5]=="a"?"누구나":"개발자용"}</span><span><b>출처</b> ${esc(srcName(r))}</span>${r[8]?`<span><b>설치</b> 약 ${r[8]}회</span>`:""}</div>
  <p class="sub2">바로 써 보기</p><div class="box" id="dtabs">${tabsHTML()}</div></section>`;
- $("cl").onclick=close;tabsUI($("dtabs"),r);
+ $("cl").onclick=close;tabsUI($("dtabs"),r);if($("wchip"))$("wchip").onclick=()=>toast("⚠ "+WARN[r[0]][1],4200);
  $("pfv").onclick=()=>toggleFav(i);
  tiltOn($("tilt"));
 }
@@ -1392,7 +1393,7 @@ function openHash(){const m=/^#card-(\d{3})$/.exec(location.hash);if(!m)return;c
  const k=L.indexOf(i);go(k);p=tp;v=0;setTimeout(()=>open(i),350)}
 addEventListener("hashchange",openHash);
 document.addEventListener("keydown",e=>{if((e.key!=="f"&&e.key!=="F"&&e.key!=="ㄹ")||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;if(e.target.matches("input,textarea,select,[contenteditable]")||document.querySelector(".ov.on")||!L.length)return;e.preventDefault();toggleFav($("dw").classList.contains("on")&&curI>=0?curI:L[cur])},true);
-function toast(msg){let s=$("tst");if(!s){s=document.createElement("div");s.id="tst";s.className="tst";s.setAttribute("role","status");document.body.appendChild(s)}s.textContent=msg;s.classList.add("on");clearTimeout(s._t);s._t=setTimeout(()=>s.classList.remove("on"),1500)}
+function toast(msg){let s=$("tst");if(!s){s=document.createElement("div");s.id="tst";s.className="tst";s.setAttribute("role","status");document.body.appendChild(s)}s.textContent=msg;s.classList.toggle("long",msg.length>40);s.classList.add("on");clearTimeout(s._t);s._t=setTimeout(()=>s.classList.remove("on"),arguments[1]||1500)}
 document.addEventListener("keydown",e=>{
  if((e.key!=="c"&&e.key!=="C"&&e.key!=="ㅊ")||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
  if(e.target.matches("input,textarea,select,[contenteditable]")||document.querySelector(".ov.on")||!L.length)return;
