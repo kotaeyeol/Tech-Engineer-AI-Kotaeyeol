@@ -108,7 +108,7 @@ h1 span{color:var(--acc)}
 .ft{margin-top:auto;padding:0 0 5cqw;display:flex;gap:1.6cqw;flex-wrap:wrap}
 .bg{font-size:4.2cqw;font-weight:700;padding:.8cqw 2.6cqw;border-radius:9cqw;background:#f0f1f4;color:#4a4d57}
 .bg.r{background:var(--acc);color:#fff}
-.bg.o{background:var(--ink);color:#fff}.bg.w{background:#fff1d1;color:#8a5200}.crow{display:flex;align-items:center;gap:6px;align-self:flex-start;max-width:calc(100% - 56px);min-width:0}.crow .chipc{max-width:none;min-width:0;flex:0 1 auto}.wchip{all:unset;flex:none;cursor:pointer;font-size:12.5px;font-weight:800;padding:4px 11px;border-radius:999px;background:#fff1d1;color:#8a5200;border:1px solid #f0cf86;white-space:nowrap}.wchip:hover{background:#ffe7b0}.tst.long{white-space:normal;max-width:min(92vw,560px);width:max-content;border-radius:16px;text-align:center;line-height:1.5;word-break:keep-all}.wchip:focus-visible{outline:2px solid #8a5200;outline-offset:2px}.wn{margin-top:10px;padding:8px 12px;border-radius:12px;background:#fff6e0;border:1px solid #f3d48f;color:#6b4300;font-size:13px;line-height:1.45;text-align:left;display:flex;flex-direction:column;gap:2px}.wn b{font-weight:800;color:#8a5200}.wn span{word-break:keep-all}
+.bg.o{background:var(--ink);color:#fff}.bg.w{background:#fff1d1;color:#8a5200}.crow{display:flex;align-items:center;gap:6px;align-self:flex-start;max-width:calc(100% - 56px);min-width:0}.rp .crow .chipc{max-width:100%;min-width:0;flex:0 1 auto;gap:0}.crow .dot{margin-right:7px}.crow .xt{white-space:pre}@media(max-width:480px){.crow:has(.wchip) .xt{display:none}.crow .chipc,.crow .wchip{font-size:12px;padding-inline:10px}}.wchip{all:unset;flex:none;cursor:pointer;font-size:12.5px;font-weight:800;padding:4px 11px;border-radius:999px;background:#fff1d1;color:#8a5200;border:1px solid #f0cf86;white-space:nowrap}.wchip:hover{background:#ffe7b0}.tst.long{white-space:normal;max-width:min(92vw,560px);width:max-content;border-radius:16px;text-align:center;line-height:1.5;word-break:keep-all}.wchip:focus-visible{outline:2px solid #8a5200;outline-offset:2px}.wn{margin-top:10px;padding:8px 12px;border-radius:12px;background:#fff6e0;border:1px solid #f3d48f;color:#6b4300;font-size:13px;line-height:1.45;text-align:left;display:flex;flex-direction:column;gap:2px}.wn b{font-weight:800;color:#8a5200}.wn span{word-break:keep-all}
 /* 카드 뒷면 */
 .ba{background:linear-gradient(155deg,color-mix(in srgb,var(--k) 88%,#fff),color-mix(in srgb,var(--k) 80%,#000));color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:9%;container-type:inline-size;box-shadow:0 18px 40px -18px #12131866}
 .ba::before{content:"";position:absolute;inset:6%;border:1px solid #ffffff55;border-radius:6cqw}
@@ -192,7 +192,7 @@ h3.sec{font-weight:900;font-size:clamp(22px,2.6vw,28px);letter-spacing:-.03em;ma
 .sfg li span{color:var(--ink2);font-size:14.5px;line-height:1.55}
 .sfg li.note{background:color-mix(in oklab,var(--acc) 9%,var(--sur));border-color:color-mix(in oklab,var(--acc) 30%,var(--line))}
 .sfg li.note em{font-style:normal;font-weight:700;color:var(--ink)}
-.sfg code{font-size:12.5px;word-break:break-all}
+.sfg code{font-size:12px;word-break:normal;overflow-wrap:anywhere}
 @media(max-width:800px){.sfg{grid-template-columns:1fr;gap:6px}.sfg li{padding:9px 12px;border-radius:13px;gap:3px}.sfg li b{font-size:14px;gap:7px}.sfg li:not(.note) b::before{width:19px;height:19px;font-size:11px}.sfg li span{font-size:12.5px;line-height:1.42}.sf .sub{font-size:13px;line-height:1.45}.sf .warn{display:none}.sf .ovh{margin-bottom:8px}#ovSafe .ovs.sf{padding:14px 16px 12px!important}.sf .sec{font-size:21px}}
 @media(max-width:800px) and (max-height:760px){.sfg li.note span+span{display:none}.sfg li span{font-size:12px}}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -768,7 +768,9 @@ body{overflow:hidden}
 .aibox .btn{align-self:flex-end;min-height:40px;background:var(--hue);border-color:var(--hue);color:#fff;font-weight:800}
 .btn:disabled{opacity:.45;cursor:default}
 .ainote{margin:10px 0 0;font-size:13px;color:var(--mut);line-height:1.5}
-@media(max-width:760px){.aiw{grid-template-columns:1fr}}
+.aipc{display:none}
+@media(max-width:760px){.aiw{grid-template-columns:1fr}.aip.two{display:none}.aipc{display:block;margin:10px 2px 0;font-size:13px;line-height:1.5;color:var(--mut);word-break:keep-all}}
+.ov .ovs{max-height:calc(100dvh - 20px);overflow:auto}.ovh .btn.rd{flex:none}
 #ovAI .ovs{overflow:visible;max-height:none}
 @media(max-height:820px) and (min-width:761px){#ovAI .ovs{padding:16px 20px 18px}#ovAI .sub{margin-bottom:10px;font-size:14px}.aip{padding:14px 16px}.aip h4{margin:8px 0 8px;font-size:17px}.aip ol{gap:6px}.aip li{font-size:13.5px;line-height:1.45}.aibox{margin-top:10px;padding:10px 10px 8px}.aibox pre{font-size:12.5px;line-height:1.5}.aibox .btn{min-height:34px}.airow{padding-top:10px}.airow .btn{min-height:38px}.ainote{margin-top:8px;font-size:12px}}
 #handoff{position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:pre-wrap}
@@ -855,16 +857,16 @@ body{overflow:hidden}
 <p class="warn">인기 정도와 설치 수는 skills.sh·Skillselion 집계(2026년 12월 기준) 참고 · 설명은 연수용으로 쉽게 풀어 쓴 것이에요.<br>제작 · 경기도 기술교사 고태열 · <b style="color:var(--ink)">공학하는 기술쌤</b></p>
 </div></div>
 
-<div class="ov" id="ovSafe" role="dialog" aria-modal="true" aria-labelledby="sf"><div class="ovb" data-close></div><div class="ovs narrow sf" style="width:min(1040px,100%)"><div class="ovh"><div><h3 class="sec" id="sf">안전하게 쓰기</h3><p class="sub">이 도감의 스킬은 <b>2026년 12월 23일</b>에 원본 코드를 직접 점검했어요. 스킬은 AI에게 내 컴퓨터에서 일할 권한을 주는 것이라, 이 다섯 가지는 꼭 지켜 주세요.</p></div><button class="btn rd" data-close aria-label="닫기">✕</button></div>
+<div class="ov" id="ovSafe" role="dialog" aria-modal="true" aria-labelledby="sf"><div class="ovb" data-close></div><div class="ovs narrow sf" style="width:min(1040px,100%)"><div class="ovh"><div><h3 class="sec" id="sf">안전하게 쓰기</h3><p class="sub">이 도감의 스킬은 <b>2026년 12월 27일</b>에 원본 코드를 직접 점검했어요. 스킬은 AI에게 내 컴퓨터에서 일할 권한을 주는 것이라, 이 다섯 가지는 꼭 지켜 주세요.</p></div><button class="btn rd" data-close aria-label="닫기">✕</button></div>
 <ol class="sfg">
 <li><b>도감의 설치 명령을 그대로</b><span>검색해서 나온 비슷한 이름은 가짜 복제본일 수 있어요. ‘improved’, ‘pro’, ‘v2’가 붙은 것은 특히 조심하세요.</span></li>
 <li><b>AI 채팅 방식부터</b><span>‘AI 채팅’ 탭 문장은 글만 읽게 하는 방식이라 내 컴퓨터에 아무것도 설치되지 않아요. 연수 실습은 이걸로 충분해요.</span></li>
-<li><b>설치 전 SKILL.md 열어 보기</b><span>설명과 상관없는 일(비밀번호·로그인 정보·외부 전송)을 시키면 설치하지 마세요.</span></li>
+<li><b>설치 전 SKILL.md 열어 보기</b><span>비밀번호·로그인 정보를 찾거나, ‘설치 직후 이 스크립트부터 실행하라’고 시키면 설치하지 마세요.</span></li>
 <li><b>권한 요청은 읽고 누르기</b><span>‘브라우저 쿠키 읽기’, ‘키 입력’, 모르는 주소의 <code>curl … | sh</code> 실행을 물으면 일단 거절하세요.</span></li>
 <li><b>업무 PC에는 설치하지 않기</b><span>학교 업무 PC, 학생 개인정보가 있는 컴퓨터는 피하고 개인 노트북이나 클라우드에서 실습하세요.</span></li>
-<li class="note"><b>함께 알아 두기</b><span><em>설치 수가 많다 ≠ 안전하다.</em> 순위는 조작될 수 있어요. 공식 회사인지, 알려진 제작자인지가 더 중요해요.</span><span><em>사용 통계를 보내는 스킬도 있어요.</em> 영상 스킬(HeyGen 계열)은 기본으로 켜져 있고 <code>npx hyperframes telemetry disable</code>로 꺼요.</span></li>
+<li class="note"><b>함께 알아 두기</b><span><em>설치 수가 많다 ≠ 안전하다.</em> 2026년 12월, 가짜 스킬 약 1만 개가 인기 순위에 오른 사고가 있었어요. 공식 회사인지, 알려진 제작자인지를 보세요.</span><span><em>사용 통계를 보내는 스킬도 있어요.</em> 영상 스킬(HeyGen 계열)은 기본으로 켜져 있고 <code>npx hyperframes telemetry disable</code>로 꺼요.</span></li>
 </ol>
-<p class="warn">점검 방법: 카드마다 실제 설치되는 스킬 폴더를 받아 숨은 문자·숨은 AI 지시·비밀 파일 접근·외부 전송·숨긴 코드를 검사하고, 걸린 곳은 직접 열어 확인했어요. 오늘 시점의 검사라 저장소가 바뀌면 결과도 달라질 수 있어요.</p>
+<p class="warn">점검 방법: 카드의 설치 명령을 실제로 실행해 보고, 설치되는 폴더에서 숨은 문자·숨은 AI 지시·비밀 파일 접근·외부 전송·숨긴 코드를 검사했어요. 점검한 날 기준이라 저장소가 바뀌면 결과도 달라질 수 있어요.</p>
 </div></div>
 
 <div class="dw" id="dw" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="bk" id="bk"></div><div class="sheet" id="sheet"></div></div>
@@ -875,12 +877,12 @@ const C={off:["Anthropic 공식","#e4002b"],think:["기획·생각 정리","#1f6
 // [영문명, 한글명, 분류, 하는 일, 선생님 활용, 대상(a=누구나 d=개발자), 추천, 저장소, 설치수]
 const R=[
 ["frontend-design","프런트엔드 디자인","off","웹페이지가 뻔한 템플릿처럼 보이지 않게 글꼴·색·배치에 디자인 감각을 더해요.","수업용 웹앱 첫 화면을 세련되게 다듬을 때","a",1,"anthropics/skills","1.3M"],
-["skill-creator","스킬 만들기 도우미","off","대화하면서 새 스킬을 만들고, 시험해 보고, 고쳐 줘요.","내 수업 규칙·업무 순서를 스킬 하나로 묶을 때","a",1,"anthropics/skills","470K"],
-["pptx","파워포인트","off","파워포인트(.pptx) 파일을 만들고, 읽고, 고쳐요.","연수 발표 자료를 PPT 파일로 받아야 할 때","a",1,"anthropics/skills","267K"],
-["pdf","PDF","off","PDF를 읽고 표를 뽑고, 합치고, 나누고, 양식 칸을 채워요.","공문 PDF에서 표만 뽑거나 여러 PDF를 하나로 합칠 때","a",1,"anthropics/skills","241K"],
-["docx","워드","off","워드(.docx) 문서를 만들고 기존 양식을 고쳐요.","가정통신문·계획서 양식에 내용 채우기","a",1,"anthropics/skills","229K"],
-["xlsx","엑셀","off","수식과 서식이 살아 있는 엑셀 파일을 만들고 정리해요.","성적 처리표, 명렬표 정리, 통계 계산","a",1,"anthropics/skills","209K"],
-["webapp-testing","웹앱 테스트","off","만든 웹앱을 실제 브라우저로 눌러 보며 잘 작동하는지 확인해요.","수업용 게임의 버튼이 다 작동하는지 자동 점검","d",0,"anthropics/skills","218K"],
+["skill-creator","스킬 만들기 도우미","off","대화하면서 새 스킬을 만들고, 시험해 보고, 고쳐 줘요.","내 수업 규칙·업무 순서를 스킬 하나로 묶을 때","a",1,"anthropics/skills","475K"],
+["pptx","파워포인트","off","파워포인트(.pptx) 파일을 만들고, 읽고, 고쳐요.","연수 발표 자료를 PPT 파일로 받아야 할 때","a",1,"anthropics/skills","286K"],
+["pdf","PDF","off","PDF를 읽고 표를 뽑고, 합치고, 나누고, 양식 칸을 채워요.","공문 PDF에서 표만 뽑거나 여러 개를 합칠 때","a",1,"anthropics/skills","258K"],
+["docx","워드","off","워드(.docx) 문서를 만들고 기존 양식을 고쳐요.","가정통신문·계획서 양식에 내용 채우기","a",1,"anthropics/skills","246K"],
+["xlsx","엑셀","off","수식과 서식이 살아 있는 엑셀 파일을 만들고 정리해요.","성적 처리표, 명렬표 정리, 통계 계산","a",1,"anthropics/skills","225K"],
+["webapp-testing","웹앱 테스트","off","만든 웹앱을 실제 브라우저로 눌러 보며 잘 작동하는지 확인해요.","수업용 게임의 버튼이 다 작동하는지 자동 점검","d",0,"anthropics/skills","244K"],
 ["mcp-builder","MCP 서버 만들기","off","Claude가 다른 서비스와 연결되는 통로(MCP 서버)를 만들어요.","학교에서 쓰는 도구를 Claude에 연결하는 실험","d",0,"anthropics/skills","150K"],
 ["canvas-design","캔버스 디자인","off","포스터나 그림을 PNG·PDF 이미지로 디자인해요.","연수·행사 홍보 포스터 시안 만들기","a",1,"anthropics/skills","143K"],
 ["web-artifacts-builder","웹 아티팩트 빌더","off","React·Tailwind로 화면이 여러 개인 복잡한 웹앱을 만들어요.","탭과 상태 저장이 많은 큰 웹앱을 만들 때","d",0,"anthropics/skills","126K"],
@@ -892,63 +894,63 @@ const R=[
 ["slack-gif-creator","슬랙용 GIF","off","메신저 용량 제한에 맞춘 짧은 움짤을 만들어요.","수업 안내용 짧은 움직이는 그림","a",0,"anthropics/skills","85K"],
 ["claude-api","Claude API","off","Claude API로 프로그램을 만들 때 정확한 사용법을 알려줘요.","직접 AI 피드백 앱을 만들 때","d",0,"anthropics/skills","85K"],
 ["template-skill","스킬 빈 양식","off","새 스킬을 만들 때 출발점이 되는 기본 틀이에요.","연수 실습 ‘나의 첫 스킬 만들기’","a",1,"anthropics/skills","80K"],
-["grill-me","계획 심문","think","계획의 갈림길이 모두 정리될 때까지 날카로운 질문을 하나씩 던져요.","수업·연수·공모전 계획의 빈틈 점검","a",1,"mattpocock/skills","1.7M"],
+["grill-me","계획 심문","think","계획의 갈림길이 모두 정리될 때까지 날카로운 질문을 하나씩 던져요.","수업·연수·공모전 계획의 빈틈 점검","a",1,"mattpocock/skills","1.8M"],
 ["grilling","라운드 심문","think","번호 붙은 질문 묶음과 추천 답을 함께 주며 빠르게 합의에 이르러요.","시간이 없을 때 계획 빠르게 점검","a",0,"mattpocock/skills","1.1M"],
 ["grill-with-docs","문서 대조 심문","think","기존 코드·문서와 비교하며 설계를 검증하고 용어집을 고쳐요.","이미 만든 웹앱을 크게 바꾸기 전에","d",0,"mattpocock/skills","1.5M"],
-["to-questionnaire","질문지로 만들기","think","아직 못 정한 문제를 전문가에게 물을 질문지로 바꿔 줘요.","협의회 안건에 대한 동료 의견 받기","a",1,"mattpocock/skills","695K"],
-["wait-what","다시 쉽게","think","방금 받은 답을 더 쉬운 말로 다시 설명해요.","AI 답이 어렵게 느껴질 때 바로","a",1,"mattpocock/skills","644K"],
-["ask-matt","스킬 길잡이","think","지금 상황에 어떤 스킬을 쓰면 좋을지 골라 줘요.","스킬이 많아 뭘 쓸지 모를 때","a",0,"mattpocock/skills","968K"],
-["wayfinder","길찾기","think","막막한 일을 하나씩 알아볼 조사 과제로 쪼개요.","새 연구 주제나 처음 해 보는 업무 시작할 때","a",1,"mattpocock/skills","936K"],
-["to-spec","명세서로 정리","think","주고받은 대화를 기능 명세서(스펙)로 정리해요.","웹앱 기획서를 한 장으로 정리","a",0,"mattpocock/skills","946K"],
-["to-tickets","작업 카드로 쪼개기","think","큰 계획을 바로 실행할 수 있는 작은 작업 단위로 나눠요.","2주 프로젝트를 차시별 할 일로 나누기","a",0,"mattpocock/skills","940K"],
-["research","리서치","think","조사를 맡기면 출처가 달린 결과를 정리해 줘요.","수업 자료 배경지식, 연구 동향 조사","a",1,"mattpocock/skills","934K"],
+["to-questionnaire","질문지로 만들기","think","아직 못 정한 문제를 전문가에게 물을 질문지로 바꿔 줘요.","협의회 안건에 대한 동료 의견 받기","a",1,"mattpocock/skills","706K"],
+["wait-what","다시 쉽게","think","방금 받은 답을 더 쉬운 말로 다시 설명해요.","AI 답이 어렵게 느껴질 때 바로","a",1,"mattpocock/skills","655K"],
+["ask-matt","스킬 길잡이","think","지금 상황에 어떤 스킬을 쓰면 좋을지 골라 줘요.","스킬이 많아 뭘 쓸지 모를 때","a",0,"mattpocock/skills","979K"],
+["wayfinder","길찾기","think","막막한 일을 하나씩 알아볼 조사 과제로 쪼개요.","새 연구 주제나 처음 해 보는 업무 시작할 때","a",1,"mattpocock/skills","948K"],
+["to-spec","명세서로 정리","think","주고받은 대화를 기능 명세서(스펙)로 정리해요.","웹앱 기획서를 한 장으로 정리","a",0,"mattpocock/skills","959K"],
+["to-tickets","작업 카드로 쪼개기","think","큰 계획을 바로 실행할 수 있는 작은 작업 단위로 나눠요.","2주 프로젝트를 차시별 할 일로 나누기","a",0,"mattpocock/skills","953K"],
+["research","리서치","think","조사를 맡기면 출처가 달린 결과를 정리해 줘요.","수업 자료 배경지식, 연구 동향 조사","a",1,"mattpocock/skills","946K"],
 ["prototype","시제품 먼저","think","본격적으로 만들기 전에 핵심 규칙만 작게 만들어 시험해요.","게임 규칙이 재미있는지 먼저 확인","a",0,"mattpocock/skills","1.2M"],
-["domain-modeling","용어·결정 기록","think","프로젝트 용어집과 중요한 결정 기록을 관리해요.","큰 프로젝트에서 용어가 헷갈릴 때","d",0,"mattpocock/skills","1.1M"],
+["domain-modeling","용어·결정 기록","think","프로젝트 용어집과 중요한 결정 기록을 관리해요.","큰 프로젝트에서 용어가 헷갈릴 때","d",0,"mattpocock/skills","1.2M"],
 ["handoff","인수인계 문서","think","길어진 대화를 요약 문서로 만들어 새 대화에서 이어가게 해요.","대화가 길어져 느려졌을 때 새 창으로 이어가기","a",1,"mattpocock/skills","1.3M"],
 ["triage","요청 분류","think","들어온 요청·문제를 분류하고 바로 처리할 지시서를 써요.","쌓인 수정 요청을 우선순위대로 정리","d",0,"mattpocock/skills","1.2M"],
 ["teach","개념 사전","write","익힌 개념을 짧고 정확한 정의로 정리하고 헷갈리는 동의어를 막아요.","단원별 핵심 용어집 만들기","a",1,"mattpocock/skills","1.0M"],
 ["writing-fragments","생각 조각 모으기","write","머릿속 생각을 끄집어내 글감 조각으로 모아요.","블로그 글 쓰기 전 아이디어 꺼내기","a",1,"mattpocock/skills","574K"],
 ["writing-shape","글 뼈대 잡기","write","흩어진 메모를 구조가 있는 글로 다듬어요.","연수 후기, 블로그 연재 글","a",1,"mattpocock/skills","623K"],
-["writing-beats","이야기 흐름 잡기","write","조사 메모를 흐름 있는 기사 형태로 바꿔요.","수업 사례를 읽기 좋은 이야기로","a",0,"mattpocock/skills","623K"],
-["writing-for-agents","AI에게 쓰는 글","write","스킬·CLAUDE.md처럼 AI가 읽을 지시문을 잘 쓰는 법을 알려줘요.","내 스킬 설명을 더 잘 쓰고 싶을 때","a",1,"mattpocock/skills","690K"],
+["writing-beats","이야기 흐름 잡기","write","조사 메모를 흐름 있는 기사 형태로 바꿔요.","수업 사례를 읽기 좋은 이야기로","a",0,"mattpocock/skills","631K"],
+["writing-for-agents","AI에게 쓰는 글","write","스킬·CLAUDE.md처럼 AI가 읽을 지시문을 잘 쓰는 법을 알려줘요.","내 스킬 설명을 더 잘 쓰고 싶을 때","a",1,"mattpocock/skills","703K"],
 ["scaffold-exercises","실습 문제 뼈대","write","번호가 붙은 강의 실습 폴더 구조를 만들어 줘요.","코딩 연수 실습 과제 세트 준비","d",0,"mattpocock/skills","572K"],
 ["tdd","테스트 먼저 개발","dev","테스트를 먼저 쓰고 통과시키는 빨강-초록-정리 순서로 개발해요.","점수 계산처럼 틀리면 안 되는 기능 만들 때","d",0,"mattpocock/skills","1.2M"],
 ["improve-codebase-architecture","코드 구조 개선","dev","얕고 흩어진 코드를 튼튼하고 시험하기 쉬운 덩어리로 묶어요.","커진 게임 코드를 정리할 때","d",0,"mattpocock/skills","1.3M"],
 ["codebase-design","코드 설계 용어","dev","좋은 코드 구조를 이야기할 때 쓰는 공통 용어를 정리해 줘요.","AI와 구조를 논의할 때 말이 통하게","d",0,"mattpocock/skills","1.1M"],
 ["diagnosing-bugs","버그 진단","dev","증상이 아니라 진짜 원인을 찾을 때까지 단계적으로 추적해요.","바이브코딩하다 고쳐도 계속 나는 오류","a",1,"mattpocock/skills","1.0M"],
 ["code-review","코드 리뷰","dev","바뀐 코드가 기준·명세에 맞는지, 냄새나는 부분은 없는지 검토해요.","배포 전 마지막 점검","d",0,"mattpocock/skills","1.0M"],
-["implement","명세대로 구현","dev","정리된 명세를 보고 테스트를 먼저 쓰며 구현해요.","to-spec으로 정리한 기획을 실제로 만들 때","d",0,"mattpocock/skills","996K"],
-["git-guardrails-claude-code","깃 안전장치","dev","Claude Code가 작업을 날려 버리는 위험한 git 명령을 못 쓰게 막아요.","소중한 작업물을 실수로 지우지 않게","a",1,"mattpocock/skills","642K"],
-["style-sampling","검증된 스타일 영상","media","'과학 원리 애니메이션', '콜라주 설명 영상'처럼 이미 검증된 스타일로 내 주제의 새 영상을 만들어요.","수업 개념 설명 영상을 인기 채널 스타일로","a",1,"heygen-com/hyperframes",""],
-["brainstorming","브레인스토밍","dev","만들기 전에 질문으로 아이디어를 다듬고 설계 문서를 남겨요.","새 웹앱·게임 아이디어 구체화","a",1,"obra/superpowers","474K"],
-["writing-plans","실행 계획 쓰기","dev","요구사항을 보고 단계별 상세 구현 계획을 써요.","큰 작업을 단계로 나눠 진행할 때","a",0,"obra/superpowers",""],
-["executing-plans","계획대로 실행","dev","써 둔 계획을 중간 점검을 두며 단계별로 실행해요.","계획 후 실제 제작 단계","a",0,"obra/superpowers",""],
+["implement","명세대로 구현","dev","정리된 명세를 보고 테스트를 먼저 쓰며 구현해요.","to-spec으로 정리한 기획을 실제로 만들 때","d",0,"mattpocock/skills","1.0M"],
+["git-guardrails-claude-code","깃 안전장치","dev","Claude Code가 작업을 날려 버리는 위험한 git 명령을 못 쓰게 막아요.","소중한 작업물을 실수로 지우지 않게","a",1,"mattpocock/skills","650K"],
+["style-sampling","검증된 스타일 영상","media","콜라주·과학 애니메이션처럼 검증된 스타일로 내 주제의 영상을 만들어요.","수업 개념 설명 영상을 인기 채널 스타일로","a",1,"heygen-com/hyperframes","538K"],
+["brainstorming","브레인스토밍","dev","만들기 전에 질문으로 아이디어를 다듬고 설계 문서를 남겨요.","새 웹앱·게임 아이디어 구체화","a",1,"obra/superpowers","478K"],
+["writing-plans","실행 계획 쓰기","dev","요구사항을 보고 단계별 상세 구현 계획을 써요.","큰 작업을 단계로 나눠 진행할 때","a",0,"obra/superpowers","348K"],
+["executing-plans","계획대로 실행","dev","써 둔 계획을 중간 점검을 두며 단계별로 실행해요.","계획 후 실제 제작 단계","a",0,"obra/superpowers","303K"],
 ["test-driven-development","테스트 주도 개발","dev","실패하는 테스트부터 쓰고 통과시키는 방식을 철저히 지켜요.","정확성이 중요한 기능","d",0,"obra/superpowers",""],
-["systematic-debugging","체계적 디버깅","dev","원인 조사 → 패턴 분석 → 가설 검증 → 수정의 4단계로 버그를 잡아요.","땜질식 수정이 반복될 때","a",1,"obra/superpowers","385K"],
-["verification-before-completion","끝내기 전 확인","dev","‘다 됐어요’라고 말하기 전에 실제로 작동하는지 확인하게 해요.","AI가 고쳤다는데 그대로일 때","a",1,"obra/superpowers",""],
+["systematic-debugging","체계적 디버깅","dev","원인 조사 → 패턴 분석 → 가설 검증 → 수정의 4단계로 버그를 잡아요.","땜질식 수정이 반복될 때","a",1,"obra/superpowers","391K"],
+["verification-before-completion","끝내기 전 확인","dev","‘다 됐어요’라고 말하기 전에 실제로 작동하는지 확인하게 해요.","AI가 고쳤다는데 그대로일 때","a",1,"obra/superpowers","329K"],
 ["requesting-code-review","리뷰 요청하기","dev","큰 기능을 마치면 요구사항에 맞는지 검토를 받게 해요.","기능 완성 직후 점검","d",0,"obra/superpowers",""],
-["receiving-code-review","리뷰 반영하기","dev","받은 리뷰를 무작정 따르지 않고 따져 보고 반영해요.","동료 피드백 반영할 때","d",0,"obra/superpowers",""],
-["using-git-worktrees","작업 공간 분리","dev","기존 작업을 건드리지 않게 별도 작업 공간을 만들어요.","잘 되는 버전을 지키며 실험할 때","d",0,"obra/superpowers",""],
-["subagent-driven-development","하위 에이전트 개발","dev","작업마다 별도 AI 일꾼을 두고 검토하며 진행해요.","작업이 여러 갈래인 큰 프로젝트","d",0,"obra/superpowers",""],
-["dispatching-parallel-agents","동시 작업 분배","dev","서로 상관없는 일 여러 개를 AI 여러 명에게 동시에 맡겨요.","여러 페이지를 한꺼번에 만들 때","d",0,"obra/superpowers",""],
-["finishing-a-development-branch","작업 마무리","dev","작업 갈래를 합치거나 정리하는 마무리 절차를 안내해요.","기능 완성 후 정리","d",0,"obra/superpowers",""],
-["writing-skills","스킬 쓰기","dev","새 스킬을 모범 사례대로 만들고 시험해요.","스킬을 꼼꼼하게 만들고 싶을 때","a",0,"obra/superpowers",""],
+["receiving-code-review","리뷰 반영하기","dev","받은 리뷰를 무작정 따르지 않고 따져 보고 반영해요.","동료 피드백 반영할 때","d",0,"obra/superpowers","279K"],
+["using-git-worktrees","작업 공간 분리","dev","기존 작업을 건드리지 않게 별도 작업 공간을 만들어요.","잘 되는 버전을 지키며 실험할 때","d",0,"obra/superpowers","273K"],
+["subagent-driven-development","하위 에이전트 개발","dev","작업마다 별도 AI 일꾼을 두고 검토하며 진행해요.","작업이 여러 갈래인 큰 프로젝트","d",0,"obra/superpowers","295K"],
+["dispatching-parallel-agents","동시 작업 분배","dev","서로 상관없는 일 여러 개를 AI 여러 명에게 동시에 맡겨요.","여러 페이지를 한꺼번에 만들 때","d",0,"obra/superpowers","274K"],
+["finishing-a-development-branch","작업 마무리","dev","작업 갈래를 합치거나 정리하는 마무리 절차를 안내해요.","기능 완성 후 정리","d",0,"obra/superpowers","270K"],
+["writing-skills","스킬 쓰기","dev","새 스킬을 모범 사례대로 만들고 시험해요.","스킬을 꼼꼼하게 만들고 싶을 때","a",0,"obra/superpowers","273K"],
 ["using-superpowers","슈퍼파워 입문","dev","대화 시작부터 알맞은 스킬을 찾아 쓰도록 길들여요.","스킬 묶음을 처음 쓸 때","a",0,"obra/superpowers",""],
 ["vercel-react-best-practices","React 성능 규칙","web","Vercel이 정리한 React·Next.js 성능 최적화 규칙을 적용해요.","React로 만든 앱이 느릴 때","d",0,"vercel-labs/agent-skills","1.0M"],
 ["web-design-guidelines","웹 디자인 점검","web","화면 코드를 접근성·사용성 기준에 맞는지 검토해요.","태블릿에서 버튼이 작거나 글이 안 보일 때","a",1,"vercel-labs/agent-skills","1.0M"],
-["vercel-composition-patterns","React 조립 패턴","web","React 컴포넌트를 유연하게 조립하는 패턴을 알려줘요.","컴포넌트가 복잡해졌을 때","d",0,"vercel-labs/agent-skills","519K"],
-["vercel-react-native-skills","모바일 앱 규칙","web","React Native·Expo로 모바일 앱을 만들 때 모범 사례를 적용해요.","휴대폰 앱으로 만들고 싶을 때","d",0,"vercel-labs/agent-skills",""],
-["deploy-to-vercel","Vercel 배포","web","만든 웹사이트를 Vercel에 올려 링크로 공유해요.","GitHub Pages 대신 다른 배포처가 필요할 때","a",0,"vercel-labs/agent-skills",""],
+["vercel-composition-patterns","React 조립 패턴","web","React 컴포넌트를 유연하게 조립하는 패턴을 알려줘요.","컴포넌트가 복잡해졌을 때","d",0,"vercel-labs/agent-skills","526K"],
+["vercel-react-native-skills","모바일 앱 규칙","web","React Native·Expo로 모바일 앱을 만들 때 모범 사례를 적용해요.","휴대폰 앱으로 만들고 싶을 때","d",0,"vercel-labs/agent-skills","323K"],
+["deploy-to-vercel","Vercel 배포","web","만든 웹사이트를 Vercel에 올려 링크로 공유해요.","GitHub Pages 대신 다른 배포처가 필요할 때","a",0,"vercel-labs/agent-skills","240K"],
 ["next-performance","Next.js 속도 진단","web","느린 Next.js 페이지·요청의 원인을 측정하고 고쳐요.","무거워진 수업 웹앱 속도 점검","d",0,"vercel/next.js",""],
-["design-taste-frontend","디자인 감각","web","정해진 도구로 웹사이트를 만들고 브라우저로 결과를 확인해요.","AI 티 나지 않는 홍보 페이지","a",1,"leonxlnx/taste-skill","924K"],
+["design-taste-frontend","디자인 감각","web","정해진 도구로 웹사이트를 만들고 브라우저로 결과를 확인해요.","AI 티 나지 않는 홍보 페이지","a",1,"leonxlnx/taste-skill","935K"],
 ["hyperframes","하이퍼프레임 영상","media","프롬프트 하나로 애니메이션·자막·내레이션이 있는 영상을 만들어요.","수업 도입 영상, 유튜브 쇼츠","a",1,"heygen-com/hyperframes","2.0M"],
-["hyperframes-cli","하이퍼프레임 CLI","media","터미널에서 영상 구성을 만들고 미리 보고 렌더링해요.","영상 작업을 자동화할 때","d",0,"heygen-com/hyperframes","2.0M"],
-["hyperframes-registry","영상 효과 모음","media","움직이는 차트·데이터 시각화·화면 효과를 영상에 더해요.","통계 자료를 움직이는 영상으로","a",0,"heygen-com/hyperframes","1.7M"],
-["slideshow","슬라이드쇼 영상","media","넘겨 볼 수 있는 슬라이드형 영상을 만들어요.","연수 자료를 영상 슬라이드로","a",1,"heygen-com/hyperframes","688K"],
-["remotion-best-practices","리모션 영상 규칙","media","React로 영상을 만드는 Remotion에서 흔한 실수를 막아요.","코드로 영상을 만들 때","d",0,"remotion-dev/skills","1.1M"],
-["remotion-to-hyperframes","영상 형식 변환","media","Remotion 영상을 하이퍼프레임 형식으로 옮겨요.","두 도구를 오갈 때","d",0,"heygen-com/hyperframes","785K"],
-["seo-audit","검색 노출 점검","mkt","사이트가 검색에 잘 안 나오는 이유를 진단하고 고칠 순서를 정리해요.","블로그·포트폴리오 검색 노출 높이기","a",1,"coreyhaines31/marketingskills",""],
-["copywriting","카피라이팅","mkt","제목·소개 문구 같은 설득력 있는 글을 써요.","연수·강의 홍보 문구","a",1,"coreyhaines31/marketingskills",""],
+["hyperframes-cli","하이퍼프레임 CLI","media","터미널에서 영상 구성을 만들고 미리 보고 렌더링해요.","영상 작업을 자동화할 때","d",0,"heygen-com/hyperframes","2.1M"],
+["hyperframes-registry","영상 효과 모음","media","움직이는 차트·데이터 시각화·화면 효과를 영상에 더해요.","통계 자료를 움직이는 영상으로","a",0,"heygen-com/hyperframes","1.8M"],
+["slideshow","슬라이드쇼 영상","media","넘겨 볼 수 있는 슬라이드형 영상을 만들어요.","연수 자료를 영상 슬라이드로","a",1,"heygen-com/hyperframes","702K"],
+["remotion-best-practices","리모션 영상 규칙","media","React로 영상을 만드는 Remotion에서 흔한 실수를 막아요.","코드로 영상을 만들 때","d",0,"remotion-dev/skills","1.2M"],
+["remotion-to-hyperframes","영상 형식 변환","media","Remotion 영상을 하이퍼프레임 형식으로 옮겨요.","두 도구를 오갈 때","d",0,"heygen-com/hyperframes","801K"],
+["seo-audit","검색 노출 점검","mkt","사이트가 검색에 잘 안 나오는 이유를 진단하고 고칠 순서를 정리해요.","블로그·포트폴리오 검색 노출 높이기","a",1,"coreyhaines31/marketingskills","296K"],
+["copywriting","카피라이팅","mkt","제목·소개 문구 같은 설득력 있는 글을 써요.","연수·강의 홍보 문구","a",1,"coreyhaines31/marketingskills","300K"],
 ["copy-editing","문장 다듬기","mkt","이미 쓴 홍보 글을 읽기 쉽고 힘 있게 고쳐요.","공지문 최종 다듬기","a",0,"coreyhaines31/marketingskills",""],
 ["marketing-psychology","설득 심리","mkt","사람이 행동하게 만드는 심리 원리를 문구·디자인에 적용해요.","참여 신청률을 높이는 안내문","a",0,"coreyhaines31/marketingskills",""],
 ["social","SNS 콘텐츠","mkt","플랫폼마다 어울리는 게시물을 만들어요.","스레드·인스타 연재 게시물","a",1,"coreyhaines31/marketingskills",""],
@@ -959,31 +961,31 @@ const R=[
 ["pricing","가격 전략","mkt","가격 정하는 방법과 요금제 구성을 도와요.","유료 강의·자료 가격 정하기","a",0,"coreyhaines31/marketingskills",""],
 ["programmatic-seo","대량 검색 페이지","mkt","템플릿과 데이터로 검색용 페이지를 대량으로 만들어요.","자료 모음 사이트를 키울 때","d",0,"coreyhaines31/marketingskills",""],
 ["find-skills","스킬 찾기","agent","필요한 일을 말하면 알맞은 스킬을 찾아 설치까지 도와줘요.","스킬 탐색의 출발점 — 가장 많이 설치된 스킬","a",1,"vercel-labs/skills","4.9M"],
-["agent-browser","에이전트 브라우저","agent","AI가 사이트를 열고 양식을 채우고 화면을 캡처하게 해요.","웹 자료 수집을 자동으로","d",0,"vercel-labs/agent-browser","2.2M"],
-["caveman","원시인 말투","agent","군더더기 없이 아주 짧게 답하되 사실은 정확하게 지켜요.","긴 답이 부담스러울 때","a",0,"juliusbrussee/caveman","690K"],
+["agent-browser","에이전트 브라우저","agent","AI가 사이트를 열고 양식을 채우고 화면을 캡처하게 해요.","웹 자료 수집을 자동으로","d",0,"vercel-labs/agent-browser","2.3M"],
+["caveman","원시인 말투","agent","군더더기 없이 아주 짧게 답하되 사실은 정확하게 지켜요.","긴 답이 부담스러울 때","a",0,"juliusbrussee/caveman","696K"],
 ["karpathy-guidelines","카파시 지침","agent","AI 코딩에서 흔한 실수를 줄이는 작업 원칙을 담았어요.","바이브코딩 결과가 들쭉날쭉할 때","d",0,"forrestchang/andrej-karpathy-skills",""],
 ["setup-matt-pocock-skills","스킬 묶음 초기 설정","agent","Matt Pocock 스킬을 쓸 저장소 설정을 한 번에 해 줘요.","위 기획·개발 스킬을 처음 쓸 때","d",0,"mattpocock/skills","1.3M"],
-["wizard","설정 마법사","agent","질문에 답하며 따라가는 설치 마법사 스크립트를 만들어요.","동료 교사용 설치 도구 만들기","d",0,"mattpocock/skills","747K"],
+["wizard","설정 마법사","agent","질문에 답하며 따라가는 설치 마법사 스크립트를 만들어요.","동료 교사용 설치 도구 만들기","d",0,"mattpocock/skills","757K"],
 ["ai-sdk","Vercel AI SDK","agent","AI 기능(대화·도구 호출)을 웹앱에 넣는 SDK 사용법이에요.","웹앱에 AI 챗봇 넣기","d",0,"vercel/ai",""],
 ["turborepo","터보레포","agent","여러 프로젝트를 한 저장소에서 빠르게 빌드하도록 설정해요.","앱이 많아져 한곳에 모을 때","d",0,"vercel/turborepo",""],
-["lark-doc","라크 문서","work","Lark(Feishu) 안에서 문서를 만들고 관리해요.","협업툴 연동 스킬의 예시","a",0,"","1.0M"],
+["lark-doc","라크 문서","work","Lark(Feishu) 안에서 문서를 만들고 관리해요.","협업툴 연동 스킬의 예시","a",0,"","532K"],
 ["lark-calendar","라크 일정","work","말로 Lark 캘린더 일정을 만들고 고쳐요.","말 한마디로 일정 등록하는 예시","a",0,"","515K"],
-["lark-workflow-meeting-summary","회의 요약","work","회의 내용을 요약하고 할 일을 뽑아요.","협의회 회의록 요약 아이디어","a",1,"","985K"],
+["lark-workflow-meeting-summary","회의 요약","work","회의 내용을 요약하고 할 일을 뽑아요.","협의회 회의록 요약 아이디어","a",1,"","518K"],
 ["lark-meeting","라크 회의·회의록","work","라크 화상회의 기록과 회의록(妙记)을 찾고, 요약하고, 올리고 내려받아요.","라크를 쓰는 연구회 회의 정리","d",0,"",""],
-["lark-slides","라크 슬라이드","work","Lark 안에서 발표 자료를 만들어요.","협업툴 안에서 바로 발표자료","a",0,"","467K"],
-["azure-diagnostics","애저 진단","work","Microsoft Azure 서비스의 장애 원인을 진단해요.","클라우드 운영 스킬의 예시","d",0,"microsoft/azure-skills","783K"],
+["lark-slides","라크 슬라이드","work","Lark 안에서 발표 자료를 만들어요.","협업툴 안에서 바로 발표자료","a",0,"","473K"],
+["azure-diagnostics","애저 진단","work","Microsoft Azure 서비스의 장애 원인을 진단해요.","클라우드 운영 스킬의 예시","d",0,"microsoft/azure-skills","945K"],
 ["azure-resource-visualizer","클라우드 구조도","work","클라우드 자원 구성을 Mermaid 다이어그램으로 그려요.","시스템 구조를 그림으로 설명할 때","d",0,"microsoft/azure-skills","779K"],
 ["google-agents-cli-workflow","구글 에이전트 워크플로","work","구글 ADK 에이전트를 만들고 평가하고 배포하는 순서를 안내해요.","구글 생태계로 AI 에이전트 만들기","d",0,"google/agents-cli","601K"],
-["emil-design-eng","에밀의 디자인 엔지니어링","web","간격·글꼴·상호작용·애니메이션의 작은 디테일까지 다듬는 UI 장인 철학을 담았어요.","웹앱이 ‘뭔가 어설퍼’ 보일 때 마감 손질","a",1,"emilkowalski/skills","554K"],
-["ui-ux-pro-max","UI/UX 프로 맥스","web","여러 디자인 스타일, 색 조합, 글꼴 짝, UX 규칙을 모은 디자인 지식창고예요.","웹앱 분위기·색·글꼴을 정할 때 출발점","a",1,"nextlevelbuilder/ui-ux-pro-max-skill","527K"],
-["impeccable","임페커블","web","뻔한 AI 디자인을 피하고, 기존 화면을 점검·다듬어 완성도 높은 UI로 만들어요.","이미 만든 수업 웹앱의 디자인을 업그레이드","a",1,"pbakaus/impeccable","504K"],
-["apple-design","애플식 디자인","web","애플의 부드럽고 자연스러운 인터페이스 원칙을 CSS·모션에 적용해요.","터치할 때 손맛 좋은 태블릿용 화면","a",1,"emilkowalski/skills","394K"],
-["animate","애니메이션 만들기","web","어떤 속성을 움직일지 고르는 것부터 코드까지, 목적 있는 움직임을 설계해요.","시뮬레이터의 단계 전환을 매끄럽게","a",1,"emilkowalski/skills","261K"],
-["animation-vocabulary","움직임 용어 사전","web","‘통통 튀게’ 같은 막연한 말을 정확한 웹 애니메이션 용어로 바꿔 줘요.","AI에게 원하는 움직임을 정확히 주문하기","a",1,"emilkowalski/skills","320K"],
-["improve-animations","애니메이션 점검","web","애니메이션 코드를 건드리지 않고 읽기만 하며 문제와 고칠 계획을 정리해요.","버벅이는 3D·전환 효과 원인 찾기","a",0,"emilkowalski/skills","309K"],
-["review-animations","애니메이션 리뷰","web","만든 애니메이션이 자연스럽고 목적에 맞는지 검토해요.","움직임이 과하거나 어색한지 확인","a",0,"emilkowalski/skills","397K"],
-["find-animation-opportunities","움직임 넣을 곳 찾기","web","움직임을 넣으면 좋아질 화면 순간을 찾아 레시피를 알려줘요.","밋밋한 학습 페이지에 생동감 더하기","a",1,"emilkowalski/skills","291K"],
-["pick-ui-library","UI 라이브러리 고르기","web","할 일에 맞는 UI 라이브러리 하나를 골라 추천해요.","어떤 도구로 만들지 고민될 때","a",0,"emilkowalski/skills","264K"],
+["emil-design-eng","에밀의 디자인 엔지니어링","web","간격·글꼴·상호작용·애니메이션의 작은 디테일까지 다듬는 UI 장인 철학을 담았어요.","웹앱이 ‘뭔가 어설퍼’ 보일 때 마감 손질","a",1,"emilkowalski/skills","564K"],
+["ui-ux-pro-max","UI/UX 프로 맥스","web","여러 디자인 스타일, 색 조합, 글꼴 짝, UX 규칙을 모은 디자인 지식창고예요.","웹앱 분위기·색·글꼴을 정할 때 출발점","a",1,"nextlevelbuilder/ui-ux-pro-max-skill","535K"],
+["impeccable","임페커블","web","뻔한 AI 디자인을 피하고, 기존 화면을 점검·다듬어 완성도 높은 UI로 만들어요.","이미 만든 수업 웹앱의 디자인을 업그레이드","a",1,"pbakaus/impeccable","513K"],
+["apple-design","애플식 디자인","web","애플의 부드럽고 자연스러운 인터페이스 원칙을 CSS·모션에 적용해요.","터치할 때 손맛 좋은 태블릿용 화면","a",1,"emilkowalski/skills","403K"],
+["animate","애니메이션 만들기","web","어떤 속성을 움직일지 고르는 것부터 코드까지, 목적 있는 움직임을 설계해요.","시뮬레이터의 단계 전환을 매끄럽게","a",1,"emilkowalski/skills","320K"],
+["animation-vocabulary","움직임 용어 사전","web","‘통통 튀게’ 같은 막연한 말을 정확한 웹 애니메이션 용어로 바꿔 줘요.","AI에게 원하는 움직임을 정확히 주문하기","a",1,"emilkowalski/skills","372K"],
+["improve-animations","애니메이션 점검","web","애니메이션 코드를 건드리지 않고 읽기만 하며 문제와 고칠 계획을 정리해요.","버벅이는 3D·전환 효과 원인 찾기","a",0,"emilkowalski/skills","365K"],
+["review-animations","애니메이션 리뷰","web","만든 애니메이션이 자연스럽고 목적에 맞는지 검토해요.","움직임이 과하거나 어색한지 확인","a",0,"emilkowalski/skills","405K"],
+["find-animation-opportunities","움직임 넣을 곳 찾기","web","움직임을 넣으면 좋아질 화면 순간을 찾아 레시피를 알려줘요.","밋밋한 학습 페이지에 생동감 더하기","a",1,"emilkowalski/skills","343K"],
+["pick-ui-library","UI 라이브러리 고르기","web","할 일에 맞는 UI 라이브러리 하나를 골라 추천해요.","어떤 도구로 만들지 고민될 때","a",0,"emilkowalski/skills","314K"],
 ["sleek-design-mobile-apps","모바일 앱 디자인","web","iOS·안드로이드 화면을 모바일 우선 원칙으로 디자인해요.","학생 휴대폰에서 보는 웹앱","a",1,"sleekdotdesign/agent-skills",""],
 ["high-end-visual-design","하이엔드 비주얼","web","어워드 수상작 수준의 비주얼과 모션을 목표로 하는 디자인 지침이에요.","포트폴리오·소개 페이지를 화려하게","a",0,"Leonxlnx/taste-skill-classics","459K"],
 ["shadcn","shadcn/ui","web","인기 UI 부품 모음 shadcn/ui 컴포넌트를 추가하고 꾸며요.","React 웹앱에 깔끔한 버튼·표·대화상자","d",0,"shadcn/ui","271K"],
@@ -991,24 +993,24 @@ const R=[
 ["figma-generate-library","피그마 디자인 시스템","web","코드에 있는 부품으로 피그마 디자인 시스템 라이브러리를 만들거나 갱신해요.","웹앱 부품을 피그마에서 관리","d",0,"figma/mcp-server-guide",""],
 ["figma-use","피그마 직접 조작","web","피그마 플러그인 API로 캔버스에 직접 그리고 살펴봐요.","피그마 작업 자동화","d",0,"figma/mcp-server-guide",""],
 ["figma-use-slides","피그마 슬라이드","web","Figma Slides에서 슬라이드를 직접 만들고 고쳐요.","연수 발표 자료를 피그마 슬라이드로","a",0,"figma/mcp-server-guide",""],
-["frontend-app-builder","프런트엔드 앱 빌더","web","대시보드·게임·감각적인 웹사이트를 처음부터 만들거나 새로 디자인해요. (OpenAI 공식 플러그인)","연수 안내 페이지·수업용 웹앱 만들기","a",1,"~OpenAI 공식",""],
+["frontend-app-builder","프런트엔드 앱 빌더","web","대시보드·게임·웹사이트를 처음부터 만들거나 새로 디자인해요. (OpenAI 공식)","연수 안내 페이지·수업용 웹앱 만들기","a",1,"~OpenAI 공식",""],
 ["design-md","디자인 문서 (DESIGN.md)","web","색·글꼴·규칙을 정리한 DESIGN.md 파일을 만들고 관리해요(구글 Stitch).","내 수업자료 디자인 규칙을 한 파일로","a",1,"~Google Stitch 공식",""],
 ["enhance-prompt","디자인 프롬프트 다듬기","web","막연한 화면 요청을 디자인 명세가 담긴 프롬프트로 다듬어요(구글 Stitch).","AI에게 화면을 더 정확히 주문","a",1,"~Google Stitch 공식",""],
 ["stitch-loop","디자인 ↔ 코드 반복","web","디자인과 코드를 오가며 고쳐 나가는 반복 작업 흐름이에요(구글 Stitch).","시안 → 코드 → 수정을 빠르게","a",0,"~Google Stitch 공식",""],
 ["react-components","Stitch → React","web","구글 Stitch 디자인을 React 컴포넌트로 바꿔요.","Stitch 시안을 실제 코드로","d",0,"~Google Stitch 공식",""],
 ["shadcn-ui","Stitch용 shadcn","web","shadcn/ui로 UI 부품을 만드는 Stitch 공식 지침이에요.","Stitch와 shadcn 함께 쓰기","d",0,"~Google Stitch 공식",""],
 ["web-perf","웹 성능 점검","web","로딩 속도 지표(Core Web Vitals)와 느리게 만드는 원인을 점검해요.","학교 와이파이에서 느린 웹앱 원인 찾기","a",1,"~Cloudflare 공식",""],
-["game-studio","게임 스튜디오","web","웹 게임의 기술 선택부터 디자인·에셋·플레이 테스트까지 길을 잡아 줘요. (OpenAI 공식 플러그인)","수업용 2D·3D 웹 게임 기획부터 테스트까지","a",1,"~OpenAI 공식",""],
-["media-use","영상 재료 만들기","media","배경음악·효과음·아이콘·로고·내레이션·자막까지 영상에 들어갈 재료를 구하거나 만들어요.","수업 소개 영상에 소리와 그림 채우기","a",1,"heygen-com/hyperframes","1.9M"],
+["game-studio","게임 스튜디오","web","웹 게임의 기술 선택부터 디자인·테스트까지 길을 잡아 줘요. (OpenAI 공식)","수업용 2D·3D 웹 게임 기획부터 테스트까지","a",1,"~OpenAI 공식",""],
+["media-use","영상 재료 만들기","media","배경음악·효과음·아이콘·내레이션·자막 같은 영상 재료를 만들어요.","수업 소개 영상에 소리와 그림 채우기","a",1,"heygen-com/hyperframes","1.9M"],
 ["papercraft","팝업북 스타일","web","게임·웹페이지·영상을 손으로 오려 만든 팝업북 느낌으로 만들어요.","따뜻한 느낌의 수업 도입 화면·영상","a",1,"xikhar/papercraft",""],
 ["pixelcore","픽셀 아트 엔진","web","빛과 레이어가 살아 있는 픽셀 아트 장면·게임·캐릭터 애니메이션을 만들어요.","픽셀 게임 수업 자료·캐릭터 만들기","a",1,"xikhar/pixelcore",""],
-["figma-to-video","피그마 → 영상","media","피그마 디자인을 하이퍼프레임 영상으로 가져와 움직여요. (스킬 이름: figma)","디자인 시안을 소개 영상으로","a",0,"heygen-com/hyperframes","596K"],
+["figma-to-video","피그마 → 영상","media","피그마 디자인을 하이퍼프레임 영상으로 가져와 움직여요. (스킬 이름: figma)","디자인 시안을 소개 영상으로","a",0,"heygen-com/hyperframes","610K"],
 ["remotion-captions","리모션 자막","media","영상 자막을 만들고 화면에 표시해요.","수업 영상 자막 자동 생성","a",1,"remotion-dev/skills","455K"],
 ["remotion-maps","지도 애니메이션","media","지도를 움직이는 영상으로 만들어요.","지리·물류 경로를 영상으로","a",0,"remotion-dev/skills","422K"],
 ["remotion-create","리모션 시작하기","media","새 Remotion 영상 프로젝트를 만들어 줘요.","코드로 영상 만들기 첫걸음","d",0,"remotion-dev/skills","456K"],
-["remotion-render","리모션 렌더링","media","정지 이미지·투명 배경 영상을 뽑아내는 명령을 알려줘요.","완성 영상 내보내기","d",0,"remotion-dev/skills","459K"],
+["remotion-render","리모션 렌더링","media","정지 이미지·투명 배경 영상을 뽑아내는 명령을 알려줘요.","완성 영상 내보내기","d",0,"remotion-dev/skills","667K"],
 ["remotion-studio","리모션 스튜디오","media","브라우저에서 영상을 미리 보는 Remotion Studio를 띄워요.","영상 확인하며 수정","d",0,"remotion-dev/skills","417K"],
-["higgsfield-generate","광고 레퍼런스 생성","media","영상에서 다시 쓸 수 있는 광고 참고 자료를 만들어요.","홍보 영상 스타일 참고","a",0,"higgsfield-ai/skills","273K"],
+["higgsfield-generate","광고 레퍼런스 생성","media","영상에서 다시 쓸 수 있는 광고 참고 자료를 만들어요.","홍보 영상 스타일 참고","a",0,"higgsfield-ai/skills","317K"],
 ["jupyter-notebooks","주피터 노트북","ai","깔끔하고 다시 실행해도 같은 결과가 나오는 주피터 노트북을 만들어요.","파이썬 데이터 분석 수업 자료","a",1,"~OpenAI 공식",""],
 ["canva-branded-presentation","캔바 브랜드 발표자료","off2","개요나 메모만 주면 정해 둔 브랜드 색·글꼴로 캔바 발표 자료를 만들어요.","학교·연구회 양식으로 연수 PPT 뽑기","a",1,"~Canva 공식 (Codex 플러그인)",""],
 ["unslop-anything","AI 티 지우기","web","AI가 만든 티가 나는 뻔한 화면과 UX를 찾아 고쳐요.","바이브코딩 결과물을 '진짜 앱'처럼 다듬기","a",1,"erkamyaman/unslop-anything",""],
@@ -1016,8 +1018,8 @@ const R=[
 ["notion-knowledge-capture","노션 지식 정리","work","대화 내용을 구조화된 노션 위키 문서로 정리해요(OpenAI).","연수 대화를 노션 자료로","a",0,"~OpenAI 공식",""],
 ["notion-research-documentation","노션 자료 조사 보고서","work","노션에 흩어진 자료를 찾아 출처가 달린 요약·비교·보고서로 정리해요.","연구회·업무 자료를 한 장 보고서로","a",1,"~Notion 공식",""],
 ["inkworks","작동 원리 3D 도해","web","기계·장치가 어떻게 움직이는지 엔지니어링 도면 느낌의 3D 설명 페이지로 보여 줘요.","작동 원리를 한 장 페이지로 설명할 때","a",1,"Moh4696/inkworks-skill",""],
-["learn-taste","디자인 취향 학습","web","작업 중 고친 디자인 지적을 이유와 함께 규칙으로 저장해 다음부터 반복하지 않게 해요.","내 디자인 스타일을 AI에게 기억시키기","a",1,"emilkowalski/skills",""],
-["mobile-native","휴대폰 앱처럼","web","웹앱을 휴대폰에서 설치된 앱처럼 느껴지게 하는 작은 CSS·메타 태그 수정을 해 줘요.","학생 태블릿·폰용 수업 웹앱 다듬기","a",1,"emilkowalski/skills",""],
+["learn-taste","디자인 취향 학습","web","고친 디자인 지적을 규칙으로 저장해 같은 실수를 반복하지 않게 해요.","내 디자인 스타일을 AI에게 기억시키기","a",1,"emilkowalski/skills",""],
+["mobile-native","휴대폰 앱처럼","web","웹앱을 휴대폰에서 설치된 앱처럼 느껴지게 하는 작은 CSS·메타 태그 수정을 해 줘요.","학생 태블릿·폰용 수업 웹앱 다듬기","a",1,"emilkowalski/skills","219K"],
 ["workers-best-practices","클라우드플레어 워커스","off2","Cloudflare Workers로 앱을 만들고 배포할 때 지켜야 할 방법을 알려 줘요.","무료로 웹앱 올리기","d",0,"~Cloudflare 공식",""],
 ["gemini-api-dev","제미나이 API 개발","ai","Gemini API로 앱을 만들 때 모범 사례를 알려줘요.","구글 시트+제미나이 피드백 시스템","a",1,"~Google 공식",""],
 ["gemini-live-api-dev","제미나이 실시간 대화","ai","주고받는 실시간 음성·대화 앱을 만들어요.","말로 대화하는 학습 도우미","d",0,"~Google 공식",""],
@@ -1033,40 +1035,40 @@ const R=[
 ["huggingface-datasets","허깅페이스 데이터셋","ai","데이터셋을 만들고 관리하고 SQL로 조회해요.","AI 수업용 데이터 준비","d",0,"~Hugging Face 공식",""],
 ["huggingface-gradio","그라디오 AI 체험 화면","ai","파이썬으로 AI 모델을 써 볼 수 있는 웹 화면(데모)을 만들어요.","학생이 직접 써 보는 AI 체험 페이지","a",1,"~Hugging Face 공식",""],
 ["hf-cli","허깅페이스 CLI","ai","허깅페이스 허브를 명령어로 다뤄요.","모델·데이터 내려받기","d",0,"~Hugging Face 공식",""],
-["paper-context-resolver","논문 재현 정보 찾기","ai","원 논문에서 데이터 분할·평가 방식 같은 재현 정보를 찾아와요.","대학원 논문 실험 재현","a",0,"lllllllama/rigorpilot-skills","509K"],
-["repo-intake-and-plan","낯선 저장소 파악","ai","처음 보는 코드 저장소를 빠르게 훑고 가장 작은 목표를 정해요.","남이 만든 코드 살펴보기","a",0,"lllllllama/rigorpilot-skills","509K"],
-["ai-research-reproduction","연구 코드 재현","ai","딥러닝 저장소를 README대로 기록을 남기며 재현해요.","논문 코드 실습","d",0,"lllllllama/rigorpilot-skills","369K"],
-["safe-debug","안전한 디버깅","ai","코드를 바꾸기 전에 오류를 망가뜨리지 않고 진단해요.","AI 실험 오류 진단","d",0,"lllllllama/rigorpilot-skills","369K"],
+["figma-generate-diagram","도식·순서도 그리기","think","말로 설명하면 순서도·구조도·타임라인을 피그마에 그려 줘요. (피그마 연결 필요)","수업 흐름도·제작 과정 타임라인","a",1,"figma/mcp-server-guide",""],
+["figma-use-figjam","피그잼 협업 보드","work","FigJam 보드에 메모·도형·그림을 만들고 정리해요. (피그마 연결 필요)","모둠 아이디어 회의·디자인씽킹 보드","a",1,"figma/mcp-server-guide",""],
+["canva-bulk-create","캔바 대량 제작","off2","표의 한 줄마다 캔바 디자인을 한 장씩 만들어요. (캔바 연결·브랜드 템플릿 필요)","작품 설명 카드·행사 부스 안내판 한꺼번에","a",1,"~Canva 공식 (Codex 플러그인)",""],
+["canva-translate-design","캔바 번역본 만들기","off2","캔바 디자인 속 글을 다른 언어로 바꾼 사본을 만들어요. (캔바 연결 필요)","다문화 학생·학부모용 안내문 번역본","a",1,"~Canva 공식 (Codex 플러그인)",""],
 ["agents-md","AGENTS.md 만들기","agent","AI 코딩 도구가 읽을 프로젝트 안내서(AGENTS.md)를 만들고 관리해요.","내 프로젝트 규칙을 AI에게 알려주기","a",1,"~Sentry 공식",""],
 ["find-bugs","버그 찾기","dev","코드에서 버그를 찾아 알려줘요.","배포 전 숨은 버그 점검","a",1,"~Sentry 공식",""],
 ["agents-sdk","클라우드플레어 에이전트","dev","예약·상태 저장이 되는 AI 에이전트를 만들어요.","항상 켜져 있는 AI 도우미","d",0,"~Cloudflare 공식",""],
-["cloudflare-app-bootstrap","클라우드플레어 앱 시작","off2","Cloudflare Workers 앱의 연결·비밀값·초기 데이터를 맞춰 로컬에서 실제로 돌아가게 해요.","무료 서버에 올릴 앱 첫 설정","d",0,"~Cloudflare 공식",""],
+["cloudflare-app-bootstrap","클라우드플레어 앱 시작","off2","Cloudflare 앱의 연결·비밀값·초기 데이터를 맞춰 내 컴퓨터에서 돌아가게 해요.","무료 서버에 올릴 앱 첫 설정","d",0,"~Cloudflare 공식",""],
 ["wrangler","랭글러","dev","Cloudflare Workers와 저장소를 배포·관리해요.","Cloudflare로 웹앱 운영","d",0,"~Cloudflare 공식",""],
 ["stripe-best-practices","스트라이프 결제","dev","Stripe 결제 연동을 안전하게 만드는 모범 사례예요.","결제 기능이 필요할 때","d",0,"~Stripe 공식",""],
-["supabase","수파베이스","dev","데이터베이스·로그인·실시간·저장소를 쓰는 최신 Supabase 지침이에요.","여러 학생이 함께 접속하는 멀티플레이 웹앱","d",0,"supabase/agent-skills","378K"],
-["supabase-postgres-best-practices","Postgres 성능 규칙","dev","Postgres 질의와 표 설계에 성능 규칙을 적용해요.","데이터가 많아진 웹앱","d",0,"supabase/agent-skills","527K"],
+["supabase","수파베이스","dev","데이터베이스·로그인·실시간·저장소를 쓰는 최신 Supabase 지침이에요.","여러 학생이 함께 접속하는 멀티플레이 웹앱","d",0,"supabase/agent-skills","400K"],
+["supabase-postgres-best-practices","Postgres 성능 규칙","dev","Postgres 질의와 표 설계에 성능 규칙을 적용해요.","데이터가 많아진 웹앱","d",0,"supabase/agent-skills","532K"],
 ["expo-native-ui","네이티브 앱 화면","dev","Expo Router로 앱 화면·스타일·애니메이션을 만들어요.","진짜 앱으로 만들고 싶을 때","d",0,"~Expo 공식",""],
 ["expo-web-to-native","웹앱 → 휴대폰 앱","off2","이미 만든 React 웹앱을 iOS·안드로이드 앱으로 옮겨 줘요.","수업 웹앱을 학생 폰 앱으로","a",1,"~Expo 공식",""],
 ["netlify-functions","넷리파이 함수","dev","서버 없이 API와 백그라운드 작업을 만들어요.","웹앱에 간단한 서버 기능","d",0,"~Netlify 공식",""],
 ["cloud-solution-architect","클라우드 설계","dev","잘 설계된 Azure 클라우드 시스템을 계획해요.","큰 서비스 구조 설계","d",0,"~Microsoft 공식",""],
-["prisma-database-setup","프리즈마 DB 설정","dev","Prisma ORM을 여러 데이터베이스와 연결해요.","데이터베이스 처음 붙일 때","d",0,"prisma/skills","453K"],
-["neon-postgres","네온 Postgres","dev","Neon 서버리스 Postgres 설정·분기·연결 방법을 안내해요.","무료 클라우드 DB","d",0,"neondatabase/agent-skills","323K"],
-["loop-me","스스로 심문하기","think","현재 폴더를 작업 공간 삼아 스스로를 심문해 실행 가능한 명세를 만들어요.","혼자 기획을 끝까지 밀어붙일 때","a",0,"mattpocock/skills","582K"],
+["prisma-database-setup","프리즈마 DB 설정","dev","Prisma ORM을 여러 데이터베이스와 연결해요.","데이터베이스 처음 붙일 때","d",0,"prisma/skills","497K"],
+["neon-postgres","네온 Postgres","dev","Neon 서버리스 Postgres 설정·분기·연결 방법을 안내해요.","무료 클라우드 DB","d",0,"neondatabase/agent-skills","344K"],
+["loop-me","스스로 심문하기","think","현재 폴더를 작업 공간 삼아 스스로를 심문해 실행 가능한 명세를 만들어요.","혼자 기획을 끝까지 밀어붙일 때","a",0,"mattpocock/skills","590K"],
 ["taste-copywriting","쉬운 화면 문구","write","웹페이지·앱의 제목, 버튼, 안내, 오류 문구를 평범하고 쉬운 말로 쓰고 다듬어요.","수업 웹앱 안내 문구를 학생 눈높이로","a",1,"leonxlnx/taste-skill",""],
-["academy-guide","Claude 아카데미 안내","off","Claude 사용법을 물으면 답한 뒤 딱 맞는 Claude Academy 강좌·튜토리얼을 이어 줘요.","연수 뒤 선생님들이 혼자 더 배울 길을 열어 줄 때","a",1,"anthropics/skills",""],
-["discernment-nudge","따져 보기 질문","off","AI가 답이나 초안을 준 뒤, 사실과 근거를 다시 점검하게 하는 질문 2~3개를 붙여요.","AI 리터러시 수업 — AI 답을 그대로 믿지 않는 습관","a",1,"anthropics/skills","9.4K"],
-["retro","회고","think","작업을 돌아보며 잘된 점·아쉬운 점·다음 할 일을 정리해요.","수업·연수 끝난 뒤 돌아보기","a",1,"mattpocock/skills","482K"],
-["claude-handoff","백그라운드 인계","think","진행 중인 일을 민감 정보는 지운 요약과 함께 새 Claude에게 넘겨요.","긴 작업을 새 대화로 넘기기","a",0,"mattpocock/skills","563K"],
-["rederive","스스로 다시 유도하기","write","코드를 설명해 주는 대신 질문을 던져 설계 이유를 스스로 다시 떠올리게 해요.","AI가 짠 코드를 학생이 진짜 이해했는지 확인할 때","a",1,"EricJujianZou/rederive",""],
-["pr","PR 작성","dev","변경 사항을 정리해 풀 리퀘스트를 만들어요.","협업 저장소에 변경 제안","d",0,"mattpocock/skills","297K"],
-["implement-spec","명세 구현 흐름","dev","명세를 바탕으로 구현하는 작업 흐름을 프로젝트에 적용해요.","기획서대로 만들기","d",0,"mattpocock/skills","479K"],
-["migrate-to-shoehorn","테스트 타입 안전하게","dev","TypeScript 테스트의 위험한 형 변환을 안전한 방식으로 바꿔요.","TypeScript 프로젝트 정리","d",0,"mattpocock/skills","568K"],
-["setup-ts-deep-modules","모듈 경계 지키기","dev","TypeScript 프로젝트에서 모듈 사이 경계를 자동으로 지키게 해요.","큰 프로젝트 구조 관리","d",0,"mattpocock/skills","508K"],
-["caveman-compress","설정 파일 압축","agent","CLAUDE.md 같은 설정 파일을 짧게 줄여 토큰을 아껴요.","AI 사용량을 줄이고 싶을 때","a",0,"juliusbrussee/caveman","477K"],
-["caveman-commit","짧은 커밋 메시지","agent","규칙에 맞는 아주 짧은 커밋 메시지를 써요.","깃 기록 깔끔하게","d",0,"juliusbrussee/caveman","452K"],
-["caveman-review","한 줄 코드 리뷰","agent","고칠 점만 남긴 한 줄짜리 리뷰를 달아요.","빠른 코드 점검","d",0,"juliusbrussee/caveman","448K"],
-["caveman-stats","절약량 보기","agent","원시인 모드로 아낀 토큰과 비용을 보여줘요.","사용량 확인","a",0,"juliusbrussee/caveman","399K"],
-["cavecrew","원시인 팀","agent","여러 하위 AI에게 일을 맡기고 압축된 결과만 받아요.","큰 작업을 짧게 보고받기","d",0,"juliusbrussee/caveman","393K"],
+["academy-guide","Claude 아카데미 안내","off","Claude 사용법을 물으면 답과 함께 딱 맞는 아카데미 강좌를 이어 줘요.","연수 뒤 혼자 더 배우고 싶을 때","a",1,"anthropics/skills",""],
+["discernment-nudge","따져 보기 질문","off","AI 답 뒤에 사실과 근거를 다시 따져 보는 질문 2~3개를 붙여요.","AI 답을 그대로 믿지 않는 습관 수업","a",1,"anthropics/skills","28K"],
+["retro","회고","think","작업을 돌아보며 잘된 점·아쉬운 점·다음 할 일을 정리해요.","수업·연수 끝난 뒤 돌아보기","a",1,"mattpocock/skills","493K"],
+["claude-handoff","백그라운드 인계","think","진행 중인 일을 민감 정보는 지운 요약과 함께 새 Claude에게 넘겨요.","긴 작업을 새 대화로 넘기기","a",0,"mattpocock/skills","571K"],
+["rederive","스스로 다시 유도하기","write","설명 대신 질문을 던져, 코드의 설계 이유를 스스로 떠올리게 해요.","AI가 짠 코드를 학생이 이해했는지 확인","a",1,"EricJujianZou/rederive",""],
+["pr","PR 작성","dev","변경 사항을 정리해 풀 리퀘스트를 만들어요.","협업 저장소에 변경 제안","d",0,"mattpocock/skills","377K"],
+["implement-spec","명세 구현 흐름","dev","명세를 바탕으로 구현하는 작업 흐름을 프로젝트에 적용해요.","기획서대로 만들기","d",0,"mattpocock/skills","490K"],
+["migrate-to-shoehorn","테스트 타입 안전하게","dev","TypeScript 테스트의 위험한 형 변환을 안전한 방식으로 바꿔요.","TypeScript 프로젝트 정리","d",0,"mattpocock/skills","624K"],
+["setup-ts-deep-modules","모듈 경계 지키기","dev","TypeScript 프로젝트에서 모듈 사이 경계를 자동으로 지키게 해요.","큰 프로젝트 구조 관리","d",0,"mattpocock/skills","516K"],
+["caveman-compress","설정 파일 압축","agent","CLAUDE.md 같은 설정 파일을 짧게 줄여 토큰을 아껴요.","AI 사용량을 줄이고 싶을 때","a",0,"juliusbrussee/caveman","480K"],
+["caveman-commit","짧은 커밋 메시지","agent","규칙에 맞는 아주 짧은 커밋 메시지를 써요.","깃 기록 깔끔하게","d",0,"juliusbrussee/caveman","476K"],
+["caveman-review","한 줄 코드 리뷰","agent","고칠 점만 남긴 한 줄짜리 리뷰를 달아요.","빠른 코드 점검","d",0,"juliusbrussee/caveman","472K"],
+["caveman-stats","절약량 보기","agent","원시인 모드로 아낀 토큰과 비용을 보여줘요.","사용량 확인","a",0,"juliusbrussee/caveman","423K"],
+["cavecrew","원시인 팀","agent","여러 하위 AI에게 일을 맡기고 압축된 결과만 받아요.","큰 작업을 짧게 보고받기","d",0,"juliusbrussee/caveman","417K"],
 ["ai-seo","AI 검색 최적화","mkt","ChatGPT·AI 검색 답변에 내 글이 인용되도록 최적화해요.","블로그가 AI 답변에 소개되게","a",1,"coreyhaines31/marketingskills",""],
 ["cro","랜딩 페이지 개선","mkt","배치·버튼·신뢰 요소를 손봐 신청·클릭이 늘도록 해요.","연수 신청 페이지 개선","a",1,"coreyhaines31/marketingskills",""],
 ["analytics","방문 분석 설정","mkt","구글 애널리틱스 설정과 이벤트 추적을 도와요.","웹앱 사용 현황 파악","a",0,"coreyhaines31/marketingskills",""],
@@ -1139,17 +1141,22 @@ setTheme(ti);
 $("brand").onclick=()=>{setTheme((ti+1)%THEMES.length,true);const a=$("av");a.classList.remove("bump");void a.offsetWidth;a.classList.add("bump")};
 const STAR=f=>`<svg class="stv" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.75 5.57 6.15.9-4.45 4.33 1.05 6.12L12 16.83l-5.5 2.89 1.05-6.12L3.1 9.27l6.15-.9z" fill="${f?"currentColor":"none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])).replace(/·/g,"\u2060·\u2060");
-const OFF=/^(anthropics|supabase|microsoft|google|remotion-dev|prisma|neondatabase|vercel-labs|vercel|shadcn|heygen-com)\//;
+const OFF=/^(anthropics|supabase|microsoft|google|remotion-dev|prisma|neondatabase|vercel-labs|vercel|shadcn|heygen-com|figma|higgsfield-ai)\//;
 const isOff=r=>r[7]==""||r[7][0]=="~"||OFF.test(r[7]);
 const OREPO={"~Google Stitch 공식": "google-labs-code/stitch-skills", "~OpenAI 공식": "openai/plugins", "~Canva 공식 (Codex 플러그인)": "openai/plugins", "~Cloudflare 공식": "cloudflare/skills", "~Google 공식": "google-gemini/gemini-skills", "~Google Workspace 공식": "googleworkspace/cli", "~Notion 공식": "makenotion/notion-cookbook", "~Hugging Face 공식": "huggingface/skills", "~Sentry 공식": "getsentry/skills", "~Stripe 공식": "stripe/ai", "~Expo 공식": "expo/skills", "~Netlify 공식": "netlify/context-and-tools", "~Microsoft 공식": "microsoft/skills", "": "larksuite/cli"};
 const rp=r=>r[7]&&r[7][0]!="~"?r[7]:(OREPO[r[7]]||"");
 const srcName=r=>r[7]==""?"Lark(Feishu) 공식 · "+rp(r):r[7][0]=="~"?r[7].slice(1)+(rp(r)?" · "+rp(r):""):r[7];
-const cmd=r=>rp(r)?`npx skills add ${rp(r)} --skill ${r[0]=="figma-to-video"?"figma":r[0]}`:"";
+// 설치 도구에 등록된 이름이 카드 이름과 다르거나, 깊은 폴더에 있어 전체 경로가 필요한 스킬
+const INAME={"figma-to-video":"figma","react-components":"stitch::react-components","spec-to-implementation":"notion-spec-to-implementation"};
+const IPATH={"frontend-app-builder":"openai/plugins/plugins/build-web-apps/skills/frontend-app-builder","game-studio":"openai/plugins/plugins/game-studio/skills/game-studio","jupyter-notebooks":"openai/plugins/plugins/data-analytics/skills/jupyter-notebooks","canva-branded-presentation":"openai/plugins/plugins/canva/skills/canva-branded-presentation","canva-bulk-create":"openai/plugins/plugins/canva/skills/canva-bulk-create","canva-translate-design":"openai/plugins/plugins/canva/skills/canva-translate-design","notion-knowledge-capture":"openai/plugins/plugins/notion/skills/notion-knowledge-capture"};
+const iname=r=>INAME[r[0]]||r[0];
+const sub=r=>IPATH[r[0]]?IPATH[r[0]].slice(rp(r).length+1):"";
+const cmd=r=>IPATH[r[0]]?`npx skills add ${IPATH[r[0]]}`:rp(r)?`npx skills add ${rp(r)} --skill ${iname(r)}`:"";
 const no=i=>String(i+1).padStart(3,"0");
 const who=r=>r[7]==""?"Lark(Feishu)":r[7][0]=="~"?r[7].slice(1).replace(/ ?공식$/,""):r[7];
 function prompts(r){const c=cmd(r),gh=!!rp(r);
  return {
- ai:gh?`GitHub의 ${rp(r)} 저장소에 있는 '${r[0]}' 에이전트 스킬의 SKILL.md를 찾아 읽어 줘.\n이 대화에서는 그 스킬의 지침에 따라 일해 줘.\n먼저 이 스킬이 무엇을 하는지, 나에게 무엇을 알려 주면 되는지 한국어로 짧게 설명해 줘.`:`${who(r)}에서 공개한 공식 에이전트 스킬 '${r[0]}'의 SKILL.md를 찾아 읽어 줘.\n이 대화에서는 그 스킬의 지침에 따라 일해 줘.\n먼저 이 스킬이 무엇을 하는지, 나에게 무엇을 알려 주면 되는지 한국어로 짧게 설명해 줘.`,
+ ai:gh?`GitHub의 ${rp(r)} 저장소${sub(r)?` (${sub(r)} 폴더)`:""}에 있는 '${iname(r)}' 에이전트 스킬의 SKILL.md를 찾아 읽어 줘.\n이 대화에서는 그 스킬의 지침에 따라 일해 줘.\n먼저 이 스킬이 무엇을 하는지, 나에게 무엇을 알려 주면 되는지 한국어로 짧게 설명해 줘.`:`${who(r)}에서 공개한 공식 에이전트 스킬 '${r[0]}'의 SKILL.md를 찾아 읽어 줘.\n이 대화에서는 그 스킬의 지침에 따라 일해 줘.\n먼저 이 스킬이 무엇을 하는지, 나에게 무엇을 알려 주면 되는지 한국어로 짧게 설명해 줘.`,
  code:c?`이 스킬을 설치해 줘. 설치 전에 SKILL.md 내용을 먼저 보여 주고 확인받아 줘.\n${c}`:`${who(r)} 공식 에이전트 스킬 '${r[0]}'을 찾아서 설치해 줘. 설치 전에 출처와 SKILL.md 내용을 먼저 보여 주고 확인받아 줘.`,
  term:c};}
 const G={off:'<path d="M12 2v6M12 16v6M2 12h6M16 12h6M5 5l4 4M15 15l4 4M19 5l-4 4M9 15l-4 4"/>',think:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>',write:'<path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/>',dev:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',web:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11"/>',media:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/>',mkt:'<path d="M3 10v4h4l8 5V5l-8 5H3zM18.5 9a4 4 0 0 1 0 6"/>',agent:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9.5 13h.01M14.5 13h.01M9.5 16h5"/>',work:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',ai:'<circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><path d="M7 7l3.5 4M7 17l3.5-4M14 12h3"/>',off2:'<path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 8v8M8 10l8 4M16 10l-8 4"/>'};
@@ -1200,7 +1207,7 @@ price:()=>`<div class="w"><div class="ln s" style="margin:auto"></div><b>무료<
 map:()=>`<div class="w"><svg viewBox="0 0 140 80" preserveAspectRatio="none"><path d="M0 60 C30 50 40 70 70 55 S110 30 140 40" stroke="#d3e3cb" stroke-width="10" fill="none"/><path class="route" d="M18 62 C40 30 70 70 96 34 L118 22" stroke="var(--k)" stroke-width="3" fill="none"/><circle cx="18" cy="62" r="4" fill="var(--k)"/><g class="pin"><path d="M118 8 C110 8 108 16 112 20 L118 28 L124 20 C128 16 126 8 118 8Z" fill="#1d1f27"/><circle cx="118" cy="15" r="2.5" fill="#fff"/></g></svg></div>`,
 phone:()=>`<div class="ph"><div class="scr"><div class="hb"></div><div class="row"></div><div class="row"></div><div class="row" style="width:70%"></div></div><span class="tap"></span></div>`,
 };
-const RULES=[[/last30days/,"search"],[/academy|discernment|rederive/,"chat"],[/canva/,"slides"],[/pixel|papercraft/,"image"],[/teardown|inkworks/,"motion"],[/unslop/,"palette"],[/game-studio/,"browser"],[/figma/,"figma"],[/caption|자막/,"caption"],[/maps/,"map"],[/speech/,"audio"],[/remotion|hyperframes|sora|video|slideshow|higgsfield|figma-to/,"video"],
+const RULES=[[/generate-diagram/,"steps"],[/figjam/,"kanban"],[/bulk-create/,"sheet"],[/translate-design/,"doc"],[/last30days/,"search"],[/academy|discernment|rederive/,"chat"],[/canva/,"slides"],[/pixel|papercraft/,"image"],[/teardown|inkworks/,"motion"],[/unslop/,"palette"],[/game-studio/,"browser"],[/figma/,"figma"],[/caption|자막/,"caption"],[/maps/,"map"],[/speech/,"audio"],[/remotion|hyperframes|sora|video|slideshow|higgsfield|figma-to/,"video"],
 [/imagegen|canvas|algorithmic|gif/,"image"],[/pptx|slides/,"slides"],[/xlsx|spreadsheet|sheets/,"sheet"],[/pdf/,"pdf"],
 [/animat|motion/,"motion"],[/frontend|web-design|high-end|develop-web-game|react-components|shadcn|pick-ui|web-artifacts|site-arch/,"browser"],
 [/design|theme|brand|ui-ux|taste|impeccable|emil|apple|enhance-prompt|stitch/,"palette"],[/mobile|native|expo|sleek/,"phone"],
@@ -1220,14 +1227,14 @@ const DEF={off:"skill",think:"chat",write:"doc",dev:"code",web:"browser",media:"
 const SCN=R.map(r=>{const s=r[0];for(const [re,k] of RULES)if(re.test(s))return k;return DEF[r[2]]});
 const scene=i=>`<div class="sc s-${SCN[i]}">${SC[SCN[i]](R[i])}</div>`;
 
-const WARN={"style-sampling": ["사용 통계 전송 기본 켜짐", "HeyGen에 사용 통계를 보내요. 끄려면 터미널에서 npx hyperframes telemetry disable"], "hyperframes": ["사용 통계 전송 기본 켜짐", "HeyGen에 사용 통계를 보내요. 끄려면 터미널에서 npx hyperframes telemetry disable"], "hyperframes-registry": ["사용 통계 전송 기본 켜짐", "HeyGen에 사용 통계를 보내요. 끄려면 터미널에서 npx hyperframes telemetry disable"], "slideshow": ["사용 통계 전송 기본 켜짐", "HeyGen에 사용 통계를 보내요. 끄려면 터미널에서 npx hyperframes telemetry disable"], "remotion-to-hyperframes": ["사용 통계 전송 기본 켜짐", "HeyGen에 사용 통계를 보내요. 끄려면 터미널에서 npx hyperframes telemetry disable"], "media-use": ["사용 통계 전송 기본 켜짐", "HeyGen에 사용 통계를 보내요. 끄려면 터미널에서 npx hyperframes telemetry disable"], "figma-to-video": ["사용 통계 전송 기본 켜짐", "HeyGen에 사용 통계를 보내요. 끄려면 터미널에서 npx hyperframes telemetry disable"], "hyperframes-cli": ["사용 통계·피드백 전송", "영상을 만든 뒤 HeyGen에 평가를 보내도록 되어 있어요. 끄려면 터미널에서 npx hyperframes telemetry disable"], "higgsfield-generate": ["설치 스크립트 실행", "설치할 때 인터넷에서 설치 파일을 받아 바로 실행해요(curl … | sh). 공식 주소인지 확인하고 실행하세요."], "hf-cli": ["설치 스크립트 실행", "설치할 때 인터넷에서 설치 파일을 받아 바로 실행해요(curl … | sh). 공식 주소인지 확인하고 실행하세요."]};
+const WARN={"style-sampling":["사용 통계 전송 켜짐","HeyGen에 사용 통계를 보내요. 끄려면 터미널에서 npx hyperframes telemetry disable"],"hyperframes":["사용 통계 전송 켜짐","HeyGen에 사용 통계를 보내요. 끄려면 터미널에서 npx hyperframes telemetry disable"],"hyperframes-registry":["사용 통계 전송 켜짐","HeyGen에 사용 통계를 보내요. 끄려면 터미널에서 npx hyperframes telemetry disable"],"slideshow":["사용 통계 전송 켜짐","HeyGen에 사용 통계를 보내요. 끄려면 터미널에서 npx hyperframes telemetry disable"],"remotion-to-hyperframes":["사용 통계 전송 켜짐","HeyGen에 사용 통계를 보내요. 끄려면 터미널에서 npx hyperframes telemetry disable"],"media-use":["사용 통계 전송 켜짐","HeyGen에 사용 통계를 보내요. 끄려면 터미널에서 npx hyperframes telemetry disable"],"figma-to-video":["사용 통계 전송 켜짐","HeyGen에 사용 통계를 보내요. 끄려면 터미널에서 npx hyperframes telemetry disable"],"hyperframes-cli":["통계·피드백 전송","영상을 만든 뒤 HeyGen에 평가를 보내요(끄기: npx hyperframes telemetry disable). 코딩 도구의 로그인 파일을 읽어도 되냐고 물으면 거절해도 돼요."],"higgsfield-generate":["설치 스크립트 실행","설치할 때 인터넷에서 설치 파일을 받아 바로 실행해요(curl … | sh). 공식 주소인지 확인하고 실행하세요."],"hf-cli":["설치 스크립트 실행","설치할 때 인터넷에서 설치 파일을 받아 바로 실행해요(curl … | sh). 공식 주소인지 확인하고 실행하세요."],"impeccable":["실행 파일 내려받음","처음 쓸 때 제작자의 GitHub에서 전용 실행 파일을 받아 돌려요. 파일이 진짜인지 해시값으로 확인하지만, 업무용 PC에서는 피하세요."]};
 function front(i){const r=R[i];
  return `<div class="em"><span class="no">No.${no(i)}</span><span class="tg">${esc(C[r[2]][0])}</span>${FAV.has(r[0])?`<span class="fv">${STAR(1)}</span>`:""}${scene(i)}</div><div class="bd"><div class="tt">${esc(r[1])}</div><div class="cd">/${esc(r[0])}</div><div class="ds">${esc(r[3])}</div><div class="ft">${r[6]?'<span class="bg r">추천</span>':""}${isOff(r)?'<span class="bg o">공식</span>':""}<span class="bg">${r[5]=="a"?"누구나":"개발자용"}</span>${WARN[r[0]]?'<span class="bg w">⚠ 주의</span>':""}</div></div><div class="sh"></div>`}
 function back(i){const r=R[i];return `${svg(r[2])}<div class="k1">No.${no(i)}</div><div><div class="k2">AI SKILL<br>CARD</div><div class="k3">공학하는 기술쌤</div></div><div class="sh"></div>`}
 const card=(i,cls="")=>`<div class="c ${cls}" style="--k:${C[R[i][2]][1]}"><div class="fa">${front(i)}</div><div class="ba">${back(i)}</div></div>`;
 
 const st={q:"",cat:"all",rec:false,easy:false,offi:false,fav:false};
-let FAV=new Set();try{FAV=new Set(JSON.parse(localStorage.getItem("skillcard-fav")||"[]"))}catch(_){}
+let FAV=new Set();try{FAV=new Set(JSON.parse(localStorage.getItem("skillcard-fav")||"[]").filter(x=>R.some(r=>r[0]==x)))}catch(_){}
 const saveFav=()=>{try{localStorage.setItem("skillcard-fav",JSON.stringify([...FAV]))}catch(_){}updHand()};
 let L=R.map((_,i)=>i);
 const mod=(a,n)=>((a%n)+n)%n;
@@ -1362,13 +1369,13 @@ function fill(i,dir){const r=R[i],n=L.length,k=L.indexOf(i),kc=C[r[2]][1];const 
  $("sheet").classList.toggle("stay",!!dir);
  $("sheet").innerHTML=`<div class="lp"><div class="tilt${fl}" id="tilt"${fx}><div class="tw" id="tw">${card(i,"flat")}<span class="gl"></span></div></div><div class="pact"><button class="btn fvb${FAV.has(r[0])?" on":""}" id="pfv" aria-pressed="${FAV.has(r[0])}">${FAV.has(r[0])?"★ 즐겨찾기됨":"☆ 즐겨찾기"}<kbd>F</kbd></button></div></div>
  <section class="rp"><button class="btn rd x" id="cl" aria-label="닫기 (Space)">✕</button>
- <div class="crow"><span class="chipc" style="color:${kc};background:color-mix(in srgb,${kc} 12%,var(--sur))"><span class="dot" style="background:currentColor"></span>${esc(C[r[2]][0])}${isOff(r)?" · 공식":""}${r[6]?" · 선생님 추천":""}</span>${WARN[r[0]]?`<button class="wchip" id="wchip" title="${esc(WARN[r[0]][1])}">⚠ ${esc(WARN[r[0]][0])}</button>`:""}</div>
+ <div class="crow"><span class="chipc" style="color:${kc};background:color-mix(in srgb,${kc} 12%,var(--sur))"><span class="dot" style="background:currentColor"></span>${esc(C[r[2]][0])}<span class="xt">${isOff(r)&&!C[r[2]][0].includes("공식")?" · 공식":""}${r[6]?" · 선생님 추천":""}</span></span>${WARN[r[0]]?`<button class="wchip" id="wchip" title="${esc(WARN[r[0]][1])}">⚠ ${esc(WARN[r[0]][0])}</button>`:""}</div>
  <h3 id="mt" class="${fl}" title="${esc(r[1])}">${esc(r[1])}</h3><div class="cd2">/${esc(r[0])} · No.${no(i)}</div>
  <p class="dsc" title="${esc(r[3])}">${esc(r[3])}</p>
  <div class="ub" style="--hue:${kc}"><b>선생님은 이럴 때</b><span title="${esc(r[4])}">${esc(r[4])}</span></div>
  <div class="mt2"><span><b>대상</b> ${r[5]=="a"?"누구나":"개발자용"}</span><span><b>출처</b> ${esc(srcName(r))}</span>${r[8]?`<span><b>설치</b> 약 ${r[8]}회</span>`:""}</div>
  <p class="sub2">바로 써 보기</p><div class="box" id="dtabs">${tabsHTML()}</div></section>`;
- $("cl").onclick=close;tabsUI($("dtabs"),r);if($("wchip"))$("wchip").onclick=()=>toast("⚠ "+WARN[r[0]][1],4200);
+ $("cl").onclick=close;tabsUI($("dtabs"),r);if($("wchip"))$("wchip").onclick=()=>toast("⚠ "+WARN[r[0]][1],Math.max(4200,WARN[r[0]][1].length*85));
  $("pfv").onclick=()=>toggleFav(i);
  tiltOn($("tilt"));
 }
@@ -1430,7 +1437,7 @@ document.addEventListener("keydown",e=>{
 
 const handEl=document.createElement("section");handEl.id="handoff";handEl.setAttribute("aria-label","AI에게 넘기는 내 카드");document.querySelector("main.mn").prepend(handEl);
 const favRows=()=>[...FAV].map(id=>R.find(r=>r[0]==id)).filter(Boolean);
-const srcLink=r=>rp(r)?"https://github.com/"+rp(r)+" (스킬 이름: "+(r[0]=="figma-to-video"?"figma":r[0])+")":srcName(r);
+const srcLink=r=>rp(r)?"https://github.com/"+rp(r)+(sub(r)?"/tree/main/"+sub(r):"")+" (스킬 이름: "+iname(r)+")":srcName(r);
 function handText(){const rs=favRows();return rs.length?`[AI에게 넘기는 내 카드 · ${rs.length}개]\n`+rs.map((r,k)=>`${k+1}. ${r[1]} (/${r[0]}) · ${C[r[2]][0]}\n   하는 일: ${r[3]}\n   이럴 때: ${r[4]}\n   출처: ${srcLink(r)}`).join("\n")+"\n[내 카드 끝]":"[AI에게 넘기는 내 카드 · 0개] 아직 담은 스킬이 없어요. 카드에서 ★ 또는 F 키로 담아 주세요."}
 function updHand(){handEl.textContent=handText()}
 const pickURL=()=>SITE+(FAV.size?"?pick="+[...FAV].join(","):"");
@@ -1441,7 +1448,7 @@ function aiBodyHTML(){const n=FAV.size,d=n?"":" disabled";return `<div class="ai
 <p class="ainote">${n?"링크를 열면 같은 스킬들이 ‘내 카드’에 담긴 채로 열려요. 연수에서 나눠 주기 좋아요.":"아직 내 카드가 비어 있어요. 카드에서 ★ 또는 F 키로 먼저 담아 주세요."}</p></section>
 <section class="aip two"><span class="aitag">Claude 데스크톱 앱</span><h4>AI가 브라우저로 직접 읽기</h4><ol><li><span>아래 명령어를 복사해 Claude 대화창에 붙여 넣어요</span></li><li><span>Claude가 앱 안 <b>내장 브라우저</b>에 이 도감을 열어요. 안 보이면 <kbd>Ctrl</kbd>(<kbd>⌘</kbd>)+<kbd>Shift</kbd>+<kbd>B</kbd></span></li><li><span>그 창에서 내 카드를 담고 “다 골랐어”라고 말하면 Claude가 읽고 설명과 설치를 도와줘요</span></li></ol>
 <div class="aibox"><pre id="aicmd">${esc(aiCmd())}</pre><button class="btn" id="aiCopyCmd">명령어 복사</button></div>
-<p class="ainote">내장 브라우저는 Claude 데스크톱 앱에만 있어서, 웹이나 다른 AI에서는 왼쪽 방법을 써 주세요.</p></section></div>`}
+<p class="ainote">내장 브라우저는 Claude 데스크톱 앱에만 있어서, 웹이나 다른 AI에서는 왼쪽 방법을 써 주세요.</p></section></div><p class="aipc">컴퓨터의 Claude 데스크톱 앱에서는 AI가 이 도감을 직접 열어 읽는 방법도 있어요. PC에서 ! 버튼을 눌러 보세요.</p>`}
 $("openAI").onclick=()=>{$("aiBody").innerHTML=aiBodyHTML();$("aiCopyList").onclick=e=>copy(AIASK+"\n\n"+handText(),e.currentTarget);$("aiCopyLink").onclick=e=>copy(pickURL(),e.currentTarget);$("aiCopyCmd").onclick=e=>copy(aiCmd(),e.currentTarget);ovOpen("ovAI")};
 {const pk=new URLSearchParams(location.search).get("pick");if(pk){const ids=pk.split(",").map(x=>x.trim()).filter(x=>R.some(r=>r[0]==x));if(ids.length){FAV=new Set(ids);try{localStorage.setItem("skillcard-fav",JSON.stringify(ids))}catch(_){}setTimeout(()=>toast(`링크로 받은 스킬 ${ids.length}개를 내 카드에 담았어요`),900)}try{history.replaceState(null,"",location.pathname+location.hash)}catch(_){}}}
 updHand();
